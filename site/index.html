@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calmo, direto, de uma pessoa só; preto e branco com ar.
-   IDEA: um gerador de IA montando a imagem cubo a cubo.
-   PICTURE: o "C" da Camer IA feito de cubos isométricos, alguns verde-menta.
+   IDEA: o nome da marca visto através de um anel de vidro.
+   PICTURE: "CAMER IA" em branco com um anel de vidro girando por cima (Glass Icon, Originkit).
    COLOUR and TYPE: preto, branco, cinza; verde-menta só nas imagens. EB Garamond + Instrument Sans.
    LAYOUT: site completo, do menu ao rodapé, com páginas legais por #hash. */
 :root{color-scheme:dark;--bg:#000;--ink:#f4f4f2;--mute:#b4b4b0;--line:#262626;--card:#0e0e0e;--mint:#3ddc97;--mint2:#1f6b4c}
@@ -48,8 +48,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filt
 #scrolly{position:relative}
 .stage-wrap{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip}
 .stage{position:sticky;top:0;height:100vh;height:100svh}
-.stage canvas{width:100%;height:100%;display:block}
-.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - 75px);padding:clamp(40px,6vw,88px) max(5vw,16px);max-width:1340px;margin:0 auto}
+#glass{position:absolute;top:0;bottom:0;left:50%;right:0;transition:opacity .6s}
+@media(max-width:860px){#glass{left:0;top:auto;height:52%}#scrolly.in-hero #glass{opacity:.3}}
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,min(600px,46vw));gap:36px;align-content:center;min-height:calc(100svh - 75px);padding:clamp(40px,6vw,88px) max(5vw,16px);max-width:1340px;margin:0 auto}
 .hero p.lead{font-size:19px;color:#d6d6d2;max-width:34em;margin:24px 0 32px}
 .hero h1{text-shadow:0 2px 30px #000}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -58,6 +59,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filt
 .stats span{font-size:14px;color:var(--mute)}
 .secure{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:var(--mute)}
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}}
+.hero .stats{border-top:1px solid var(--line);padding-top:24px}
 
 #story{position:relative;z-index:1;height:340vh}
 #story .sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 max(5vw,16px);max-width:1340px;margin:0 auto}
@@ -168,7 +170,7 @@ footer{border-top:1px solid var(--line);padding:56px max(5vw,16px) 40px}
 <main id="conteudo">
 <div id="home">
  <div id="scrolly">
-  <div class="stage-wrap" aria-hidden="true"><div class="stage"><canvas id="cv"></canvas></div></div>
+  <div class="stage-wrap" aria-hidden="true"><div class="stage"><div id="glass"></div></div></div>
   <section class="hero" id="topo" aria-labelledby="t-hero">
     <div>
       <h1 id="t-hero">Crie imagens e vídeos com IA</h1>
@@ -349,164 +351,25 @@ const faq = [
 ];
 document.getElementById('faqList').innerHTML = faq.map(([q,a],i) => `<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-/* ===== Animação de cubos guiada pela rolagem ===== */
-const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+/* ===== Rolagem: troca os textos Aprender / Imaginar / Transformar ===== */
 const scrolly = document.getElementById('scrolly'), story = document.getElementById('story'), heroEl = document.getElementById('topo');
 const panes = [...document.querySelectorAll('.pane')], cnum = document.getElementById('cnum');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
-const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
-const mix = (a,b,t) => a.map((v,i) => v + (b[i]-v)*t);
-const MINT = hex('#5fe0a8'), MINT2 = hex('#2f9e6f'), WHITE = hex('#f1f3f2');
-
-/* Forma 3: logo C */
-const logo = [];
-for (let gy=-10; gy<=10; gy++) for (let gx=-10; gx<=10; gx++) {
-  const r = Math.hypot(gx,gy), a = Math.atan2(gy,gx);
-  if (r>=5.6 && r<=9.6 && Math.abs(a)>0.62) { logo.push([gx,gy,-.55,WHITE]); logo.push([gx,gy,.55,mix(WHITE,[150,150,150],.25)]); }
-}
-for (let gx=-2; gx<=3; gx++) for (let gy=-3; gy<=3; gy++) if (Math.abs(gy) <= (3-gx)*0.7) logo.push([gx-0.5,gy,-1.2,MINT]);
-[[-15,9],[-11,12],[-14,4],[-7,14]].forEach(([cx,cy],k) => { for (let i=0;i<2;i++) for (let j=0;j<3;j++) logo.push([cx+i,cy+j,-1,k%2?MINT2:MINT]); });
-
-/* Forma 2: imagem (paisagem com sol) */
-const wall = [], COLS = 22, ROWS = 15;
-for (let r=0; r<ROWS; r++) for (let c=0; c<COLS; c++) {
-  const ground = 8.6 + 1.3*Math.sin(c*0.33+0.6) + (c<5 ? 0.8 : 0);
-  let col;
-  if (r >= ground) col = mix(hex('#0f3a2a'), hex('#174f39'), rnd()*0.6);
-  else if (Math.hypot(c-14, r-4.2) < 2.4) col = mix([330,345,335], [300,330,315], rnd());
-  else col = mix(hex('#bdeedb'), hex('#69cf9f'), Math.min(1, r/ground*0.9 + rnd()*0.12));
-  wall.push([(c-(COLS-1)/2)*1.05, ((ROWS-1)/2-r)*1.05, rnd()*0.25, col]);
-}
-
-/* Forma 1/0: nuvem solta */
-const N = Math.max(logo.length, wall.length);
-const cloud = [];
-for (let i=0; i<N; i++) {
-  const u = rnd()*Math.PI*2, v = Math.acos(2*rnd()-1), rr = Math.cbrt(rnd());
-  const g = rnd() < 0.22;
-  cloud.push([Math.sin(v)*Math.cos(u)*12*rr, Math.cos(v)*8.5*rr, Math.sin(v)*Math.sin(u)*8*rr, g ? mix(MINT, MINT2, rnd()) : mix([70,70,70],[175,175,175],rnd()), 0.55+rnd()*0.5]);
-}
-const order = cloud.map((_,i)=>i).sort((a,b)=>cloud[a][0]-cloud[b][0]);
-const place = list => {
-  const L = [...list].sort((a,b)=>a[0]-b[0]), out = new Array(N).fill(null);
-  L.forEach((cell,j) => { out[order[Math.min(N-1, Math.round(j*N/L.length))]] = cell; });
-  return out;
-};
-const W2 = place(wall), L3 = place(logo);
-const states = [
-  {cells: cloud.map(c => [c[0]*1.35, c[1]*1.1, c[2], c[3].map(v=>v*.45), c[4]]), yaw:.5, pitch:-.32, zoom:1},
-  {cells: cloud.map(c => [c[0], c[1], c[2], c[3], c[4]]), yaw:.75, pitch:-.3, zoom:1},
-  {cells: W2.map((c,i) => c ? [c[0],c[1],c[2],c[3],1] : [cloud[i][0],cloud[i][1],cloud[i][2],cloud[i][3],0]), yaw:-.42, pitch:-.12, zoom:1},
-  {cells: L3.map((c,i) => c ? [c[0],c[1],c[2],c[3],1] : [cloud[i][0],cloud[i][1],cloud[i][2],cloud[i][3],0]), yaw:.38, pitch:-.22, zoom:1.05}
-];
-const delay = cloud.map(() => rnd());
-
-let Wd = 0, Hd = 0, S = 0, Sv = 0, active = -1, running = false, t0 = null, px = 0, py = 0, tpx = 0, tpy = 0, barP = [0,0,0];
 const bars = [...document.querySelectorAll('.bars i')];
-const spin = cloud.map(() => (rnd() - .5) * 5);
-const size = () => { const d = Math.min(2, devicePixelRatio || 1); Wd = cv.clientWidth; Hd = cv.clientHeight; cv.width = Wd*d; cv.height = Hd*d; ctx.setTransform(d,0,0,d,0,0); };
-const ro = new ResizeObserver(() => { size(); draw(performance.now()); }); ro.observe(cv);
-if (matchMedia('(pointer: fine)').matches && !reduce) addEventListener('pointermove', e => { tpx = e.clientX/innerWidth - .5; tpy = e.clientY/innerHeight - .5; }, {passive:true});
-
 const clamp = v => Math.max(0, Math.min(1, v));
-const ease = t => t<.5 ? 4*t*t*t : 1 - (-2*t+2)**3/2;
+let active = -1;
 const progress = () => {
   const st = -scrolly.getBoundingClientRect().top, hh = heroEl.offsetHeight;
   const R = Math.max(1, story.offsetHeight - innerHeight);
   const q = clamp((st - hh) / R);
-  S = st < hh ? clamp(st/hh) : 1 + ease(clamp((q-.24)/.18)) + ease(clamp((q-.6)/.18));
   const p = st < hh ? 0 : q < .4 ? 0 : q < .76 ? 1 : 2;
-  barP = st < hh ? [0,0,0] : [clamp(q/.4), clamp((q-.4)/.36), clamp((q-.76)/.24)];
+  const barP = st < hh ? [0,0,0] : [clamp(q/.4), clamp((q-.4)/.36), clamp((q-.76)/.24)];
   bars.forEach((b,i) => b.style.setProperty('--p', barP[i]));
+  scrolly.classList.toggle('in-hero', st < hh*.6);
   if (p !== active) { active = p; panes.forEach((el,i) => el.classList.toggle('on', i===p)); cnum.textContent = '0' + (p+1); }
 };
-
-const draw = t => {
-  if (!Wd) return;
-  if (t0 === null) t0 = t;
-  const intro = reduce ? 1 : clamp((t - t0) / 2200);
-  Sv += (S - Sv) * (reduce ? 1 : .085);
-  px += (tpx - px) * .05; py += (tpy - py) * .05;
-  ctx.clearRect(0,0,Wd,Hd);
-  const a = Math.min(2, Math.floor(Sv)), f = Sv - a, A = states[a], B = states[a+1];
-  const narrow = Wd < 760;
-  const loose = 1 - clamp(Sv - 1);
-  const w2 = clamp(1 - Math.abs(Sv - 2) * 5), w3 = clamp((Sv - 2.8) * 5);
-  const idle = reduce ? 0 : t*0.00025;
-  const yaw = A.yaw + (B.yaw-A.yaw)*ease(f) + Math.sin(idle)*0.12 + loose*idle*0.6 + px*0.45;
-  const pitch = A.pitch + (B.pitch-A.pitch)*ease(f) + py*0.18;
-  const cy0 = narrow ? (Sv < 1 ? .5 : .68) : .52, cx0 = narrow ? .5 : .6 + .08*Math.min(1, Sv);
-  const unit = Math.min(Wd*(narrow ? 1 : .5), Hd) / (narrow ? 34 : 26) * (A.zoom + (B.zoom-A.zoom)*f);
-  const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-  const rot = (x,y,z) => { const x1 = x*cyw + z*syw, z1 = -x*syw + z*cyw; return [x1, y*cp - z1*sp, y*sp + z1*cp]; };
-  const AX = [rot(1,0,0), rot(0,1,0), rot(0,0,1)], shade = [.66, 1, .84], F = 46;
-  const ox = Wd*cx0, oy = Hd*cy0;
-
-  /* brilho de fundo */
-  const ga = (.05 + .1*w2 + .12*w3 + .04*(1-loose)) * intro;
-  const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, unit*16);
-  g.addColorStop(0, `rgba(61,220,151,${ga})`); g.addColorStop(1, 'rgba(61,220,151,0)');
-  ctx.fillStyle = g; ctx.fillRect(0,0,Wd,Hd);
-  const fl = ctx.createRadialGradient(ox, oy + unit*12, 0, ox, oy + unit*12, unit*13);
-  fl.addColorStop(0, `rgba(61,220,151,${ga*.9})`); fl.addColorStop(1, 'rgba(61,220,151,0)');
-  ctx.save(); ctx.translate(0, oy + unit*12); ctx.scale(1, .22); ctx.translate(0, -(oy + unit*12)); ctx.fillStyle = fl; ctx.fillRect(0, oy, Wd, unit*26); ctx.restore();
-
-  const scanY = 9 - ((t*0.0045) % 22);
-  const list = [];
-  for (let i=0; i<N; i++) {
-    const p = A.cells[i], q = B.cells[i];
-    const k = ease(clamp(f*1.6 - delay[i]*.6));
-    const m = Math.sin(k*Math.PI);
-    let x = p[0]+(q[0]-p[0])*k, y = p[1]+(q[1]-p[1])*k, z = p[2]+(q[2]-p[2])*k;
-    let s = p[4]+(q[4]-p[4])*k, br = 1;
-    /* voo em arco: os cubos se afastam do centro no meio da troca */
-    const len = Math.hypot(x,y,z) || 1, burst = m * (1.5 + delay[i]*2.5);
-    x += x/len*burst; y += y/len*burst + m*(delay[i]-.4)*3; z += z/len*burst;
-    if (!reduce) {
-      y += Math.sin(t*0.0012 + i) * 0.28 * loose;
-      if (w2) { const d = Math.abs(y - scanY); if (d < 1.6) { const e = 1 - d/1.6; br += .55*e*w2; z -= .9*e*w2; } }
-      if (w3) { const r = Math.hypot(x,y), wv = Math.sin(r*.55 - t*.0035); z += wv*.5*w3; br += Math.max(0,wv)*.22*w3; }
-    }
-    const ik = reduce ? 1 : ease(clamp(intro*1.7 - delay[i]*.7));
-    const spread = 1 + (1-ik)*2.2;
-    s *= ik; if (s < 0.03) continue;
-    const c = rot(x*spread, y*spread, z*spread - (1-ik)*10);
-    const th = reduce ? 0 : m*spin[i] + (1-ik)*spin[i];
-    let ax = AX;
-    if (Math.abs(th) > .01) { const ct = Math.cos(th), st2 = Math.sin(th); ax = [rot(ct,0,-st2), rot(0,1,0), rot(st2,0,ct)]; }
-    list.push([c, mix(p[3], q[3], k), s*0.47, br, ax]);
-  }
-  list.sort((m,n) => n[0][2] - m[0][2]);
-  const proj = (x,y,z) => { const kk = F/(F+z); return [ox + x*kk*unit, oy - y*kk*unit]; };
-  ctx.lineJoin = 'round';
-  for (const [c, col, h, br, ax] of list) {
-    const fog = 1.08 - clamp((c[2]+12)/24)*.45;
-    for (let ai=0; ai<3; ai++) {
-      const n = ax[ai], sg = n[2] < 0 ? 1 : -1;
-      const o1 = ax[(ai+1)%3], o2 = ax[(ai+2)%3];
-      const fc = [c[0]+n[0]*h*sg, c[1]+n[1]*h*sg, c[2]+n[2]*h*sg];
-      ctx.beginPath();
-      [[1,1],[1,-1],[-1,-1],[-1,1]].forEach(([u,v],j) => {
-        const P = proj(fc[0]+(o1[0]*u+o2[0]*v)*h, fc[1]+(o1[1]*u+o2[1]*v)*h, fc[2]+(o1[2]*u+o2[2]*v)*h);
-        j ? ctx.lineTo(P[0],P[1]) : ctx.moveTo(P[0],P[1]);
-      });
-      ctx.closePath();
-      const sh = (ai === 1 && sg < 0 ? .45 : shade[ai]) * fog * br;
-      ctx.fillStyle = `rgb(${Math.min(255,col[0]*sh)|0},${Math.min(255,col[1]*sh)|0},${Math.min(255,col[2]*sh)|0})`;
-      ctx.fill();
-      if (ai === 1 && sg > 0) { ctx.strokeStyle = `rgba(255,255,255,${.16*fog})`; ctx.lineWidth = .7; ctx.stroke(); }
-    }
-  }
-};
-
-const loop = t => { if (!running) return; progress(); draw(t); requestAnimationFrame(loop); };
-const io = new IntersectionObserver(es => {
-  const vis = es[0].isIntersecting && !home.hidden;
-  if (vis && !running) { running = true; requestAnimationFrame(loop); } else if (!vis) running = false;
-});
-io.observe(scrolly);
-if (reduce) addEventListener('scroll', () => { progress(); draw(0); }, {passive:true});
+addEventListener('scroll', progress, {passive:true});
+addEventListener('resize', progress);
+progress();
 
 /* Páginas legais */
 const upd = "Última atualização: 22 de novembro de 2026";
@@ -574,5 +437,6 @@ document.getElementById('reopenCookie').addEventListener('click', () => ck.class
 putAll(); route();
 }
 </script>
+<script src="/glass.js" defer></script>
 </body>
 </html>

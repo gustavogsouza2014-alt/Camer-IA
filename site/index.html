@@ -3,308 +3,366 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camer IA — Cursos</title>
-<meta name="description" content="Camer IA: dois cursos curtos de imagens e vídeos com IA, em texto, por R$ 29,90 cada.">
+<title>Camer IA · Cursos de imagens e vídeos com IA</title>
+<meta name="description" content="Aprender. Imaginar. Transformar. Cursos práticos da Camer IA para criar imagens e vídeos com inteligência artificial, com aulas em texto e garantia de 7 dias.">
+<meta name="theme-color" content="#0348D4">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calmo, direto, de uma pessoa só; preto e branco com ar.
-   IDEA: o nome da marca visto através de um anel de vidro.
-   PICTURE: "CAMER IA" em branco com um anel de vidro girando por cima (Glass Icon, Originkit).
-   COLOUR and TYPE: preto, branco, cinza; verde-menta só nas imagens. EB Garamond + Instrument Sans.
-   LAYOUT: site completo, do menu ao rodapé, com páginas legais por #hash. */
-:root{color-scheme:dark;--bg:#000;--ink:#f4f4f2;--mute:#b4b4b0;--line:#262626;--card:#0e0e0e;--mint:#3ddc97;--mint2:#1f6b4c}
+:root{--blue:#0348D4;--deep:#02248A;--yel:#FCFA0E;--white:#fff;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(44px,7vw,84px)}
-h2{font-size:clamp(32px,4.4vw,52px)}
-h3{font-size:24px}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(56px,8vw,112px) max(5vw,16px);border-top:1px solid var(--line)}
-.mute{color:var(--mute)}
-:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;border-radius:8px;z-index:99}
-.skip:focus{left:8px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--blue);color:var(--white);font:400 18px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--yel);color:var(--blue)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+.wrap{width:1200px;max-width:100%;margin:0 auto}
+.band{padding:130px 40px;position:relative;overflow:clip}
+.display{font:400 clamp(72px,12.5vw,150px)/.88 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--yel)}
+.h2{font:400 clamp(46px,7vw,84px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}
+.h3{font:700 clamp(22px,2.2vw,26px)/1.2 Archivo,sans-serif;letter-spacing:-.01em}
+.lead{font:600 clamp(26px,3.7vw,44px)/1.18 Archivo,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.big{font-size:clamp(17px,1.7vw,20px);line-height:1.5;text-wrap:pretty}
+.small{font-size:15px;line-height:1.5}
+.label{font:700 13px/1.2 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.num{font:400 clamp(54px,6vw,76px)/1 Anton,sans-serif;font-variant-numeric:tabular-nums}
+.price{font:400 clamp(44px,4.4vw,52px)/1 Anton,sans-serif;white-space:nowrap}
+.kicker{display:flex;align-items:center;gap:14px}.kicker i{width:40px;height:2px;background:currentColor;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:100px;font:700 16px/1 Archivo,sans-serif;cursor:pointer;border:0;transition:transform .35s var(--ease),background .2s,box-shadow .35s;white-space:nowrap}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.96)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.btn.y{background:var(--yel);color:var(--blue);box-shadow:0 8px 18px -6px rgba(252,250,14,.45)}
+.btn.g{color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.btn svg{width:18px;height:18px;flex:none}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.duo{position:relative;overflow:hidden;background:radial-gradient(80% 60% at 60% 35%,rgba(252,250,14,.28),transparent 70%),var(--blue)}
+.duo img{width:100%;height:100%;object-fit:cover;filter:url(#duotone)}
 
-header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:1340px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 24px "EB Garamond",serif}
-.menu{display:flex;gap:28px}
-.menu a{text-decoration:none;color:var(--mute);padding:10px 0}
-.menu a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:#000;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px;white-space:nowrap}
-.btn:hover{background:#dcdcd8}
-.btn.ghost{background:#1a1a1a;color:var(--ink);border:1px solid #333}
-.btn.ghost:hover{background:#262626}
-@media(max-width:700px){.menu{display:none}}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;padding:14px 40px;background:rgba(3,72,212,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.14)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px/1 Archivo,sans-serif;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.menu{display:flex;align-items:center;gap:32px}
+.menu a:not(.btn){font-weight:600;font-size:15px;transition:color .2s}.menu a:not(.btn):hover{color:var(--yel)}
+.menu .btn{min-height:44px;padding:0 20px;font-size:15px}
 
-#scrolly{position:relative}
-.stage-wrap{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip}
-.stage{position:sticky;top:0;height:100vh;height:100svh}
-#glass{position:absolute;top:0;bottom:0;left:50%;right:0;transition:opacity .6s}
-@media(max-width:860px){#glass{left:0;top:auto;height:52%}#scrolly.in-hero #glass{opacity:.3}}
-.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,min(600px,46vw));gap:36px;align-content:center;min-height:calc(100svh - 75px);padding:clamp(40px,6vw,88px) max(5vw,16px);max-width:1340px;margin:0 auto}
-.hero p.lead{font-size:19px;color:#d6d6d2;max-width:34em;margin:24px 0 32px}
-.hero h1{text-shadow:0 2px 30px #000}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding-bottom:24px;border-bottom:1px solid var(--line)}
-.stats b{display:block;font:500 clamp(40px,5vw,64px)/1 "EB Garamond",serif;white-space:nowrap;margin-bottom:6px}
-.stats span{font-size:14px;color:var(--mute)}
-.secure{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:var(--mute)}
-@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}}
-.hero .stats{border-top:1px solid var(--line);padding-top:24px}
+/* hero */
+.hero{padding:56px 40px 110px;position:relative;overflow:clip}
+.hero:before{content:"";position:absolute;left:-200px;top:-200px;width:700px;height:700px;background:radial-gradient(closest-side,rgba(120,170,255,.45),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;position:relative}
+.hero-text{display:grid;gap:28px;justify-items:start}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:100px}
+.chip i{width:8px;height:8px;border-radius:8px;background:var(--yel);animation:blink 1.2s ease-in-out infinite alternate}
+.slogan{font:700 clamp(22px,2.4vw,28px)/1.2 Archivo,sans-serif}
+.hero-p{color:rgba(255,255,255,.82);max-width:470px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:12px 22px;font-weight:600;font-size:15px;color:rgba(255,255,255,.88)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px}
+.stage{position:relative;height:620px;perspective:1400px}
+.panel{position:absolute;right:0;top:0;width:82%;height:94%;background:var(--yel);border-radius:36px;padding:34px;display:grid;justify-items:end;align-content:start;gap:6px;color:var(--blue)}
+.panel .label{display:flex;align-items:center;gap:8px}.panel .label:after{content:"";width:7px;height:7px;border-radius:7px;background:var(--blue)}
+.panel strong{font:800 clamp(22px,2.5vw,30px)/1.05 Archivo,sans-serif;letter-spacing:-.03em;text-align:right;width:230px}
+.photo{position:absolute;left:0;top:120px;width:330px;height:460px;border-radius:30px;border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 60px rgba(1,20,80,.45),0 8px 16px rgba(1,20,80,.25);transform:rotateY(14deg) rotateX(4deg);transition:transform .6s var(--ease);z-index:2}
+.float{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 12px;border-radius:18px;font:700 15px/1 Archivo,sans-serif;z-index:3;box-shadow:0 12px 30px rgba(1,20,80,.28)}
+.float b{width:36px;height:36px;border-radius:12px;background:var(--yel);display:grid;place-items:center;flex:none}
+.float b svg{width:19px;height:19px}
+.f1{left:-28px;top:175px;animation:bob 3.2s ease-in-out infinite alternate}
+.f2{left:200px;top:528px;background:rgba(3,72,212,.88);border:1px solid rgba(255,255,255,.25);color:var(--yel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:bob 3.8s ease-in-out infinite alternate-reverse}
+.pricecard{position:absolute;right:30px;top:240px;width:230px;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--blue);color:var(--blue);display:grid;gap:4px;z-index:2}
+.pricecard .price{font-size:52px}
+.cube{position:absolute;right:44px;bottom:58px;width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#2F6BFF,#0348D4);border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 30px rgba(3,72,212,.35);animation:spin 14s linear infinite}
 
-#story{position:relative;z-index:1;height:340vh}
-#story .sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 max(5vw,16px);max-width:1340px;margin:0 auto}
-.story-text{width:min(480px,44vw)}
-.count{color:var(--mute);font-size:15px;margin-bottom:14px;font-variant-numeric:tabular-nums}
-.bars{display:flex;gap:6px;width:150px;margin-bottom:26px}
-.bars i{flex:1;height:2px;background:#2a2a2a;position:relative;overflow:hidden;border-radius:2px}
-.bars i::after{content:"";position:absolute;inset:0;background:var(--mint);transform-origin:left;transform:scaleX(var(--p,0))}
-.panes{display:grid}
-.pane{grid-area:1/1;opacity:0;transform:translateY(28px);visibility:hidden;transition:opacity .55s,transform .55s,visibility .55s}
-.pane.on{opacity:1;transform:none;visibility:visible}
-.pane p,.pane .btn{opacity:0;transform:translateY(16px);transition:opacity .6s .15s,transform .6s .15s}
-.pane .btn{transition-delay:.28s}
-.pane.on p,.pane.on .btn{opacity:1;transform:none}
-.pane h2{font-size:clamp(56px,8vw,100px);margin-bottom:18px;text-shadow:0 2px 30px #000}
-.pane p{font-size:18px;color:#d6d6d2;margin-bottom:24px;max-width:24em}
-@media(max-width:760px){#story .sticky{align-items:flex-start;padding-top:100px}.story-text{width:100%}}
+/* sobre */
+.yellow{background:var(--yel);color:var(--blue)}
+.sobre .wrap{display:grid;gap:56px}
+.sobre .lead{max-width:1000px}
+.mission{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end;border-top:1.5px solid rgba(3,72,212,.35);padding-top:40px}
+.mission>div:first-child{flex:1 1 280px;display:grid;gap:12px;max-width:500px}
+.stats{flex:1.3 1 300px;display:flex;flex-wrap:wrap;gap:16px}
+.stat,.tile{background:rgba(255,255,255,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid var(--blue);transition:transform .45s var(--ease),background .3s}
+.stat{flex:1 1 140px;padding:22px;border-radius:24px;display:grid;gap:6px;font-weight:600;font-size:15px}
+.stat:hover,.tile:hover{transform:translateY(-8px);background:rgba(255,255,255,.7)}
 
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
-.about figure{margin:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#0b0b0b;border:1px solid var(--line)}
-.about figure svg{width:100%;height:100%;display:block}
-.about .k{font-size:14px;color:var(--mute);margin-bottom:10px}
-.about blockquote{margin:20px 0 28px;font-size:18px;color:#d6d6d2;max-width:36em}
-@media(max-width:760px){.about{grid-template-columns:1fr}.about figure{max-height:360px;aspect-ratio:auto;height:320px}}
+/* cursos */
+.glow1,.glow2{position:absolute;border-radius:50%;pointer-events:none}
+.glow1{right:-220px;top:-160px;width:760px;height:760px;background:radial-gradient(closest-side,rgba(252,250,14,.22),transparent)}
+.glow2{left:-260px;bottom:-260px;width:820px;height:820px;background:radial-gradient(closest-side,rgba(130,175,255,.4),transparent)}
+.head{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;margin-bottom:56px;position:relative}
+.head>div{flex:1.4 1 300px;display:grid;gap:18px}
+.head>p{flex:1 1 280px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;position:relative}
+.card{padding:14px;border-radius:30px;background:linear-gradient(165deg,rgba(255,255,255,.17),rgba(255,255,255,.05));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.24);box-shadow:0 20px 30px -16px rgba(1,20,80,.4);display:flex;flex-direction:column;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-8px)}
+.card .duo{height:250px;border-radius:20px}
+.tag{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:100px;background:rgba(3,72,212,.85);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px)}
+.tag b{width:26px;height:26px;border-radius:26px;background:var(--yel);display:grid;place-items:center}.tag svg{width:14px;height:14px}
+.cbody{display:flex;flex-direction:column;gap:18px;padding:26px 14px 12px;flex:1}
+.cbody .label{color:var(--yel)}
+.cbody>p.desc{color:rgba(255,255,255,.8)}
+.ben{list-style:none;margin:0;padding:4px 0;display:grid;gap:12px}
+.ben li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;line-height:1.4}
+.ben i,.inc i{width:22px;height:22px;border-radius:22px;background:rgba(252,250,14,.16);display:grid;place-items:center;flex:none}
+.ben svg,.inc svg{width:13px;height:13px}
+.sep{height:1px;background:rgba(255,255,255,.18);margin-top:auto}
+.pr{display:grid;gap:4px}.pr .price{color:var(--yel)}.pr span:not(.price){font-size:15px;color:rgba(255,255,255,.7)}
 
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
-.grid4 li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.grid4 h3{font-size:22px;margin:14px 0 8px}
-.grid4 p{color:var(--mute);font-size:15.5px}
-ul.grid4{padding:0}
-@media(max-width:960px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+/* modal */
+dialog{width:min(540px,calc(100% - 32px));padding:30px;border-radius:30px;border:1px solid rgba(255,255,255,.28);color:#fff;background:linear-gradient(160deg,rgba(25,95,240,.96),rgba(3,52,170,.96));box-shadow:0 40px 80px rgba(0,10,50,.5)}
+dialog::backdrop{background:rgba(1,16,70,.62);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .45s var(--ease)}
+.mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.mtop .label{color:var(--yel)}
+.x{width:44px;height:44px;border-radius:44px;display:grid;place-items:center;cursor:pointer;color:#fff}.x svg{width:16px;height:16px}
+dialog .desc{color:rgba(255,255,255,.82);margin:12px 0 20px}
+.inc{display:grid;gap:12px;padding:18px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);margin-bottom:20px;list-style:none}
+.inc li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.mfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}.mfoot .price{color:var(--yel)}
 
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;padding:0}
-.steps li{list-style:none;border-top:2px solid #fff;padding-top:18px}
-.steps h3{margin-bottom:8px}
-.steps p{color:var(--mute)}
-.steps .ctas{margin-top:16px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
+/* vantagens */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tile{border-radius:26px;padding:26px;min-height:270px;display:flex;flex-direction:column;gap:18px}
+.tile .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
+.tile .ic{width:52px;height:52px;border-radius:16px;background:var(--blue);display:grid;place-items:center;transform:rotate(-6deg);box-shadow:0 10px 20px rgba(3,72,212,.3)}
+.tile .ic svg{width:24px;height:24px}
+.tile .n{font:400 30px/1 Anton,sans-serif}
+.tile p{font-size:15px;color:rgba(3,52,170,.92)}
 
-.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
-.course{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:16px}
-.course .top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.tag{font-size:13px;padding:4px 12px;border-radius:999px;background:#1c1c1c;border:1px solid #333}
-.price{font:500 48px/1 "EB Garamond",serif;white-space:nowrap}
-.course ul{margin:0;padding:0;display:grid;gap:10px}
-.course li{list-style:none;display:flex;gap:10px;align-items:flex-start;color:#d6d6d2}
-.course li svg{flex:none;margin-top:4px}
-.course .btn{margin-top:auto;justify-content:center}
-.fine{font-size:13.5px;color:var(--mute)}
-@media(max-width:760px){.courses{grid-template-columns:1fr}}
+/* cta */
+.cta{padding:150px 40px;text-align:center;perspective:1200px}
+.cta:before{content:"";position:absolute;left:50%;top:50%;width:1100px;height:700px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(130,175,255,.45),transparent);pointer-events:none}
+.cta .wrap{width:1000px;display:grid;gap:30px;justify-items:center;position:relative}
+.cta .label{color:var(--yel)}
+.cta p.big{color:rgba(255,255,255,.85);max-width:560px;text-wrap:balance}
+.cta .btn{min-height:60px;padding:0 32px}
+.sh{position:absolute;pointer-events:none}
+.s1{left:90px;top:90px;width:92px;height:92px;border-radius:22px;background:var(--yel);transform:rotateX(24deg) rotateY(-18deg);box-shadow:0 30px 40px rgba(1,20,80,.35);animation:bobr 4s ease-in-out infinite alternate}
+.s2{right:100px;bottom:80px;width:130px;height:130px;border-radius:50%;border:14px solid var(--yel);transform:rotateX(55deg);animation:bob 5s ease-in-out infinite alternate}
+.s3{right:190px;top:120px;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#5B8DFF,#1B55E0);border:1px solid rgba(255,255,255,.4);animation:spin 12s linear infinite}
+.s4{left:170px;bottom:120px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);animation:bob 3s ease-in-out infinite alternate}
 
-.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
-details{border-bottom:1px solid var(--line)}
-details:first-child{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:500;font-size:18px;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:24px;color:var(--mute);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 22px;color:#d6d6d2;max-width:40em}
-@media(max-width:760px){.faq{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--deep);padding:90px 40px 40px}
+footer .wrap{display:grid;gap:56px}
+.cols{display:flex;flex-wrap:wrap;gap:48px}
+.cols>div{display:grid;gap:14px;align-content:start;flex:1 1 160px}
+.cols>div:first-child{flex:1.6 1 260px;gap:18px}
+.cols .label{color:var(--yel)}
+.cols a:not(.soc){font-weight:600;font-size:15px;color:rgba(255,255,255,.75);transition:color .2s;justify-self:start}
+.cols a:not(.soc):hover{color:var(--yel)}
+.fdesc{font-size:15px;color:rgba(255,255,255,.7);max-width:320px}
+.socs{display:flex;gap:10px}
+.soc{width:44px;height:44px;border-radius:44px;display:grid;place-items:center;transition:transform .35s var(--ease),background .2s}
+.soc:hover{transform:translateY(-3px);background:rgba(252,250,14,.25)}.soc svg{width:20px;height:20px}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:32px;font-size:15px;color:rgba(255,255,255,.6)}
+.linkbtn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 
-footer{border-top:1px solid var(--line);padding:56px max(5vw,16px) 40px}
-.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.fcols h2{font:500 14px "Instrument Sans",sans-serif;color:var(--mute);margin-bottom:12px}
-.fcols ul{margin:0;padding:0;display:grid;gap:6px}
-.fcols li{list-style:none}
-.fcols a{text-decoration:none;display:inline-block;padding:4px 0}
-.fcols a:hover{text-decoration:underline}
-.company{margin-top:40px;padding:20px;border:1px solid var(--line);border-radius:14px;font-size:14.5px;color:#d6d6d2;display:grid;gap:4px}
-.fill{border-bottom:1px dashed var(--mint);color:#fff}
-.legalbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px;font-size:14px;color:var(--mute)}
-@media(max-width:860px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* legal */
+.doc{max-width:760px;margin:0 auto;padding:64px 24px 110px;color:var(--blue);background:var(--yel)}
+.docwrap{background:var(--yel)}
+.doc h1{font:400 clamp(44px,7vw,72px)/.95 Anton,sans-serif;text-transform:uppercase;margin:24px 0 10px}
+.doc h2{font:700 22px/1.25 Archivo,sans-serif;margin:34px 0 10px}
+.doc p,.doc li{font-size:17px;line-height:1.6}
+.doc ul{padding-left:20px;display:grid;gap:8px}
+.doc a{text-decoration:underline;text-underline-offset:3px}
+.doc .back{font-weight:700;text-decoration:none}
+.doc .upd{font-size:14px;opacity:.75}
+.doc .note{margin-top:24px;padding:16px;border:1.5px solid var(--blue);border-radius:16px}
 
-.doc{max-width:760px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,16px) 80px}
-.doc .back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;min-height:44px;margin-bottom:16px}
-.doc h1{font-size:clamp(38px,5vw,56px);margin-bottom:12px}
-.doc h2{font-size:28px;margin:40px 0 12px}
-.doc p,.doc li{color:#d6d6d2;margin-bottom:12px}
-.doc ul{padding-left:20px}
-.doc .upd{color:var(--mute);font-size:14px;margin-bottom:28px}
-.doc .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}
+/* cookie */
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:520px;margin-left:auto;padding:18px 20px;border-radius:22px;display:none;gap:14px;background:rgba(2,36,138,.92);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,10,50,.5)}
+.cookie.show{display:grid}.cookie p{font-size:15px;color:rgba(255,255,255,.88)}
+.cookie .row a{font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:10px 4px}
+.cookie .btn{min-height:44px}
 
-.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin-left:auto;background:#111;border:1px solid #333;border-radius:16px;padding:18px 20px;display:none;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.cookie.show{display:grid}
-.cookie p{font-size:15px;color:#d6d6d2}
-.cookie .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.cookie a{color:var(--ink);padding:10px 4px}
-[hidden]{display:none!important}
+/* motion */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.words .w{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(8px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+.words.in .w{opacity:1;transform:none;filter:none}
+.load{animation:up 1s var(--ease) both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes bob{to{translate:0 -12px}}
+@keyframes bobr{to{translate:0 -18px;rotate:12deg}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes blink{to{opacity:.3}}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.rv,.words .w{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+
+@media (max-width:1199px){
+  .band{padding:100px 24px}.hero{padding:44px 24px 90px}.cta{padding:120px 24px}footer{padding:72px 24px 32px}.nav{padding:14px 24px}
+  .hero .wrap{grid-template-columns:1fr;gap:56px}
+  .stage{width:100%;max-width:760px}.photo{left:40px}.f1{left:10px}.f2{left:240px}
+  .cards{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s1{left:40px;top:60px}.s2{right:40px;bottom:50px}.s3{right:90px;top:80px}.s4{left:70px;bottom:80px}
+}
+@media (max-width:809px){
+  .menu a:not(.btn){display:none}.menu .btn{min-height:42px;padding:0 16px}.nav{padding:12px 20px}
+  .band{padding:84px 20px}.hero{padding:32px 20px 72px}.cta{padding:110px 20px}footer{padding:64px 20px 28px}
+  .hero .wrap{gap:44px}.hero-text{gap:22px}
+  .stage{height:520px}
+  .panel{width:80%;padding:22px 20px}.panel strong{width:150px}
+  .photo{left:0;top:110px;width:220px;height:320px;border-radius:24px}
+  .f1{left:-6px;top:140px;padding:9px 14px 9px 9px}.f2{left:96px;top:430px;padding:9px 14px 9px 9px}
+  .pricecard{right:10px;top:236px;width:196px;padding:16px}.pricecard .price{font-size:44px}
+  .cube{display:none}
+  .sobre .wrap{gap:40px}.mission{gap:32px}.head{margin-bottom:40px}
+  .card .duo{height:200px}.cbody{padding:22px 8px 8px}
+  .tiles{grid-template-columns:1fr;gap:16px}.tile{min-height:220px}
+  .s1{left:18px;top:34px;width:56px;height:56px;border-radius:14px}.s2{right:-24px;bottom:30px;width:90px;height:90px;border-width:10px}.s3{right:28px;top:50px;width:34px;height:34px}.s4{left:30px;bottom:50px;width:20px;height:20px}
+  dialog{padding:22px}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="duotone" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".012 .988"/>
+      <feFuncG type="table" tableValues=".282 .98"/>
+      <feFuncB type="table" tableValues=".831 .055"/>
+    </feComponentTransfer>
+  </filter>
+  <symbol id="logo" viewBox="0 0 40 40"><path d="M30.6 9.4A15 15 0 1 0 30.6 30.6" fill="none" stroke="#FCFA0E" stroke-width="6" stroke-linecap="round"/><path d="M16.5 13.8v12.4l10-6.2z" fill="#FCFA0E"/><rect x="1" y="1" width="4.5" height="4.5" fill="#FCFA0E"/><rect x="7" y="0" width="3" height="3" fill="#FCFA0E" opacity=".55"/><rect x="0" y="7" width="3" height="3" fill="#FCFA0E" opacity=".55"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.3 2.8 2.8L16.2 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="m4 17 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3 2 4.5 5.5 4 10l-2 3h-4l-2-3c-.5-4.5 1-8 4-10zM8 13l-3 2 1 4 3-2M16 13l3 2-1 4-3-2M12 9.5v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 4 9 4.5-9 4.5-9-4.5zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 1.9-2.8h2c1.7 0 3-1.3 3-3 0-5-3.8-9-8.5-9z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.6c.3-.4.8-.4 1 0l.6 1.4c.1.3 0 .6-.2.8l-.4.4c.5 1.1 1.4 2 2.5 2.5l.4-.4c.2-.2.5-.3.8-.2l1.4.6c.4.2.4.7 0 1-.6.6-1.5.9-2.3.6-2-.8-3.6-2.4-4.4-4.4-.3-.8 0-1.7.6-2.3z" fill="currentColor"/></symbol>
+</svg>
 
-<header>
-  <div class="nav">
-    <a class="brand" href="#topo" aria-label="Camer IA, voltar ao início">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="3" height="3" fill="#fff"/><rect x="7" y="1" width="2" height="2" fill="#fff"/><rect x="1" y="7" width="2" height="2" fill="#fff"/><path d="M26 10a10 10 0 1 0 0 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M14 12.5v7l6-3.5z" fill="#fff"/></svg>
-      Camer IA
-    </a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Camer IA, início"><svg aria-hidden="true"><use href="#logo"/></svg>Camer IA</a>
     <nav class="menu" aria-label="Principal">
-      <a href="#sobre">Sobre</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a>
+      <a href="#sobre">Sobre</a><a href="#vantagens">Vantagens</a><a href="#contato">Contato</a>
+      <a class="btn y" href="#cursos">Ver cursos</a>
     </nav>
-    <a class="btn ghost" href="#cursos">Ver cursos</a>
   </div>
 </header>
 
-<main id="conteudo">
 <div id="home">
- <div id="scrolly">
-  <div class="stage-wrap" aria-hidden="true"><div class="stage"><div id="glass"></div></div></div>
-  <section class="hero" id="topo" aria-labelledby="t-hero">
-    <div>
-      <h1 id="t-hero">Crie imagens e vídeos com IA</h1>
-      <p class="lead">Dois cursos curtos e práticos que levam você do primeiro prompt a um resultado pronto para postar. Aprender. Imaginar. Transformar.</p>
-      <div class="ctas">
-        <a class="btn" href="#cursos">Ver os cursos <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#como-funciona">Como funciona</a>
-      </div>
-    </div>
-    <div>
-      <div class="stats">
-        <div><b>2</b><span>cursos: imagens e vídeos</span></div>
-        <div><b>24</b><span>aulas em texto no total</span></div>
-        <div><b>12</b><span>aulas por curso, num só módulo</span></div>
-        <div><b>R$ 29,90</b><span>por curso</span></div>
-      </div>
-      <p class="secure"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pagamento seguro pela Kiwify</p>
-    </div>
-  </section>
-
-  <section id="story" aria-label="Aprender, imaginar, transformar">
-    <div class="sticky">
-      <div class="story-text">
-        <p class="count"><span id="cnum">01</span> / 03</p>
-        <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="panes">
-          <div class="pane on"><h2>Aprender.</h2><p>Cada aula em texto é uma peça. Você lê no seu ritmo e entende, passo a passo, como a IA pensa.</p></div>
-          <div class="pane"><h2>Imaginar.</h2><p>As peças se juntam. Do prompt certo nasce a imagem que estava só na sua cabeça.</p></div>
-          <div class="pane"><h2>Transformar.</h2><p>E a imagem ganha movimento. Do zero ao vídeo pronto para postar.</p><a class="btn ghost" href="#cursos">Ver os cursos <span aria-hidden="true">→</span></a></div>
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="chip glass label load" style="animation-delay:.05s"><i></i>Cursos de imagem e vídeo com IA</span>
+        <h1 class="display load" style="animation-delay:.12s">Camer IA</h1>
+        <p class="slogan load" style="animation-delay:.22s">Aprender. Imaginar. Transformar.</p>
+        <p class="big hero-p load" style="animation-delay:.3s">Transforme suas ideias em criações extraordinárias com o poder da inteligência artificial.</p>
+        <div class="row load" style="animation-delay:.38s">
+          <a class="btn y" href="#cursos">Conhecer os cursos <svg><use href="#i-down"/></svg></a>
+          <a class="btn g" href="#sobre">Sobre a Camer IA</a>
+        </div>
+        <div class="trust load" style="animation-delay:.46s">
+          <span><svg style="color:var(--yel)"><use href="#i-checkc"/></svg>2 cursos completos</span>
+          <span><svg style="color:var(--yel)"><use href="#i-checkc"/></svg>12 aulas em cada</span>
+          <span><svg style="color:var(--yel)"><use href="#i-checkc"/></svg>Garantia de 7 dias</span>
         </div>
       </div>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="panel load" style="animation-delay:.1s"><span class="label">Matrículas abertas</span><strong>Imagens &amp; vídeos com IA</strong></div>
+        <div class="photo duo" id="photo"><img src="https://images.unsplash.com/photo-1707919021498-bf1cebc43aa1?crop=entropy&cs=srgb&fm=jpg&q=80&w=800" alt="" loading="eager" onerror="this.remove()"></div>
+        <div class="float glass f1"><b><svg style="color:var(--blue)"><use href="#i-image"/></svg></b>Imagens com IA</div>
+        <div class="float f2"><b><svg style="color:var(--blue)"><use href="#i-play"/></svg></b>Vídeos com IA</div>
+        <div class="pricecard"><span class="label">A partir de</span><span class="price">R$ 29,90</span><span class="small" style="font-weight:600">por curso · acesso imediato</span></div>
+        <div class="cube"></div>
+      </div>
     </div>
   </section>
- </div>
 
-  <section class="band" id="sobre" aria-labelledby="t-sobre">
-    <div class="wrap about">
-      <figure>
-        <svg viewBox="0 0 400 500" role="img" aria-label="Ilustração: uma mesa de criação com um monitor mostrando uma imagem gerada por IA e uma janela de vídeo ao lado">
-          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#14402e"/></linearGradient></defs>
-          <rect width="400" height="500" fill="#0b0b0b"/>
-          <rect x="60" y="110" width="280" height="190" rx="14" fill="#161616" stroke="#2c2c2c"/>
-          <rect x="76" y="126" width="248" height="158" rx="8" fill="url(#g1)" opacity=".85"/>
-          <circle cx="270" cy="170" r="22" fill="#e9fff4" opacity=".9"/>
-          <path d="M76 284 150 200l50 50 40-34 84 68z" fill="#0b2a1e"/>
-          <rect x="185" y="300" width="30" height="50" fill="#1d1d1d"/>
-          <rect x="130" y="348" width="140" height="12" rx="6" fill="#262626"/>
-          <rect x="250" y="64" width="110" height="70" rx="10" fill="#111" stroke="#3ddc97"/>
-          <path d="M296 86v26l22-13z" fill="#3ddc97"/>
-          <rect x="30" y="390" width="340" height="8" rx="4" fill="#1c1c1c"/>
-          <g fill="#2a2a2a"><rect x="40" y="420" width="90" height="10" rx="5"/><rect x="40" y="440" width="150" height="10" rx="5"/><rect x="40" y="460" width="120" height="10" rx="5"/></g>
-        </svg>
-      </figure>
-      <div>
-        <p class="k">Quem ensina</p>
-        <h2 id="t-sobre">Criador da Camer IA</h2>
-        <p class="mute" style="margin-top:10px">Professor e criador de imagens e vídeos com IA</p>
-        <blockquote>A Camer IA é um projeto de uma pessoa só. Eu escrevo cada aula, passo a passo, e sou eu quem responde as suas mensagens. A ideia é simples: mostrar o caminho mais curto entre uma ideia na cabeça e uma imagem ou um vídeo pronto, sem enrolação e por um preço que cabe no bolso.</blockquote>
-        <div class="ctas">
-          <a class="btn" href="https://wa.me/5561991382566">Falar comigo no WhatsApp</a>
-          <a class="btn ghost" href="https://instagram.com/cameriaofc">Instagram @cameriaofc</a>
+  <section class="band yellow sobre" id="sobre">
+    <div class="wrap">
+      <p class="kicker label rv"><i></i>Sobre a Camer IA</p>
+      <p class="lead words">A Camer IA nasceu com o propósito de tornar o aprendizado sobre inteligência artificial mais acessível, prático e criativo.</p>
+      <div class="mission">
+        <div class="rv"><p class="label">Nossa missão</p><p class="big">Ensinar pessoas a transformar ideias em imagens, vídeos e projetos digitais utilizando ferramentas de IA.</p></div>
+        <div class="stats">
+          <div class="stat rv"><span class="num">02</span>cursos completos</div>
+          <div class="stat rv" style="transition-delay:.08s"><span class="num">24</span>aulas no total</div>
+          <div class="stat rv" style="transition-delay:.16s"><span class="num">7</span>dias de garantia</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="t-why">
+  <section class="band" id="cursos">
+    <div class="glow1"></div><div class="glow2"></div>
     <div class="wrap">
-      <h2 id="t-why">Por que aprender com a Camer IA</h2>
-      <ul class="grid4" id="why"></ul>
-    </div>
-  </section>
-
-  <section class="band" id="como-funciona" aria-labelledby="t-how">
-    <div class="wrap">
-      <h2 id="t-how">Como funciona</h2>
-      <p class="mute" style="margin-top:12px">Três passos entre você e a sua primeira criação com IA.</p>
-      <ol class="steps">
-        <li><h3>Escolha o curso</h3><p>Imagens com IA, Vídeos com IA ou os dois. Cada um tem sua página de compra.</p>
-          <div class="ctas"><a class="btn ghost" href="https://pay.kiwify.com.br/eSQhGfa">Comprar Imagens com IA</a><a class="btn ghost" href="https://pay.kiwify.com.br/EePQS8N">Comprar Vídeos com IA</a></div></li>
-        <li><h3>Pague pela Kiwify</h3><p>O pagamento é feito em ambiente seguro da Kiwify e o acesso chega no seu e-mail.</p></li>
-        <li><h3>Leia e crie</h3><p>Leia as 12 aulas na ordem e saia de cada uma com algo pronto para mostrar.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band" id="cursos" aria-labelledby="t-cursos">
-    <div class="wrap">
-      <h2 id="t-cursos">Dois cursos, o mesmo preço</h2>
-      <p class="mute" style="margin-top:12px">Comece pelo que você mais quer criar. Dá para fazer os dois.</p>
-      <div class="courses" id="courseList"></div>
-      <p class="fine" style="margin-top:18px">Ao comprar, você concorda com os <a href="#termos">Termos de uso</a> e a <a href="#reembolso">Política de reembolso</a>. Os dados de pagamento são tratados pela Kiwify.</p>
-    </div>
-  </section>
-
-  <section class="band" id="perguntas" aria-labelledby="t-faq">
-    <div class="wrap faq">
-      <div>
-        <h2 id="t-faq">Perguntas frequentes</h2>
-        <p class="mute" style="margin:14px 0 18px">Não achou sua resposta?</p>
-        <a class="btn ghost" href="https://wa.me/5561991382566">Pergunte no WhatsApp <span aria-hidden="true">→</span></a>
+      <div class="head rv">
+        <div><p class="kicker label" style="color:var(--yel)"><i></i>Nossos cursos</p><h2 class="h2" style="color:var(--yel)">Escolha por onde começar</h2></div>
+        <p class="big" style="color:rgba(255,255,255,.82)">Dois cursos diretos ao ponto, com aulas em texto para você estudar no seu ritmo e aplicar logo em seguida.</p>
       </div>
-      <div id="faqList"></div>
+      <div class="cards" id="cards"></div>
+      <p class="small" style="color:rgba(255,255,255,.7);margin-top:24px;position:relative">Ao comprar, você concorda com os <a href="#termos" style="text-decoration:underline">Termos de uso</a> e a <a href="#reembolso" style="text-decoration:underline">Política de reembolso</a>. O pagamento é feito pela Kiwify.</p>
     </div>
   </section>
+
+  <section class="band yellow" id="vantagens">
+    <div class="wrap">
+      <div class="head rv">
+        <div><p class="kicker label"><i></i>Vantagens</p><h2 class="h2">Por que escolher a Camer IA?</h2></div>
+        <p class="big">Tudo foi pensado para você aprender rápido, sem enrolação, e usar o que aprendeu de verdade.</p>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <section class="band cta">
+    <div class="sh s1"></div><div class="sh s2"></div><div class="sh s3"></div><div class="sh s4"></div>
+    <div class="wrap">
+      <p class="label rv">Comece hoje</p>
+      <h2 class="display words">Suas ideias merecem ganhar vida.</h2>
+      <p class="big rv">Escolha seu curso e comece agora: acesso imediato, aulas em texto e garantia de 7 dias.</p>
+      <a class="btn y rv" href="#cursos">Comece a aprender <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
 </div>
 
-<article class="doc" id="legal" hidden aria-live="polite"></article>
-</main>
+<div class="docwrap" id="legalwrap" hidden><article class="doc" id="legal" aria-live="polite"></article></div>
 
 <footer id="contato">
   <div class="wrap">
-    <div class="fcols">
-      <div><h2>Cursos</h2><ul><li><a href="https://pay.kiwify.com.br/eSQhGfa">Imagens com IA</a></li><li><a href="https://pay.kiwify.com.br/EePQS8N">Vídeos com IA</a></li><li><a href="#cursos">Preços</a></li></ul></div>
-      <div><h2>Camer IA</h2><ul><li><a href="#sobre">Sobre</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#perguntas">Perguntas</a></li></ul></div>
-      <div><h2>Contato</h2><ul><li><a href="https://wa.me/5561991382566">WhatsApp +55 61 99138-2566</a></li><li><a href="https://instagram.com/cameriaofc">Instagram @cameriaofc</a></li><li><span class="js-email"></span></li></ul></div>
-      <div><h2>Legal</h2><ul><li><a href="#privacidade">Política de privacidade</a></li><li><a href="#termos">Termos de uso</a></li><li><a href="#cookies">Política de cookies</a></li><li><a href="#reembolso">Política de reembolso</a></li></ul></div>
+    <div class="cols">
+      <div>
+        <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg>Camer IA</a>
+        <p class="label" style="color:var(--yel)">Aprender. Imaginar. Transformar.</p>
+        <p class="fdesc">Cursos práticos para criar imagens e vídeos com inteligência artificial.</p>
+        <div class="socs">
+          <a class="soc glass" href="https://instagram.com/cameriaofc" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a class="soc glass" href="https://wa.me/5561991382566" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><p class="label">Navegação</p><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#cursos">Cursos</a><a href="#vantagens">Vantagens</a></div>
+      <div><p class="label">Contato</p><a href="https://instagram.com/cameriaofc" target="_blank" rel="noopener">Instagram · @cameriaofc</a><a href="https://wa.me/5561991382566" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div><p class="label">Legal</p><a href="#privacidade">Política de privacidade</a><a href="#termos">Termos de uso</a><a href="#cookies">Política de cookies</a><a href="#reembolso">Política de reembolso</a></div>
     </div>
-    <div class="company" aria-label="Dados da empresa">
-      <span><b>Camer IA</b></span>
-      <span>Responsável: <span class="js-nome"></span> · <span class="js-doc"></span></span>
-      <span>E-mail: <span class="js-email"></span> · WhatsApp: +55 61 99138-2566</span>
-      <span>Venda e atendimento apenas on-line.</span>
-    </div>
-    <div class="legalbar">
-      <span>© 2026 Camer IA · Aprender. Imaginar. Transformar.</span>
-      <button class="btn ghost" id="reopenCookie" type="button" style="min-height:40px;font-size:14px">Aviso de cookies</button>
+    <div class="fbot">
+      <span>© 2026 Camer IA · <span class="js-nome"></span> · <span class="js-doc"></span></span>
+      <button class="linkbtn" id="reopenCookie" type="button">Aviso de cookies</button>
     </div>
   </div>
 </footer>
 
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
   <p>Este site não usa cookies de rastreamento, publicidade ou analytics. Guardamos só uma informação no seu navegador para lembrar que você viu este aviso. Ao clicar em comprar, você vai para a Kiwify, que tem suas próprias regras.</p>
-  <div class="row"><button class="btn" id="okCookie" type="button">Entendi</button><a href="#cookies">Ler a política de cookies</a></div>
+  <div class="row"><button class="btn y" id="okCookie" type="button">Entendi</button><a href="#cookies">Ler a política de cookies</a></div>
 </div>
 
 <script>
@@ -316,67 +374,78 @@ const EMPRESA = {
   email: "gustavogsouza.2014@gmail.com",
   endereco: ""
 };
-const preenchido = v => !/preencher|Nome completo|seudominio/.test(v);
-const fmt = v => preenchido(v) ? v : `<span class="fill" title="Preencha este dado">${v}</span>`;
 const putAll = () => {
-  document.querySelectorAll('.js-nome').forEach(e => e.innerHTML = fmt(EMPRESA.nome));
-  document.querySelectorAll('.js-doc').forEach(e => e.innerHTML = fmt(EMPRESA.documento));
-  document.querySelectorAll('.js-email').forEach(e => e.innerHTML = fmt(EMPRESA.email));
-  document.querySelectorAll('.js-end').forEach(e => e.innerHTML = fmt(EMPRESA.endereco));
+  document.querySelectorAll('.js-nome').forEach(e => e.textContent = EMPRESA.nome);
+  document.querySelectorAll('.js-doc').forEach(e => e.textContent = EMPRESA.documento);
 };
 
-const ico = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round"/></svg>';
-const why = [
-  ["Direto ao ponto","Um módulo com 12 aulas em texto por curso. Você lê em poucos dias e já começa a criar.","M4 12h14m-5-5 5 5-5 5"],
-  ["Preço que cabe no bolso","R$ 29,90 por curso, pago uma vez pela Kiwify.","M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H7"],
-  ["Resultado para postar","Cada aula termina com algo pronto: uma imagem, uma cena, um vídeo curto.","M4 5h16v14H4zM9 9v6l5-3z"],
-  ["Leia no seu tempo","Aulas em texto para ler quando e onde quiser, e voltar ao passo a passo sempre que precisar.","M5 4h10l4 4v12H5zM9 12h6M9 16h6"]
-];
-document.getElementById('why').innerHTML = why.map(([t,d,p]) => `<li><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}" fill="none" stroke="#3ddc97" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${t}</h3><p>${d}</p></li>`).join('');
-
-const feats = ["1 módulo com 12 aulas em texto","Aulas em texto, no seu ritmo","Acesso enviado por e-mail","Pagamento seguro pela Kiwify","7 dias para desistir, com reembolso integral"];
+const svg = (id, c) => `<svg${c?` style="color:${c}"`:''}><use href="#${id}"/></svg>`;
+const inc = ["1 módulo com 12 aulas","Aulas em texto, para estudar no seu ritmo","Acesso imediato após a compra","Garantia de 7 dias"];
 const courses = [
-  {n:"Vídeos com IA",tag:"Mais procurado",d:"Aprenda a transformar ideias e imagens em vídeos curtos, prontos para as redes.",x:"Do prompt ao vídeo pronto",u:"https://pay.kiwify.com.br/EePQS8N"},
-  {n:"Imagens com IA",tag:"",d:"Aprenda a criar imagens do zero com IA, do primeiro prompt ao resultado final.",x:"Do prompt à imagem pronta",u:"https://pay.kiwify.com.br/eSQhGfa"}
+  {k:"img",n:"01",icon:"i-image",title:"Criação de Imagens com IA",desc:"Aprenda a transformar suas ideias em imagens incríveis utilizando ferramentas de inteligência artificial.",
+   img:"https://images.unsplash.com/photo-1674305281997-b6538532f388?crop=entropy&cs=srgb&fm=jpg&q=80&w=1000",
+   ben:["Do zero ao primeiro resultado, mesmo sem experiência","Como escrever comandos que geram imagens de qualidade","Estilo, luz e composição aplicados na prática","Imagens prontas para redes sociais e projetos"],url:"https://pay.kiwify.com.br/eSQhGfa"},
+  {k:"vid",n:"02",icon:"i-play",title:"Criação de Vídeos com IA",desc:"Descubra como criar vídeos criativos e profissionais utilizando recursos de inteligência artificial.",
+   img:"https://images.unsplash.com/photo-1603126004251-d01882b9bfd3?crop=entropy&cs=srgb&fm=jpg&q=80&w=1000",
+   ben:["Transforme ideias e imagens em vídeos curtos","Movimento, câmera e ritmo explicados de forma simples","Vídeos para Reels, anúncios e apresentações","Do roteiro ao vídeo final, passo a passo"],url:"https://pay.kiwify.com.br/EePQS8N"}
 ];
-document.getElementById('courseList').innerHTML = courses.map(c => `<article class="course"><div class="top"><h3>${c.n}</h3>${c.tag?`<span class="tag">${c.tag}</span>`:''}</div><p class="price">R$ 29,90</p><p class="mute">${c.d}</p><ul>${[feats[0],c.x,...feats.slice(1)].map(f=>`<li>${ico}<span>${f}</span></li>`).join('')}</ul><a class="btn" href="${c.u}">Comprar ${c.n} <span aria-hidden="true">→</span></a></article>`).join('');
+const buy = u => `<a class="btn y" href="${u}" target="_blank" rel="noopener">Comprar agora ${svg('i-up')}</a>`;
+document.getElementById('cards').innerHTML = courses.map((c,i) => `
+<article class="card rv" style="transition-delay:${i*.12}s">
+  <div class="duo"><img src="${c.img}" alt="" loading="lazy" onerror="this.remove()"><span class="tag label"><b>${svg(c.icon,'var(--blue)')}</b>Curso ${c.n}</span></div>
+  <div class="cbody">
+    <p class="label">1 módulo · 12 aulas · texto</p>
+    <h3 class="h3">${c.title}</h3>
+    <p class="desc">${c.desc}</p>
+    <ul class="ben">${c.ben.map(b=>`<li><i>${svg('i-check','var(--yel)')}</i>${b}</li>`).join('')}</ul>
+    <div class="sep"></div>
+    <div class="pr"><span class="price">R$ 29,90</span><span>pagamento único · garantia de 7 dias</span></div>
+    <div class="row"><button class="btn g" type="button" data-open="m-${c.k}">Conhecer curso</button>${buy(c.url)}</div>
+  </div>
+</article>
+<dialog id="m-${c.k}" aria-labelledby="mt-${c.k}">
+  <div class="mtop"><span class="label">Curso ${c.n} · detalhes</span><button class="x glass" type="button" data-close aria-label="Fechar">${svg('i-x')}</button></div>
+  <h3 class="h3" id="mt-${c.k}">${c.title}</h3>
+  <p class="desc">${c.desc}</p>
+  <ul class="inc"><li class="label" style="color:var(--yel)">O que está incluso</li>${inc.map(t=>`<li><i>${svg('i-check','var(--yel)')}</i>${t}</li>`).join('')}</ul>
+  <div class="mfoot"><span class="price">R$ 29,90</span>${buy(c.url)}</div>
+</dialog>`).join('');
 
-const faq = [
-  ["Preciso saber alguma coisa de IA antes?","Não. Os cursos foram pensados para quem está começando: você aprende do primeiro prompt até o resultado pronto para postar."],
-  ["Quantas aulas tem cada curso?","Cada curso tem 1 módulo com 12 aulas em texto. São 24 aulas somando os dois."],
-  ["Quanto custa?","R$ 29,90 por curso, em pagamento único pela Kiwify. Não é assinatura."],
-  ["Como recebo o acesso?","Depois que o pagamento é aprovado, a Kiwify envia o acesso para o e-mail que você usou na compra."],
-  ["E se eu não gostar?",'Você tem 7 dias, contados da compra, para desistir e receber o valor integral de volta, como garante o Código de Defesa do Consumidor. Veja como pedir na <a href="#reembolso">Política de reembolso</a>.'],
-  ["Como tiro uma dúvida?","É só mandar mensagem no WhatsApp +55 61 99138-2566. Sou eu mesmo quem responde."]
+const tiles = [
+  ["i-rocket","Aprendizado prático e acessível","Aulas diretas, em linguagem simples, pensadas para quem está começando."],
+  ["i-stack","Conteúdo organizado e didático","Um módulo com 12 aulas em sequência: você sempre sabe qual é o próximo passo."],
+  ["i-palette","Desenvolvimento da criatividade","Exercícios que ajudam você a sair do óbvio e criar com estilo próprio."],
+  ["i-case","Aplicação em projetos reais","Use o que aprendeu em posts, anúncios, apresentações e trabalhos para clientes."]
 ];
-document.getElementById('faqList').innerHTML = faq.map(([q,a],i) => `<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+document.getElementById('tiles').innerHTML = tiles.map(([ic,t,d],i) => `<div class="tile rv" style="transition-delay:${i*.08}s"><div class="top"><span class="ic">${svg(ic,'var(--yel)')}</span><span class="n">0${i+1}</span></div><h3 class="h3">${t}</h3><p>${d}</p></div>`).join('');
 
-/* ===== Rolagem: troca os textos Aprender / Imaginar / Transformar ===== */
-const scrolly = document.getElementById('scrolly'), story = document.getElementById('story'), heroEl = document.getElementById('topo');
-const panes = [...document.querySelectorAll('.pane')], cnum = document.getElementById('cnum');
-const bars = [...document.querySelectorAll('.bars i')];
-const clamp = v => Math.max(0, Math.min(1, v));
-let active = -1;
-const progress = () => {
-  const st = -scrolly.getBoundingClientRect().top, hh = heroEl.offsetHeight;
-  const R = Math.max(1, story.offsetHeight - innerHeight);
-  const q = clamp((st - hh) / R);
-  const p = st < hh ? 0 : q < .4 ? 0 : q < .76 ? 1 : 2;
-  const barP = st < hh ? [0,0,0] : [clamp(q/.4), clamp((q-.4)/.36), clamp((q-.76)/.24)];
-  bars.forEach((b,i) => b.style.setProperty('--p', barP[i]));
-  scrolly.classList.toggle('in-hero', st < hh*.6);
-  if (p !== active) { active = p; panes.forEach((el,i) => el.classList.toggle('on', i===p)); cnum.textContent = '0' + (p+1); }
-};
-addEventListener('scroll', progress, {passive:true});
-addEventListener('resize', progress);
-progress();
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) { document.getElementById(o.dataset.open).showModal(); return; }
+  if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
+  if (e.target.tagName === 'DIALOG') e.target.close();
+});
 
-/* Páginas legais */
+document.querySelectorAll('.words').forEach(el => {
+  el.innerHTML = el.textContent.trim().split(/\s+/).map((w,i) => `<span class="w" style="transition-delay:${i*.04}s">${w}</span>`).join(' ');
+});
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.2, rootMargin:'0px 0px -40px 0px'});
+const watch = () => document.querySelectorAll('.rv:not(.in),.words:not(.in)').forEach(el => io.observe(el));
+watch();
+
+const stage = document.getElementById('stage'), photo = document.getElementById('photo');
+if (matchMedia('(hover:hover)').matches) {
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    photo.style.transform = `rotateY(${14 + x*12}deg) rotateX(${4 - y*10}deg)`;
+  });
+  stage.addEventListener('pointerleave', () => photo.style.transform = '');
+}
+
 const upd = "Última atualização: 22 de novembro de 2026";
-const back = '<a class="back" href="#topo">← Voltar para o site</a>';
-const E = () => ({n:fmt(EMPRESA.nome), d:fmt(EMPRESA.documento), e:fmt(EMPRESA.email), a:fmt(EMPRESA.endereco)});
+const back = '<a class="back" href="#inicio">← Voltar para o site</a>';
+const x = {n:EMPRESA.nome, d:EMPRESA.documento, e:EMPRESA.email};
 const pages = {
-  privacidade: () => { const x=E(); return `${back}<h1>Política de privacidade</h1><p class="upd">${upd}</p>
+  privacidade: () => `${back}<h1>Política de privacidade</h1><p class="upd">${upd}</p>
 <p>Esta política explica como a Camer IA trata dados pessoais, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018, LGPD).</p>
 <h2>Quem é o responsável</h2><p>A Camer IA é operada por ${x.n}, ${x.d}, com atendimento apenas on-line. Contato para assuntos de privacidade: ${x.e} ou WhatsApp +55 61 99138-2566.</p>
 <h2>Quais dados tratamos</h2><ul><li><b>Navegação no site:</b> o site não tem formulários, não usa analytics e não usa cookies de rastreamento. A hospedagem (Cloudflare) registra dados técnicos como endereço IP para segurança e funcionamento.</li><li><b>Contato pelo WhatsApp ou Instagram:</b> seu nome, número ou perfil e o conteúdo das mensagens que você enviar.</li><li><b>Compra:</b> feita na Kiwify, que coleta nome, e-mail, CPF e dados de pagamento. A Camer IA recebe da Kiwify apenas o necessário para liberar o acesso e dar suporte (nome, e-mail e status da compra). Não temos acesso aos dados do seu cartão.</li></ul>
@@ -384,8 +453,8 @@ const pages = {
 <h2>Com quem compartilhamos</h2><p>Kiwify (pagamentos e entrega do curso), Meta (WhatsApp e Instagram, quando você nos procura por lá) e Cloudflare (hospedagem). Cada um tem sua própria política de privacidade.</p>
 <h2>Por quanto tempo guardamos</h2><p>Pelo tempo necessário para cumprir as finalidades acima e os prazos exigidos por lei, como os fiscais. Depois disso, os dados são apagados.</p>
 <h2>Seus direitos</h2><p>Você pode pedir a qualquer momento (art. 18 da LGPD): confirmação de que tratamos seus dados, acesso, correção, exclusão, portabilidade, informação sobre compartilhamento e revogação de consentimento. Peça por ${x.e} ou pelo WhatsApp. Você também pode reclamar à ANPD (Autoridade Nacional de Proteção de Dados).</p>
-<h2>Mudanças</h2><p>Esta política pode ser atualizada. A data no topo mostra a versão em vigor.</p>`; },
-  termos: () => { const x=E(); return `${back}<h1>Termos de uso</h1><p class="upd">${upd}</p>
+<h2>Mudanças</h2><p>Esta política pode ser atualizada. A data no topo mostra a versão em vigor.</p>`,
+  termos: () => `${back}<h1>Termos de uso</h1><p class="upd">${upd}</p>
 <p>Ao usar este site ou comprar um curso da Camer IA, você concorda com estes termos. A Camer IA é operada por ${x.n}, ${x.d}.</p>
 <h2>O que é vendido</h2><p>Dois cursos digitais em texto: Imagens com IA e Vídeos com IA. Cada um tem 1 módulo com 12 aulas e custa R$ 29,90, em pagamento único pela Kiwify. O acesso é enviado ao e-mail usado na compra.</p>
 <h2>Acesso</h2><p>O acesso é pessoal e intransferível. Não é permitido compartilhar login, revender, copiar ou publicar as aulas, no todo ou em parte.</p>
@@ -395,34 +464,31 @@ const pages = {
 <h2>Sem promessa de ganhos</h2><p>Os cursos ensinam técnicas. Não há garantia de resultados financeiros, seguidores ou vendas.</p>
 <h2>Reembolso</h2><p>Veja a <a href="#reembolso">Política de reembolso</a>.</p>
 <h2>Lei e foro</h2><p>Estes termos seguem as leis brasileiras, incluindo o Código de Defesa do Consumidor. Fica eleito o foro do domicílio do consumidor.</p>
-<h2>Contato</h2><p>${x.e} ou WhatsApp +55 61 99138-2566.</p>`; },
+<h2>Contato</h2><p>${x.e} ou WhatsApp +55 61 99138-2566.</p>`,
   cookies: () => `${back}<h1>Política de cookies</h1><p class="upd">${upd}</p>
 <h2>O que são cookies</h2><p>São pequenos arquivos que um site guarda no seu navegador para lembrar informações.</p>
 <h2>O que este site usa</h2><ul><li><b>Cookies de rastreamento, publicidade ou analytics:</b> nenhum. Não usamos Google Analytics, Meta Pixel nem ferramentas parecidas.</li><li><b>Armazenamento local essencial:</b> uma única informação ("aviso de cookies visto") para não mostrar o aviso de novo. Não identifica você.</li><li><b>Hospedagem:</b> a Cloudflare pode usar cookies técnicos de segurança, necessários para proteger o site.</li></ul>
 <h2>Sites de terceiros</h2><p>Ao clicar em comprar, WhatsApp ou Instagram, você sai deste site. Kiwify e Meta têm suas próprias políticas de cookies.</p>
 <h2>Como apagar</h2><p>Você pode apagar os dados do site nas configurações do seu navegador a qualquer momento.</p>
 <p class="note">Se algum dia o site passar a usar analytics ou pixel de anúncios, esta política será atualizada e o aviso vai pedir sua permissão antes de ativá-los.</p>`,
-  reembolso: () => { const x=E(); return `${back}<h1>Política de reembolso</h1><p class="upd">${upd}</p>
+  reembolso: () => `${back}<h1>Política de reembolso</h1><p class="upd">${upd}</p>
 <h2>Prazo de 7 dias</h2><p>Você pode desistir da compra em até 7 dias corridos, contados da data da compra, sem precisar explicar o motivo. Esse é o direito de arrependimento do art. 49 do Código de Defesa do Consumidor.</p>
 <h2>Valor devolvido</h2><p>O reembolso é integral: os R$ 29,90 pagos voltam para você.</p>
 <h2>Como pedir</h2><ul><li>Pela Kiwify: use o link de reembolso no e-mail de confirmação da compra ou na área do aluno.</li><li>Se tiver dificuldade, fale com a Camer IA por ${x.e} ou WhatsApp +55 61 99138-2566 que eu ajudo a fazer o pedido.</li></ul>
 <h2>Quando o dinheiro volta</h2><p>Depois que o pedido é aprovado, o estorno é feito pela Kiwify no mesmo meio de pagamento. No cartão de crédito, o valor pode aparecer em uma das próximas faturas, conforme o banco emissor. No Pix ou boleto, a devolução é feita em conta.</p>
-<h2>Depois do reembolso</h2><p>O acesso ao curso é cancelado.</p>`; },
+<h2>Depois do reembolso</h2><p>O acesso ao curso é cancelado.</p>`
 };
 
-const home = document.getElementById('home'), legal = document.getElementById('legal');
-const homeIds = ['topo','sobre','perguntas','contato','cursos','como-funciona','conteudo',''];
+const home = document.getElementById('home'), legalwrap = document.getElementById('legalwrap'), legal = document.getElementById('legal');
 const route = () => {
   const h = location.hash.slice(1);
   if (pages[h]) {
-    legal.innerHTML = pages[h](); legal.hidden = false; home.hidden = true; window.scrollTo(0,0);
-    document.title = legal.querySelector('h1').textContent + ' — Camer IA';
-  } else if (homeIds.includes(h) || document.getElementById(h)) {
-    legal.hidden = true; home.hidden = false; document.title = 'Camer IA — Cursos';
-    if (h) { const el = document.getElementById(h); el && el.scrollIntoView(); }
+    legal.innerHTML = pages[h](); legalwrap.hidden = false; home.hidden = true; window.scrollTo(0,0);
+    document.title = legal.querySelector('h1').textContent + ' · Camer IA';
   } else {
-    legal.innerHTML = `${back}<h1>Página não encontrada</h1><p>O endereço que você abriu não existe. Volte para o início ou veja os cursos.</p><p style="margin-top:20px"><a class="btn" href="#cursos">Ver os cursos</a></p>`;
-    legal.hidden = false; home.hidden = true; document.title = 'Página não encontrada — Camer IA';
+    const wasLegal = !legalwrap.hidden;
+    legalwrap.hidden = true; home.hidden = false; document.title = 'Camer IA · Cursos de imagens e vídeos com IA';
+    if (wasLegal) { const el = h && document.getElementById(h); el ? el.scrollIntoView() : window.scrollTo(0,0); watch(); }
   }
 };
 window.addEventListener('hashchange', route);
@@ -437,6 +503,5 @@ document.getElementById('reopenCookie').addEventListener('click', () => ck.class
 putAll(); route();
 }
 </script>
-<script src="/glass.js" defer></script>
 </body>
 </html>

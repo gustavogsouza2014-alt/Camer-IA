@@ -33,7 +33,7 @@ person_profiles: 'identified_only'
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preload" as="image" href="/video/poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/video/urso-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -138,7 +138,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .menu-mob.aberto a:nth-child(3) { transition-delay: 120ms; }
 .menu-mob.aberto a:nth-child(4) { transition-delay: 180ms; }
 
-/* abertura com o filme da lente */
+/* abertura com o filme */
 .abertura { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #000; }
 .filme { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; animation: afastar 16s var(--ease) both; }
 @keyframes afastar { from { transform: scale(1.1); } to { transform: scale(1.02); } }
@@ -168,6 +168,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tempo .rec { width: 7px; height: 7px; border-radius: 50%; background: var(--laranja); box-shadow: 0 0 0 4px rgba(255,66,42,.22); }
 .trilho { position: relative; width: 140px; height: 2px; border-radius: 2px; overflow: hidden; background: var(--linha); }
 .trilho i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--tinta); }
+@media (max-width: 900px) { .filme { object-position: 64% 50%; } .sombra { background: linear-gradient(to bottom, rgba(5,5,6,.8) 0%, rgba(5,5,6,.3) 28%, rgba(5,5,6,0) 40%), linear-gradient(to top, rgba(5,5,6,.95) 0%, rgba(5,5,6,.7) 34%, rgba(5,5,6,0) 58%); } }
 @media (max-height: 640px) { .abertura-texto p { display: none; } .botoes { margin-top: 0; } }
 
 /* entrada */
@@ -414,7 +415,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 <main id="conteudo">
   <section class="abertura" id="inicio" aria-labelledby="titulo-inicio">
-    <video class="filme" id="filme" muted playsinline preload="auto" poster="/video/poster.jpg" aria-hidden="true"></video>
+    <video class="filme" id="filme" muted playsinline loop preload="auto" poster="/video/urso-poster.jpg" aria-hidden="true"></video>
     <div class="mergulho" id="mergulho" aria-hidden="true"></div>
     <div class="sombra" aria-hidden="true"></div>
 
@@ -439,7 +440,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
           <li class="numero"><b><small class="antes">R$</small>29,90</b><span>cada curso</span></li>
           <li class="numero"><b>7<small>dias</small></b><span>de garantia</span></li>
         </ul>
-        <div class="tempo" aria-hidden="true"><span class="rec"></span><b id="tempo-agora">00:00</b><span class="trilho"><i id="trilho"></i></span><span id="tempo-total">00:08</span></div>
+        <div class="tempo" aria-hidden="true"><span class="rec"></span><b id="tempo-agora">00:00</b><span class="trilho"><i id="trilho"></i></span><span id="tempo-total">00:07</span></div>
       </div>
     </div>
   </section>
@@ -684,7 +685,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var trilho = $('#trilho');
   var tempoAgora = $('#tempo-agora');
   var mmss = function (s) { s = Math.max(0, Math.floor(s)); return '00:' + (s < 10 ? '0' : '') + s; };
-  filme.src = window.matchMedia('(min-width: 900px)').matches ? '/video/lente.mp4' : '/video/lente-720.mp4';
+  filme.src = window.matchMedia('(min-width: 900px)').matches ? '/video/urso.mp4' : '/video/urso-720.mp4';
   var mergulhando = false;
   var aberturaVisivel = true;
   var quadro = 0;
@@ -711,13 +712,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (filme.readyState >= 1) segurarFim(); else filme.addEventListener('loadedmetadata', segurarFim, { once: true });
   } else {
     if (filme.readyState >= 2) comecar(); else filme.addEventListener('loadeddata', comecar, { once: true });
-    filme.addEventListener('timeupdate', function () {
-      if (!mergulhando && filme.duration && filme.currentTime > filme.duration - 0.9) {
-        mergulhando = true;
-        mergulho.classList.remove('claro');
-      }
-    });
-    filme.addEventListener('ended', comecar);
     quadro = requestAnimationFrame(tique);
   }
   function rodarFilme() {

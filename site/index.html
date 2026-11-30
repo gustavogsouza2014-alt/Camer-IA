@@ -102,7 +102,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* botões em pílula com bolinha de ícone */
 .pilula { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; white-space: nowrap; border-radius: 999px; font: 600 15px/1 var(--sans); transition: transform 500ms var(--ease), background-color 300ms var(--ease), border-color 300ms var(--ease); -webkit-tap-highlight-color: transparent; }
-.pilula:active { transform: scale(.97); transition-duration: 120ms; }
+.pilula:active { transform: scale(.97); transition-duration: 100ms; }
+/* resposta no toque: o botão afunda na hora em que o dedo encosta */
+.amostras button:active, .ico-btn:active, .cookies-acoes button:active, .btn-texto:active, .botao-menu:active, .nav-centro a:active, .setas button:active:not(:disabled) { transform: scale(.97); transition-duration: 100ms; }
+.contato:active { transform: scale(.985); transition-duration: 100ms; }
+.faq-item summary:active .mais { transform: scale(.9); transition-duration: 100ms; }
+.faq-item[open] summary:active .mais { transform: rotate(45deg) scale(.9); }
 .pilula-clara { background: var(--tinta); color: #000; padding: 7px 7px 7px 22px; }
 .pilula-vidro { color: var(--tinta); padding: 7px 22px 7px 7px; }
 .bola { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; transition: transform 500ms var(--ease); }
@@ -113,25 +118,32 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* topo */
 .topo { position: fixed; inset: 0 0 auto; z-index: 60; transition: background-color 400ms var(--ease), border-color 400ms var(--ease), -webkit-backdrop-filter 400ms, backdrop-filter 400ms; border-bottom: 1px solid transparent; }
-.topo.rolou { background: rgba(5,5,6,.62); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom-color: var(--linha); }
+.topo.rolou { background: rgba(5,5,6,.62); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+/* borda de rolagem: um esmaecer suave onde o conteúdo passa por baixo, em vez de uma linha */
+.topo::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none; background: linear-gradient(to bottom, rgba(5,5,6,.38), rgba(5,5,6,0)); opacity: 0; transition: opacity 400ms var(--ease); }
+.topo.rolou::after { opacity: 1; }
+/* nunca vidro em cima de vidro: dentro do topo já fosco, o menu e o botão ficam só com o contorno */
+.topo.rolou .vidro, .topo.menu-aberto .vidro { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.topo.menu-aberto { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.topo.menu-aberto::after { opacity: 0; }
 .topo-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: calc(14px + env(safe-area-inset-top, 0px)) var(--side-r) 14px var(--side-l); }
-.marca { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 400 26px/1 var(--serif); letter-spacing: .01em; white-space: nowrap; }
+.marca { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 400 26px/1 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
 .marca svg { width: 28px; height: 28px; }
 .nav-centro { display: none; gap: 4px; padding: 5px; border-radius: 999px; }
-.nav-centro a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13px; letter-spacing: .02em; color: var(--tinta-2); transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+.nav-centro a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13px; letter-spacing: .02em; color: var(--tinta-2); transition: background-color 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease); }
 .nav-centro a[aria-current="true"] { background: var(--tinta); color: #000; }
 .topo-cta { display: none; min-height: 44px; padding: 5px 5px 5px 18px; font-size: 13px; }
 .topo-cta .bola { width: 32px; height: 32px; }
 .botao-menu { position: relative; width: 44px; height: 44px; border-radius: 50%; z-index: 2; }
-.botao-menu i { position: absolute; left: 13px; right: 13px; height: 1.6px; background: var(--tinta); transition: top 500ms var(--ease), transform 500ms var(--ease); }
-.botao-menu i:first-child { top: 18px; }
-.botao-menu i:last-child { top: 25px; }
-.botao-menu[aria-expanded="true"] i:first-child { top: 21.5px; transform: rotate(45deg); }
-.botao-menu[aria-expanded="true"] i:last-child { top: 21.5px; transform: rotate(-45deg); }
+.botao-menu i { position: absolute; left: 13px; right: 13px; top: 21.5px; height: 1.6px; background: var(--tinta); transition: transform 500ms var(--ease); }
+.botao-menu i:first-child { transform: translateY(-3.5px); }
+.botao-menu i:last-child { transform: translateY(3.5px); }
+.botao-menu[aria-expanded="true"] i:first-child { transform: rotate(45deg); }
+.botao-menu[aria-expanded="true"] i:last-child { transform: rotate(-45deg); }
 
 .menu-mob { position: fixed; inset: 0; z-index: 59; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 100px var(--side-r) calc(40px + env(safe-area-inset-bottom)) var(--side-l); background: rgba(5,5,6,.94); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); opacity: 0; visibility: hidden; transition: opacity 500ms var(--ease), visibility 0s linear 500ms; }
 .menu-mob.aberto { opacity: 1; visibility: visible; transition-delay: 0s; }
-.menu-mob a { font: 400 clamp(44px, 12vw, 60px)/1.08 var(--serif); opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+.menu-mob a { font: 400 clamp(44px, 12vw, 60px)/1.08 var(--serif); letter-spacing: -.02em; opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
 .menu-mob a.destaque { font-style: italic; color: var(--laranja); }
 .menu-mob.aberto a { opacity: 1; transform: none; }
 .menu-mob.aberto a:nth-child(2) { transition-delay: 60ms; }
@@ -161,7 +173,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .numeros { display: flex; flex-direction: column; gap: 20px; width: 100%; }
 .numeros-lista { display: flex; gap: clamp(16px, 3vw, 48px); width: 100%; }
 .numero { flex: 1; min-width: 0; padding-top: 12px; border-top: 1px solid var(--linha-forte); }
-.numero b { display: block; font: 400 clamp(32px, 3.4vw, 52px)/1 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.numero b { display: block; font: 400 clamp(32px, 3.4vw, 52px)/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .numero small { margin-left: 4px; font: 400 12px var(--sans); letter-spacing: .04em; color: var(--tinta-2); }
 .numero small.antes { margin: 0 4px 0 0; }
 .numero span { display: block; margin-top: 8px; font-size: 12px; line-height: 1.35; color: var(--tinta-2); }
@@ -195,7 +207,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .v-dica svg { width: 14px; height: 14px; }
 .anel { position: absolute; inset: 0; z-index: 1; }
 .orbe { position: absolute; left: 50%; top: 50%; width: min(70%, 320px); margin-left: calc(min(70%, 320px) / -2); transform-origin: 50% 50%; will-change: transform, opacity; }
-.orbe-in { animation: flutuar 5s ease-in-out infinite; }
+.orbe-in { position: relative; animation: flutuar 5s ease-in-out infinite; }
+.orbe-in::after { content: ""; position: absolute; inset: 0; border-radius: 28px; background: #000; opacity: var(--escuro, 0); pointer-events: none; }
 .orbe:nth-child(2) .orbe-in { animation-duration: 5.8s; animation-delay: -1.6s; }
 @keyframes flutuar { 0%, 100% { transform: translateY(-10px); } 50% { transform: translateY(10px); } }
 .orbe img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; outline: 1px solid rgba(255,255,255,.14); outline-offset: -1px; box-shadow: 0 30px 60px -12px rgba(0,0,0,.55), 0 12px 24px -8px rgba(0,0,0,.35); user-select: none; -webkit-user-drag: none; }
@@ -221,20 +234,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .v-rotulo { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
 .v-rotulo b { font-weight: 600; letter-spacing: .1em; }
 .amostras { display: flex; gap: 8px; }
-.amostras button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); font-size: 13px; font-weight: 600; transition: background-color 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease); }
+.amostras button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); font-size: 13px; font-weight: 600; transition: background-color 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease), transform 300ms var(--ease); }
 .amostras button i { width: 22px; height: 22px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 -3px 6px rgba(0,0,0,.28), inset 0 2px 3px rgba(255,255,255,.35), 0 0 0 1px rgba(255,255,255,.25); }
 .amostras button[aria-checked="true"] { background: var(--ink); color: var(--bg-b); border-color: var(--ink); }
 .v-base { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; max-width: 640px; margin: 22px auto 0; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
 .setas { display: flex; gap: 10px; }
-.setas button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 36%, transparent); transition: background-color 300ms, transform 200ms var(--ease); }
-.setas button:active { transform: scale(.94); }
+.setas button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 36%, transparent); transition: background-color 300ms, transform 300ms var(--ease); }
 .setas button:disabled { opacity: .35; cursor: default; }
 .setas svg { width: 17px; height: 17px; }
 .lema { display: none; text-align: center; font: italic 400 19px/1.3 var(--serif); opacity: .9; }
 .conta { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .conta-nome { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .82; }
 .conta-linha { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
-.conta-linha b { font: 400 34px/1 var(--serif); }
+.conta-linha b { font: 400 34px/1 var(--serif); letter-spacing: -.02em; }
 .conta-linha span { font-size: 13px; font-weight: 600; opacity: .62; }
 .barrinha { position: relative; width: 80px; height: 2px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--ink) 25%, transparent); }
 .barrinha i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); }
@@ -251,12 +263,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sobre-intro { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; color: var(--tinta); max-width: 40ch; text-wrap: pretty; }
 .pilares { display: grid; gap: 0; margin-top: 40px; border-top: 1px solid var(--linha); }
 .pilar { display: grid; gap: 6px; padding: 24px 0; border-bottom: 1px solid var(--linha); }
-.pilar h3 { font: 400 28px/1.15 var(--serif); }
+.pilar h3 { font: 400 28px/1.15 var(--serif); letter-spacing: -.01em; }
 .pilar h3 em { color: var(--laranja); }
 
 .faq-lista { margin-top: 48px; border-top: 1px solid var(--linha); }
 .faq-item { border-bottom: 1px solid var(--linha); }
-.faq-item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 18px 0; cursor: pointer; font: 400 clamp(22px, 2.4vw, 28px)/1.2 var(--serif); transition: color 200ms var(--ease); }
+.faq-item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 18px 0; cursor: pointer; font: 400 clamp(22px, 2.4vw, 28px)/1.2 var(--serif); letter-spacing: -.01em; transition: color 200ms var(--ease); }
 .faq-item summary::-webkit-details-marker { display: none; }
 .mais { position: relative; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1px solid var(--linha-forte); transition: transform 400ms var(--ease), background-color 300ms var(--ease), border-color 300ms var(--ease); }
 .mais::before, .mais::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.6px; margin: -.8px 0 0 -6px; background: currentColor; }
@@ -272,13 +284,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .contato .ico svg { width: 24px; height: 24px; }
 .contato .txt { flex: 1; display: grid; gap: 2px; min-width: 0; }
 .contato .txt span { font-size: 14px; color: var(--tinta-2); }
-.contato .txt strong { font: 400 clamp(24px, 3vw, 32px)/1.15 var(--serif); white-space: nowrap; }
+.contato .txt strong { font: 400 clamp(24px, 3vw, 32px)/1.15 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
 
 .rodape { padding: 64px 0 calc(104px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); }
 .rodape-grade { display: grid; gap: 32px; }
 .rodape-lema { margin-top: 12px; font: italic 400 22px/1.3 var(--serif); color: var(--tinta-2); }
 .sociais { display: flex; gap: 8px; margin-top: 20px; }
-.ico-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background-color 300ms var(--ease), border-color 300ms var(--ease); }
+.ico-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background-color 300ms var(--ease), border-color 300ms var(--ease), transform 300ms var(--ease); }
 .ico-btn svg { width: 19px; height: 19px; }
 .legais { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .legais a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tinta-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color 200ms, text-decoration-color 200ms; }
@@ -293,14 +305,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .politica[open] { display: flex; flex-direction: column; }
 .politica::backdrop { background: rgba(0,0,0,.7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .politica-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px 24px; border-bottom: 1px solid var(--linha); }
-.politica-topo h2 { font: 400 28px/1.15 var(--serif); }
+.politica-topo h2 { font: 400 28px/1.15 var(--serif); letter-spacing: -.01em; }
 .politica-corpo { padding: 24px; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 16px; color: var(--tinta-2); }
 .politica-corpo h3 { font: 600 16px/1.3 var(--sans); color: var(--tinta); margin-top: 8px; }
 .politica-corpo ul { list-style: disc; padding-left: 20px; display: grid; gap: 6px; }
 .politica-corpo a { color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
 .politica-corpo .atual { font-size: 13px; color: var(--tinta-3); }
 .politica-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn-texto { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.btn-texto { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: transform 300ms var(--ease); }
 .sem-js .politica:target { display: block; position: fixed; inset: 5vh 0 auto; margin: 0 auto; z-index: 150; overflow: auto; }
 
 .cookies { position: fixed; z-index: 70; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); border-radius: 28px; padding: 20px; display: grid; gap: 14px; background: rgba(11,11,13,.94); border: 1px solid var(--linha-forte); box-shadow: 0 24px 64px rgba(0,0,0,.6); opacity: 0; transform: translateY(16px); visibility: hidden; transition: opacity 400ms var(--ease), transform 400ms var(--ease), visibility 0s linear 400ms; }
@@ -308,7 +320,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cookies p { font-size: 14.5px; line-height: 1.5; color: var(--tinta-2); }
 .cookies p a { color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
 .cookies-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.cookies-acoes button { min-height: 48px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.cookies-acoes button { min-height: 48px; border-radius: 999px; font-size: 15px; font-weight: 600; transition: transform 300ms var(--ease); }
 .cookies-acoes .sim { background: var(--tinta); color: #000; }
 
 .barra { position: fixed; z-index: 65; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 20px; border-radius: 999px; background: rgba(11,11,13,.72); transform: translateY(calc(100% + 24px)); visibility: hidden; transition: transform 500ms var(--ease), visibility 0s linear 500ms; }
@@ -383,12 +395,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (min-width: 1280px) { :root { --sec: 160px; } }
 
+/* menos movimento: troca deslize por esmaecer, mantém as trocas de cor (sem salto de brilho) */
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .filme, .sobe, .orbe-in, .v-sombra { animation: none; }
-  .revela { opacity: 1; transform: none; transition: none; }
-  .vitrine { transition: none; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
+  .filme, .orbe-in, .v-sombra { animation: none; }
+  .sobe { animation: aparecer 400ms ease both; }
+  .revela { transform: none; transition: opacity 400ms ease; }
+  .menu-mob a { transform: none; transition: opacity 300ms ease; }
+  .menu-mob.aberto a { transition-delay: 0s !important; }
+  .cookies { transform: none; transition: opacity 250ms ease, visibility 0s linear 250ms; }
+  .barra { transform: none; opacity: 0; transition: opacity 250ms ease, visibility 0s linear 250ms; }
+  .barra.ativo { opacity: 1; transition-delay: 0s; }
+  .faq-item::details-content { transition: opacity 250ms ease, content-visibility 250ms allow-discrete; }
+  .pilula:hover, .v-cta:hover, .contato:hover { transform: none !important; }
+  .pilula:hover .bola, .v-cta:hover .bola { transform: none; }
+  .botao-menu i { transition: none; }
+}
+/* menos transparência: superfícies sólidas, sem desfoque */
+@media (prefers-reduced-transparency: reduce) {
+  .vidro, .topo.rolou, .menu-mob, .politica::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .vidro { background: #141416; }
+  .topo.rolou, .menu-mob { background: #050506; }
+  .cookies { background: #0b0b0d; }
+}
+/* mais contraste: texto mais forte, fundos sólidos e contorno definido */
+@media (prefers-contrast: more) {
+  :root { --tinta-2: rgba(244,242,239,.88); --tinta-3: rgba(244,242,239,.76); --linha: rgba(244,242,239,.42); --linha-forte: rgba(244,242,239,.66); }
+  .vidro { background: #0e0e10; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: rgba(244,242,239,.66); }
+  .topo.rolou, .menu-mob { background: #050506; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 </style>
 </head>
@@ -683,6 +718,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var mqReduz = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reduz = mqReduz.matches;
   var corpo = document.body;
+  /* sem isso o Safari do iPhone não mostra o :active (o botão não afunda no toque) */
+  document.addEventListener('touchstart', function () {}, { passive: true });
 
   /* ---------- filme da abertura ---------- */
   var filme = $('#filme');
@@ -757,6 +794,7 @@ document.addEventListener('DOMContentLoaded', function () {
     botaoMenu.setAttribute('aria-label', sim ? 'Fechar menu' : 'Abrir menu');
     linksMenu.forEach(function (a) { a.tabIndex = sim ? 0 : -1; });
     corpo.classList.toggle('travado', sim);
+    topo.classList.toggle('menu-aberto', sim);
     if (sim) linksMenu[0].focus();
   }
   botaoMenu.addEventListener('click', function () { abrirMenu(!menu.classList.contains('aberto')); });
@@ -834,7 +872,7 @@ document.addEventListener('DOMContentLoaded', function () {
       el.style.transform = 'translate(' + x.toFixed(1) + 'px, calc(-50% + ' + y.toFixed(1) + 'px)) scale(' + escala.toFixed(3) + ')';
       el.style.zIndex = String(Math.round((1 - k) * 100));
       el.style.opacity = (1 - 0.5 * k).toFixed(3);
-      el.style.filter = 'brightness(' + (1 - 0.3 * k).toFixed(3) + ')';
+      el.style.setProperty('--escuro', (0.3 * k).toFixed(3));
       el.classList.toggle('lado', j !== idx);
       if (j === idx) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
     });
@@ -859,17 +897,28 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var suave = function (t) { return 1 - Math.pow(1 - t, 4); };
-  var animando = 0;
-  function animarAte(alvo, dur) {
+  /* mola (amortecimento + resposta, como a Apple): parte sempre da posição atual e herda a velocidade,
+     então dá pra pegar no meio do caminho e mudar de ideia sem salto */
+  var animando = 0, vel = 0; /* vel em cursos por segundo */
+  function animarAte(alvo, opc) {
+    opc = opc || {};
     cancelAnimationFrame(animando);
-    if (reduz) { pos = alvo; posicionar(); return; }
-    var de = pos, t0 = performance.now();
+    if (typeof opc.vel === 'number') vel = opc.vel;
+    if (reduz) { pos = alvo; vel = 0; posicionar(); return; }
+    var resposta = 0.4, amortecimento = opc.amortecimento || 1;
+    var rigidez = Math.pow(2 * Math.PI / resposta, 2);
+    var atrito = 4 * Math.PI * amortecimento / resposta;
+    var t0 = performance.now();
     (function quadroTrilho(t) {
-      var k = Math.min(1, (t - t0) / dur);
-      pos = de + (alvo - de) * suave(k);
+      var dt = Math.min(0.032, Math.max(0, (t - t0) / 1000)); t0 = t;
+      for (var n = 0; n < 4; n++) {
+        var h = dt / 4;
+        vel += (-rigidez * (pos - alvo) - atrito * vel) * h;
+        pos += vel * h;
+      }
+      if (Math.abs(pos - alvo) < 0.0005 && Math.abs(vel) < 0.01) { pos = alvo; vel = 0; posicionar(); return; }
       posicionar();
-      if (k < 1) animando = requestAnimationFrame(quadroTrilho);
+      animando = requestAnimationFrame(quadroTrilho);
     })(t0);
   }
   var setaAnt = $('#v-ant'), setaProx = $('#v-prox');
@@ -877,10 +926,10 @@ document.addEventListener('DOMContentLoaded', function () {
     setaAnt.disabled = idx === 0;
     setaProx.disabled = idx === CURSOS.length - 1;
   }
-  function ir(i) {
+  function ir(i, opc) {
     i = Math.max(0, Math.min(CURSOS.length - 1, i));
     if (i !== idx) { idx = i; pintar(i); atualizarSetas(); }
-    animarAte(i, 800);
+    animarAte(i, opc);
   }
   if ('ResizeObserver' in window) new ResizeObserver(posicionar).observe(anel);
 
@@ -901,39 +950,56 @@ document.addEventListener('DOMContentLoaded', function () {
   var palco = $('.v-produto');
   var arrasto = null, acabouArrasto = false;
   var dica = $('#v-dica');
+  var vaoAtual = function () { return anel.clientWidth * (window.innerWidth <= 1000 ? 0.56 : 0.33); };
+  /* borda elástica: quanto mais passa do limite, menos acompanha o dedo */
+  var elastico = function (passou, tam) { return (passou * tam * 0.55) / (tam + 0.55 * Math.abs(passou)); };
+  /* onde o gesto vai parar, pela desaceleração da rolagem da Apple */
+  var projetar = function (v) { return (v / 1000) * 0.998 / (1 - 0.998); };
   palco.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    arrasto = { x: e.clientX, y: e.clientY, base: idx, ativo: false, id: e.pointerId };
+    arrasto = { x: e.clientX, y: e.clientY, ativo: false, id: e.pointerId, hist: [] };
   });
   palco.addEventListener('pointermove', function (e) {
     if (!arrasto || e.pointerId !== arrasto.id) return;
     var dx = e.clientX - arrasto.x, dy = e.clientY - arrasto.y;
     if (!arrasto.ativo) {
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
       arrasto.ativo = true;
       mexeu = true; parar();
       cancelAnimationFrame(animando);
+      /* segura de onde o curso está agora (mesmo no meio da animação), sem pular */
+      arrasto.x = e.clientX; arrasto.base = pos; vel = 0; dx = 0;
       try { palco.setPointerCapture(e.pointerId); } catch (er) {}
       palco.classList.add('arrastando');
     }
-    var vao = anel.clientWidth * (window.innerWidth <= 1000 ? 0.56 : 0.33);
+    var agora = performance.now();
+    arrasto.hist.push({ x: e.clientX, t: agora });
+    while (arrasto.hist.length > 2 && agora - arrasto.hist[0].t > 100) arrasto.hist.shift();
+    var vao = vaoAtual(), fim = CURSOS.length - 1;
     var p = arrasto.base - dx / vao;
-    if (p < 0) p = p * 0.3;
-    if (p > CURSOS.length - 1) p = CURSOS.length - 1 + (p - CURSOS.length + 1) * 0.3;
+    if (p < 0) p = -elastico(-p * vao, vao) / vao;
+    if (p > fim) p = fim + elastico((p - fim) * vao, vao) / vao;
     pos = p;
     posicionar();
   });
   function soltar(e) {
     if (!arrasto || e.pointerId !== arrasto.id) return;
-    var foi = arrasto.ativo;
-    var dx = e.clientX - arrasto.x;
+    var foi = arrasto.ativo, h = arrasto.hist;
     palco.classList.remove('arrastando');
     arrasto = null;
     if (!foi) return;
     acabouArrasto = true; setTimeout(function () { acabouArrasto = false; }, 50);
     dica.classList.add('sumiu');
-    var alvo = Math.abs(dx) > 40 ? Math.round(pos + (dx < 0 ? 0.3 : -0.3)) : Math.round(pos);
-    ir(alvo);
+    /* velocidade do dedo na soltura (px/s), passada para a mola sem emenda */
+    var vx = 0;
+    if (h.length > 1) {
+      var a = h[0], b = h[h.length - 1];
+      if (b.t > a.t && performance.now() - b.t < 80) vx = (b.x - a.x) / ((b.t - a.t) / 1000);
+    }
+    var vao = vaoAtual();
+    var alvo = Math.round(pos - projetar(vx) / vao);
+    /* quica um pouco só quando o gesto teve impulso */
+    ir(alvo, { vel: -vx / vao, amortecimento: Math.abs(vx) > 300 ? 0.8 : 1 });
   }
   palco.addEventListener('pointerup', soltar);
   palco.addEventListener('pointercancel', soltar);

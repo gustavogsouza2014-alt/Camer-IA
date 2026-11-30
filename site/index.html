@@ -181,7 +181,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .v-titulo-sec { font: 500 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; opacity: .82; }
 .v-grade { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "produto produto" "tag tag" "titulo titulo" "texto texto" "preco preco" "curso curso" "cta cta"; max-width: 640px; margin: 0 auto; }
 .v-esq, .v-dir { display: contents; }
-.v-produto { grid-area: produto; position: relative; height: min(40svh, 360px); }
+.v-produto { grid-area: produto; position: relative; height: min(40svh, 360px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.v-produto.arrastando { cursor: grabbing; }
+.orbe.lado { cursor: pointer; }
+.v-dica { position: absolute; left: 0; right: 0; bottom: -6px; z-index: 2; display: flex; transition: opacity 400ms var(--ease); align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font-size: 12px; letter-spacing: .04em; opacity: .78; }
+.v-dica.sumiu { opacity: 0; }
+.v-dica svg { width: 14px; height: 14px; }
 .anel { position: absolute; inset: 0; z-index: 1; }
 .orbe { position: absolute; left: 50%; top: 50%; width: min(70%, 320px); margin-left: calc(min(70%, 320px) / -2); transform-origin: 50% 50%; will-change: transform, opacity; }
 .orbe-in { animation: flutuar 5s ease-in-out infinite; }
@@ -217,6 +222,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .setas { display: flex; gap: 10px; }
 .setas button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 36%, transparent); transition: background-color 300ms, transform 200ms var(--ease); }
 .setas button:active { transform: scale(.94); }
+.setas button:disabled { opacity: .35; cursor: default; }
 .setas svg { width: 17px; height: 17px; }
 .lema { display: none; text-align: center; font: italic 400 19px/1.3 var(--serif); opacity: .9; }
 .conta { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
@@ -471,6 +477,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       <div class="v-produto">
         <div class="anel" id="anel"></div>
         <div class="v-sombra" aria-hidden="true"></div>
+        <p class="v-dica" id="v-dica" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5 1.5 7 5 10.5M9 3.5 12.5 7 9 10.5"/></svg>Arraste para o lado ou use as setas</p>
       </div>
 
       <div class="v-dir">
@@ -781,7 +788,7 @@ document.addEventListener('DOMContentLoaded', function () {
     b.setAttribute('aria-label', c.rotulo);
     b.style.setProperty('--sw', c.amostra);
     b.innerHTML = '<i aria-hidden="true"></i>' + c.nome;
-    b.addEventListener('click', function () { mexeu = true; ir(i); reiniciar(); });
+    b.addEventListener('click', function () { mexeu = true; ir(i); parar(); });
     amostras.appendChild(b);
   });
   amostras.addEventListener('keydown', function (e) {
@@ -790,7 +797,7 @@ document.addEventListener('DOMContentLoaded', function () {
     mexeu = true;
     ir(idx + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1));
     amostras.children[idx].focus();
-    reiniciar();
+    parar();
   });
 
   var orbes = CURSOS.map(function (c, j) {
@@ -802,22 +809,22 @@ document.addEventListener('DOMContentLoaded', function () {
     return el;
   });
 
+  /* os cursos ficam lado a lado: o escolhido no centro, o outro aparecendo ao lado */
   function posicionar() {
     var w = anel.clientWidth, h = anel.clientHeight;
-    var raio = w * (window.innerWidth <= 1000 ? 0.42 : 0.4);
+    var celular = window.innerWidth <= 1000;
+    var vao = w * (celular ? 0.56 : 0.4);
     orbes.forEach(function (el, j) {
-      var a = ((j - pos) * -PASSO) % 360;
-      if (a > 180) a -= 360;
-      if (a < -180) a += 360;
-      var r = a * Math.PI / 180;
-      var z = (Math.cos(r) + 1) / 2;
-      var escala = 0.3 + 0.7 * Math.pow(z, 2.4);
-      var x = Math.sin(r) * raio;
-      var y = (1 - z) * h * 0.2;
+      var d = j - pos;
+      var k = Math.min(1, Math.abs(d));
+      var escala = 1 - (celular ? 0.42 : 0.48) * k;
+      var x = d * vao;
+      var y = k * h * 0.06;
       el.style.transform = 'translate(' + x.toFixed(1) + 'px, calc(-50% + ' + y.toFixed(1) + 'px)) scale(' + escala.toFixed(3) + ')';
-      el.style.zIndex = String(Math.round(z * 100));
-      el.style.opacity = Math.min(1, Math.max(0, (z - 0.08) * 2.4)).toFixed(3);
-      el.style.filter = 'brightness(' + (0.7 + 0.3 * z).toFixed(3) + ')';
+      el.style.zIndex = String(Math.round((1 - k) * 100));
+      el.style.opacity = (1 - 0.5 * k).toFixed(3);
+      el.style.filter = 'brightness(' + (1 - 0.3 * k).toFixed(3) + ')';
+      el.classList.toggle('lado', j !== idx);
       if (j === idx) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
     });
   }
@@ -841,24 +848,28 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var suave = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-  function ir(i, dir) {
-    var n = CURSOS.length;
-    i = ((i % n) + n) % n;
-    if (i === idx || ocupado) return;
-    var delta = dir || (i > idx ? 1 : -1);
-    var de = pos, para = pos + delta;
-    idx = i;
-    pintar(i);
-    if (reduz) { pos = para; posicionar(); return; }
-    ocupado = true;
-    var t0 = performance.now(), dur = 1000;
-    (function quadroAnel(t) {
+  var suave = function (t) { return 1 - Math.pow(1 - t, 4); };
+  var animando = 0;
+  function animarAte(alvo, dur) {
+    cancelAnimationFrame(animando);
+    if (reduz) { pos = alvo; posicionar(); return; }
+    var de = pos, t0 = performance.now();
+    (function quadroTrilho(t) {
       var k = Math.min(1, (t - t0) / dur);
-      pos = de + (para - de) * suave(k);
+      pos = de + (alvo - de) * suave(k);
       posicionar();
-      if (k < 1) requestAnimationFrame(quadroAnel); else ocupado = false;
+      if (k < 1) animando = requestAnimationFrame(quadroTrilho);
     })(t0);
+  }
+  var setaAnt = $('#v-ant'), setaProx = $('#v-prox');
+  function atualizarSetas() {
+    setaAnt.disabled = idx === 0;
+    setaProx.disabled = idx === CURSOS.length - 1;
+  }
+  function ir(i) {
+    i = Math.max(0, Math.min(CURSOS.length - 1, i));
+    if (i !== idx) { idx = i; pintar(i); atualizarSetas(); }
+    animarAte(i, 800);
   }
   if ('ResizeObserver' in window) new ResizeObserver(posicionar).observe(anel);
 
@@ -868,11 +879,54 @@ document.addEventListener('DOMContentLoaded', function () {
     if (reduz || mexeu || pausado || !vitrineVisivel || document.hidden) return;
     void barrinha.offsetWidth;
     barrinha.classList.add('correndo');
-    timer = setTimeout(function () { ir(idx + 1, 1); reiniciar(); }, 6000);
+    timer = setTimeout(function () { ir(idx === CURSOS.length - 1 ? 0 : idx + 1); reiniciar(); }, 6000);
   }
   function rodarVitrine() { if (vitrineVisivel && !document.hidden) reiniciar(); else parar(); }
-  $('#v-prox').addEventListener('click', function () { mexeu = true; ir(idx + 1, 1); reiniciar(); });
-  $('#v-ant').addEventListener('click', function () { mexeu = true; ir(idx - 1, -1); reiniciar(); });
+  setaProx.addEventListener('click', function () { mexeu = true; dica.classList.add('sumiu'); ir(idx + 1); parar(); });
+  setaAnt.addEventListener('click', function () { mexeu = true; dica.classList.add('sumiu'); ir(idx - 1); parar(); });
+  orbes.forEach(function (el, j) { el.addEventListener('click', function () { if (j !== idx && !acabouArrasto) { mexeu = true; ir(j); parar(); } }); });
+
+  /* arrastar para o lado (dedo ou mouse) */
+  var palco = $('.v-produto');
+  var arrasto = null, acabouArrasto = false;
+  var dica = $('#v-dica');
+  palco.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    arrasto = { x: e.clientX, y: e.clientY, base: idx, ativo: false, id: e.pointerId };
+  });
+  palco.addEventListener('pointermove', function (e) {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    var dx = e.clientX - arrasto.x, dy = e.clientY - arrasto.y;
+    if (!arrasto.ativo) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      arrasto.ativo = true;
+      mexeu = true; parar();
+      cancelAnimationFrame(animando);
+      try { palco.setPointerCapture(e.pointerId); } catch (er) {}
+      palco.classList.add('arrastando');
+    }
+    var vao = anel.clientWidth * (window.innerWidth <= 1000 ? 0.56 : 0.4);
+    var p = arrasto.base - dx / vao;
+    if (p < 0) p = p * 0.3;
+    if (p > CURSOS.length - 1) p = CURSOS.length - 1 + (p - CURSOS.length + 1) * 0.3;
+    pos = p;
+    posicionar();
+  });
+  function soltar(e) {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    var foi = arrasto.ativo;
+    var dx = e.clientX - arrasto.x;
+    palco.classList.remove('arrastando');
+    arrasto = null;
+    if (!foi) return;
+    acabouArrasto = true; setTimeout(function () { acabouArrasto = false; }, 50);
+    dica.classList.add('sumiu');
+    var alvo = Math.abs(dx) > 40 ? Math.round(pos + (dx < 0 ? 0.3 : -0.3)) : Math.round(pos);
+    ir(alvo);
+  }
+  palco.addEventListener('pointerup', soltar);
+  palco.addEventListener('pointercancel', soltar);
+
   vitrine.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { pausado = true; parar(); } });
   vitrine.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { pausado = false; reiniciar(); } });
   vitrine.addEventListener('touchstart', function () { mexeu = true; parar(); }, { passive: true });
@@ -881,6 +935,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   posicionar();
   pintar(0);
+  atualizarSetas();
 
   /* ---------- visibilidade das seções ---------- */
   var barra = $('#barra');

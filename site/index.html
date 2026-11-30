@@ -141,6 +141,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* abertura com o filme */
 .abertura { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #000; }
 .filme::-webkit-media-controls, .filme::-webkit-media-controls-panel, .filme::-webkit-media-controls-play-button, .filme::-webkit-media-controls-start-playback-button, .filme::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; pointer-events: none; }
+.filme-img[hidden] { display: none; }
+.filme.filme-img { object-position: 50% 40%; }
 .filme { pointer-events: none; -webkit-user-select: none; user-select: none; }
 .filme { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; animation: afastar 16s var(--ease) both; }
 @keyframes afastar { from { transform: scale(1.1); } to { transform: scale(1.02); } }
@@ -419,6 +421,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 <main id="conteudo">
   <section class="abertura" id="inicio" aria-labelledby="titulo-inicio">
     <video class="filme" id="filme" autoplay muted playsinline webkit-playsinline loop tabindex="-1" preload="auto" disablepictureinpicture disableremoteplayback poster="/video/urso-poster.jpg" aria-hidden="true"><source src="/video/urso.mp4" type="video/mp4" media="(min-width: 900px)"><source src="/video/urso-720.mp4" type="video/mp4"></video>
+    <img class="filme filme-img" id="filme-img" alt="" aria-hidden="true" decoding="async" hidden>
     <div class="sombra" aria-hidden="true"></div>
 
     <p class="posicao sobe" style="animation-delay:.55s">Cursos on-line<b class="tab">12 aulas · R$&nbsp;29,90</b>Imagens &amp; Vídeos</p>
@@ -693,10 +696,6 @@ document.addEventListener('DOMContentLoaded', function () {
   filme.setAttribute('muted', '');
   filme.controls = false;
   filme.removeAttribute('controls');
-  function tocar() {
-    var p = filme.play();
-    if (p && p.catch) p.catch(function () {});
-  }
   function tique() {
     if (filme.duration) {
       trilho.style.width = (filme.currentTime / filme.duration * 100).toFixed(2) + '%';
@@ -704,8 +703,25 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     quadro = requestAnimationFrame(tique);
   }
+  /* economia de bateria bloqueia vídeo automático: nesse caso entra a versão em imagem animada, que sempre toca */
+  var filmeImg = $('#filme-img');
+  var trocou = false;
+  function usarImagem() {
+    if (trocou) return;
+    trocou = true;
+    filmeImg.src = '/video/urso-anim.webp';
+    filmeImg.hidden = false;
+    filme.style.visibility = 'hidden';
+    filme.pause();
+  }
+  function tocar() {
+    if (trocou) return;
+    var p = filme.play();
+    if (p && p.catch) p.catch(function (er) { if (er && er.name === 'NotAllowedError') usarImagem(); });
+  }
   /* no celular o vídeo só carrega quando recebe o comando de tocar, então tocamos já */
   tocar();
+  setTimeout(function () { if (!trocou && filme.paused && aberturaVisivel && !document.hidden) usarImagem(); }, 1800);
   filme.addEventListener('loadedmetadata', function () { if (aberturaVisivel) tocar(); });
   filme.addEventListener('canplay', function () { if (aberturaVisivel && filme.paused) tocar(); });
   /* se o celular bloquear o autoplay (modo de economia de bateria), toca no primeiro toque ou rolagem */
@@ -719,6 +735,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var deve = aberturaVisivel && !document.hidden;
     if (deve && filme.paused) tocar();
     if (!deve && !filme.paused) filme.pause();
+    if (trocou) return;
     cancelAnimationFrame(quadro);
     if (deve) quadro = requestAnimationFrame(tique);
   }

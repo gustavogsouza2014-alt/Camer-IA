@@ -192,7 +192,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .orbe-in { animation: flutuar 5s ease-in-out infinite; }
 .orbe:nth-child(2) .orbe-in { animation-duration: 5.8s; animation-delay: -1.6s; }
 @keyframes flutuar { 0%, 100% { transform: translateY(-10px); } 50% { transform: translateY(10px); } }
-.orbe img { width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 30px 40px rgba(0,0,0,.3)); }
+.orbe img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; outline: 1px solid rgba(255,255,255,.14); outline-offset: -1px; box-shadow: 0 30px 60px -12px rgba(0,0,0,.55), 0 12px 24px -8px rgba(0,0,0,.35); user-select: none; -webkit-user-drag: none; }
 .v-sombra { position: absolute; bottom: 2%; left: 50%; width: 46%; height: 22px; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0,0,0,.42), transparent); animation: sombra 5s ease-in-out infinite; }
 @keyframes sombra { 0%, 100% { transform: translateX(-50%) scale(.86); opacity: .75; } 50% { transform: translateX(-50%) scale(1); opacity: 1; } }
 .v-tag { grid-area: tag; display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .86; }
@@ -360,7 +360,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .v-esq { display: block; max-width: 380px; }
   .v-dir { display: flex; flex-direction: column; align-items: flex-end; justify-self: end; text-align: right; }
   .v-produto { grid-area: auto; height: min(62svh, 600px); }
-  .orbe { width: min(86%, 470px); margin-left: calc(min(86%, 470px) / -2); }
+  .orbe { width: min(78%, 430px); margin-left: calc(min(78%, 430px) / -2); }
   .v-h2 { font-size: clamp(48px, 4.4vw, 76px); }
   .v-lede { font-size: 15.5px; }
   .v-cta { width: auto; justify-content: flex-start; margin-top: 28px; padding: 7px 7px 7px 24px; }
@@ -763,11 +763,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- vitrine: os cursos num anel ---------- */
   var CURSOS = [
-    { nome: 'Imagens', img: '/img/curso-imagens.webp', alt: 'Robô de capacete prateado com fones de ouvido', fundo: ['#ff5a36', '#8f1d07'], tinta: '#fff8f2', amostra: '#FF422A',
+    { nome: 'Imagens', img: '/img/curso-imagens.webp', alt: 'Rapaz criando imagens com IA no computador', fundo: ['#ff5a36', '#8f1d07'], tinta: '#fff8f2', amostra: '#FF422A',
       tag: 'Curso on-line · Imagens com IA', titulo: ['Do comando certo', 'à sua imagem.'],
       texto: 'Do comando certo à imagem que você imaginou. São 12 aulas em texto para ler no celular, no seu ritmo.',
       cta: 'Quero criar imagens', link: 'https://pay.kiwify.com.br/eSQhGfa', rotulo: 'Criação de imagens com IA' },
-    { nome: 'Vídeos', img: '/img/curso-videos.webp', alt: 'Lente de câmera com reflexos roxos', fundo: ['#3a3a40', '#09090b'], tinta: '#f4f2ef', amostra: '#2c2c31',
+    { nome: 'Vídeos', img: '/img/curso-videos.webp', alt: 'Rapaz editando um vídeo feito com IA no computador', fundo: ['#3a3a40', '#09090b'], tinta: '#f4f2ef', amostra: '#2c2c31',
       tag: 'Curso on-line · Vídeos com IA', titulo: ['Ideias que viram', 'vídeos com IA.'],
       texto: 'Transforme ideias em vídeos com IA, passo a passo. São 12 aulas em texto para ler no celular, no seu ritmo.',
       cta: 'Quero criar vídeos', link: 'https://pay.kiwify.com.br/EePQS8N', rotulo: 'Criação de vídeos com IA' }
@@ -803,7 +803,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var orbes = CURSOS.map(function (c, j) {
     var el = document.createElement('div');
     el.className = 'orbe';
-    el.innerHTML = '<div class="orbe-in"><img src="' + c.img + '" alt="' + c.alt + '" width="640" height="' + (j ? 624 : 597) + '" draggable="false" decoding="async"></div>';
+    el.innerHTML = '<div class="orbe-in"><img src="' + c.img + '" alt="' + c.alt + '" width="800" height="800" draggable="false" decoding="async"></div>';
     if (j) el.setAttribute('aria-hidden', 'true');
     anel.appendChild(el);
     return el;
@@ -813,7 +813,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function posicionar() {
     var w = anel.clientWidth, h = anel.clientHeight;
     var celular = window.innerWidth <= 1000;
-    var vao = w * (celular ? 0.56 : 0.4);
+    var vao = w * (celular ? 0.56 : 0.33);
     orbes.forEach(function (el, j) {
       var d = j - pos;
       var k = Math.min(1, Math.abs(d));
@@ -905,7 +905,7 @@ document.addEventListener('DOMContentLoaded', function () {
       try { palco.setPointerCapture(e.pointerId); } catch (er) {}
       palco.classList.add('arrastando');
     }
-    var vao = anel.clientWidth * (window.innerWidth <= 1000 ? 0.56 : 0.4);
+    var vao = anel.clientWidth * (window.innerWidth <= 1000 ? 0.56 : 0.33);
     var p = arrasto.base - dx / vao;
     if (p < 0) p = p * 0.3;
     if (p > CURSOS.length - 1) p = CURSOS.length - 1 + (p - CURSOS.length + 1) * 0.3;

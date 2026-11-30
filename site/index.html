@@ -81,7 +81,7 @@ person_profiles: 'identified_only'
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; scrollbar-color: rgba(255,255,255,.22) var(--preto); accent-color: var(--laranja); caret-color: var(--laranja); interpolate-size: allow-keywords; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -114,6 +114,8 @@ ul { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--branco); outline-offset: 3px; }
 :focus:not(:focus-visible) { outline: none; }
+[tabindex="-1"]:focus { outline: none; }
+.btn:focus-visible, .linha-curso:focus-visible, .contato:focus-visible, .ico-btn:focus-visible { outline-color: var(--laranja); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .pular { position: fixed; left: 12px; top: -80px; z-index: 200; padding: 12px 20px; border-radius: 999px; background: var(--branco); color: var(--preto); font-weight: 600; }
 .pular:focus { top: 12px; }
@@ -160,7 +162,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn-cheio { width: 100%; }
 
 .topo { position: fixed; inset: 0 0 auto; z-index: 60; height: 72px; transition: background-color 250ms var(--ease), border-color 250ms var(--ease); border-bottom: 1px solid transparent; }
-.topo.rolou { background: rgba(0,0,0,.86); border-bottom-color: var(--borda); }
+.topo.rolou { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom-color: var(--borda); }
 .topo-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .marca { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; white-space: nowrap; font: 700 18px/1 var(--f-display); font-variation-settings: "wdth" 112; letter-spacing: -.01em; color: var(--branco); }
 .marca svg { height: 32px; width: auto; color: var(--branco); }
@@ -238,7 +240,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cartao::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease); background: radial-gradient(240px circle at var(--x) var(--y), rgba(255,66,42,.18), transparent 70%); }
 .cartao > * { position: relative; }
 .cartao .legenda { color: var(--laranja); }
+.cartao .preco .legenda { color: var(--texto-3); }
 .cartao-cab { display: grid; gap: 12px; }
+.cartao-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pix { width: 40px; height: 40px; flex: none; color: var(--laranja); opacity: .9; }
 .preco { display: grid; gap: 6px; }
 .preco-num { display: flex; align-items: baseline; gap: 10px; }
 .preco-num .moeda { font: 600 20px/1 var(--f-body); color: var(--laranja); }
@@ -263,6 +268,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mais::after { transform: rotate(90deg); }
 .faq-item[open] .mais { transform: rotate(45deg); border-color: var(--laranja); }
 .faq-item .resp { padding: 0 48px 24px 0; color: var(--texto-2); max-width: 62ch; }
+.faq-item::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 300ms var(--ease), opacity 250ms var(--ease), content-visibility 300ms allow-discrete; }
+.faq-item[open]::details-content { block-size: auto; opacity: 1; }
+.faq-item summary { transition: color 200ms var(--ease); }
+.faq-item[open] summary { color: var(--branco); }
 
 .contatos { display: grid; gap: 16px; margin-top: 48px; }
 .contato { min-height: 96px; border-radius: 24px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; transition: border-color 200ms var(--ease), background-color 200ms var(--ease), transform 300ms var(--ease); }
@@ -300,7 +309,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cookies p a { color: var(--branco); text-decoration: underline; text-underline-offset: 3px; }
 .cookies-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-.barra { position: fixed; z-index: 65; left: 0; right: 0; bottom: 0; height: calc(72px + env(safe-area-inset-bottom)); padding: 0 var(--gutter) env(safe-area-inset-bottom); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(0,0,0,.9); border-top: 1px solid var(--borda); transform: translateY(100%); visibility: hidden; transition: transform 300ms var(--ease), visibility 0s linear 300ms; }
+.rodape { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+.barra { position: fixed; z-index: 65; left: 0; right: 0; bottom: 0; height: calc(72px + env(safe-area-inset-bottom)); padding: 0 var(--gutter) env(safe-area-inset-bottom); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(0,0,0,.78); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-top: 1px solid var(--borda); transform: translateY(100%); visibility: hidden; transition: transform 300ms var(--ease), visibility 0s linear 300ms; }
 .barra.ativo { transform: none; visibility: visible; transition-delay: 0s; }
 .barra p { font-size: 14px; line-height: 1.3; color: var(--texto-2); }
 .barra p strong { display: block; color: var(--branco); font-weight: 600; font-size: 15px; }
@@ -354,6 +364,7 @@ section[tabindex="-1"]:focus { outline: none; }
   .botoes .btn { width: auto; padding: 0 28px; }
   .cookies { left: 24px; right: auto; bottom: 24px; width: 400px; }
   .barra { display: none; }
+  .rodape { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
   .cartao { padding: 40px; }
   .contatos { grid-template-columns: 1fr 1fr; }
   .pilares { grid-template-columns: 1fr; }
@@ -367,10 +378,11 @@ section[tabindex="-1"]:focus { outline: none; }
   .topo.rolou { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
   .nav-desk { display: flex; align-items: center; gap: 8px; }
   .nav-desk .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 500; transition: border-color 200ms var(--ease), background-color 200ms var(--ease); }
-  .nav-desk .link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: var(--texto-2); transition: color 200ms var(--ease); }
-  .nav-desk .link:hover, .nav-desk .link[aria-current="true"] { color: var(--branco); }
-  .nav-desk .pill:hover { border-color: var(--borda-hover); background-color: rgba(255,255,255,.10); }
-  .nav-desk .pill[aria-current="true"] { border-color: var(--laranja); }
+  .nav-desk .link { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--texto-2); transition: color 200ms var(--ease), background-color 200ms var(--ease); }
+  .nav-desk .link::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; margin-left: -2px; background: var(--laranja); opacity: 0; transform: translateY(3px); transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+  .nav-desk .link:hover { color: var(--branco); background-color: rgba(255,255,255,.06); }
+  .nav-desk .link[aria-current="true"] { color: var(--branco); }
+  .nav-desk .link[aria-current="true"]::after { opacity: 1; transform: none; }
   .nav-desk .btn { min-height: 44px; padding: 0 20px; font-size: 15px; margin-left: 8px; }
   .nav-mob { display: none; }
   .hero { min-height: max(100svh, 860px); justify-content: flex-end; }
@@ -412,8 +424,8 @@ section[tabindex="-1"]:focus { outline: none; }
       <span>Camer IA</span>
     </a>
     <nav class="nav-desk" aria-label="Menu principal">
-      <a class="pill vidro" href="#sobre">Sobre</a>
-      <a class="pill vidro" href="#perguntas">Perguntas</a>
+      <a class="link" href="#sobre">Sobre</a>
+      <a class="link" href="#perguntas">Perguntas</a>
       <a class="link" href="#contato">Contato</a>
       <a class="btn btn-laranja" href="#cursos">Ver cursos</a>
     </nav>
@@ -513,7 +525,7 @@ section[tabindex="-1"]:focus { outline: none; }
       <div class="cartoes">
         <article class="cartao vidro revela" aria-labelledby="curso-imagens">
           <div class="cartao-cab">
-            <p class="legenda">Imagens</p>
+            <div class="cartao-topo"><p class="legenda">Imagens</p><svg class="pix" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.1" y="1.1" width=".8" height=".8"/><rect x="2.1" y="1.1" width=".8" height=".8"/><rect x="3.1" y="1.1" width=".8" height=".8"/><rect x="4.1" y="1.1" width=".8" height=".8"/><rect x="5.1" y="1.1" width=".8" height=".8"/><rect x="6.1" y="1.1" width=".8" height=".8"/><rect x="7.1" y="1.1" width=".8" height=".8"/><rect x="8.1" y="1.1" width=".8" height=".8"/><rect x="1.1" y="8.1" width=".8" height=".8"/><rect x="2.1" y="8.1" width=".8" height=".8"/><rect x="3.1" y="8.1" width=".8" height=".8"/><rect x="4.1" y="8.1" width=".8" height=".8"/><rect x="5.1" y="8.1" width=".8" height=".8"/><rect x="6.1" y="8.1" width=".8" height=".8"/><rect x="7.1" y="8.1" width=".8" height=".8"/><rect x="8.1" y="8.1" width=".8" height=".8"/><rect x="1.1" y="2.1" width=".8" height=".8"/><rect x="1.1" y="3.1" width=".8" height=".8"/><rect x="1.1" y="4.1" width=".8" height=".8"/><rect x="1.1" y="5.1" width=".8" height=".8"/><rect x="1.1" y="6.1" width=".8" height=".8"/><rect x="1.1" y="7.1" width=".8" height=".8"/><rect x="8.1" y="2.1" width=".8" height=".8"/><rect x="8.1" y="3.1" width=".8" height=".8"/><rect x="8.1" y="4.1" width=".8" height=".8"/><rect x="8.1" y="5.1" width=".8" height=".8"/><rect x="8.1" y="6.1" width=".8" height=".8"/><rect x="8.1" y="7.1" width=".8" height=".8"/><rect x="6.1" y="3.1" width=".8" height=".8"/><rect x="2.1" y="7.1" width=".8" height=".8"/><rect x="3.1" y="7.1" width=".8" height=".8"/><rect x="4.1" y="7.1" width=".8" height=".8"/><rect x="5.1" y="7.1" width=".8" height=".8"/><rect x="6.1" y="7.1" width=".8" height=".8"/><rect x="7.1" y="7.1" width=".8" height=".8"/><rect x="3.1" y="6.1" width=".8" height=".8"/><rect x="4.1" y="6.1" width=".8" height=".8"/><rect x="5.1" y="6.1" width=".8" height=".8"/><rect x="4.1" y="5.1" width=".8" height=".8"/><rect x="6.1" y="6.1" width=".8" height=".8"/></svg></div>
             <h3 class="h3" id="curso-imagens">Criação de imagens com IA</h3>
             <p class="texto">Do comando certo à imagem que você imaginou.</p>
           </div>
@@ -531,7 +543,7 @@ section[tabindex="-1"]:focus { outline: none; }
         </article>
         <article class="cartao vidro revela" aria-labelledby="curso-videos">
           <div class="cartao-cab">
-            <p class="legenda">Vídeos</p>
+            <div class="cartao-topo"><p class="legenda">Vídeos</p><svg class="pix" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.1" y="1.1" width=".8" height=".8"/><rect x="2.1" y="1.1" width=".8" height=".8"/><rect x="3.1" y="1.1" width=".8" height=".8"/><rect x="4.1" y="1.1" width=".8" height=".8"/><rect x="5.1" y="1.1" width=".8" height=".8"/><rect x="6.1" y="1.1" width=".8" height=".8"/><rect x="7.1" y="1.1" width=".8" height=".8"/><rect x="8.1" y="1.1" width=".8" height=".8"/><rect x="1.1" y="8.1" width=".8" height=".8"/><rect x="2.1" y="8.1" width=".8" height=".8"/><rect x="3.1" y="8.1" width=".8" height=".8"/><rect x="4.1" y="8.1" width=".8" height=".8"/><rect x="5.1" y="8.1" width=".8" height=".8"/><rect x="6.1" y="8.1" width=".8" height=".8"/><rect x="7.1" y="8.1" width=".8" height=".8"/><rect x="8.1" y="8.1" width=".8" height=".8"/><rect x="1.1" y="2.1" width=".8" height=".8"/><rect x="1.1" y="3.1" width=".8" height=".8"/><rect x="1.1" y="4.1" width=".8" height=".8"/><rect x="1.1" y="5.1" width=".8" height=".8"/><rect x="1.1" y="6.1" width=".8" height=".8"/><rect x="1.1" y="7.1" width=".8" height=".8"/><rect x="8.1" y="2.1" width=".8" height=".8"/><rect x="8.1" y="3.1" width=".8" height=".8"/><rect x="8.1" y="4.1" width=".8" height=".8"/><rect x="8.1" y="5.1" width=".8" height=".8"/><rect x="8.1" y="6.1" width=".8" height=".8"/><rect x="8.1" y="7.1" width=".8" height=".8"/><rect x="4.1" y="3.1" width=".8" height=".8"/><rect x="4.1" y="4.1" width=".8" height=".8"/><rect x="4.1" y="5.1" width=".8" height=".8"/><rect x="4.1" y="6.1" width=".8" height=".8"/><rect x="5.1" y="4.1" width=".8" height=".8"/><rect x="5.1" y="5.1" width=".8" height=".8"/></svg></div>
             <h3 class="h3" id="curso-videos">Criação de vídeos com IA</h3>
             <p class="texto">Transforme ideias em vídeos com IA, passo a passo.</p>
           </div>
@@ -788,21 +800,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function embaralhar(el) {
     var final = el.textContent;
-    var digitos = '0123456789';
-    var inicio = performance.now();
-    var dur = 600;
-    function passo(agora) {
-      var p = Math.min(1, (agora - inicio) / dur);
-      var fixos = Math.floor(p * final.length);
-      var s = '';
-      for (var i = 0; i < final.length; i++) {
-        var ch = final[i];
-        s += (i < fixos || !/[0-9]/.test(ch)) ? ch : digitos[Math.floor(Math.random() * 10)];
-      }
-      el.textContent = s;
-      if (p < 1) requestAnimationFrame(passo); else el.textContent = final;
-    }
-    requestAnimationFrame(passo);
+    el.textContent = '';
+    var chars = final.split('').map(function (ch) {
+      var a = document.createElement('span');
+      var b = document.createElement('span');
+      a.className = 'pal';
+      b.textContent = ch;
+      a.appendChild(b);
+      el.appendChild(a);
+      return b;
+    });
+    gsap.from(chars, { yPercent: 100, duration: .6, stagger: .05, ease: 'power3.out' });
   }
 
   if (temGsap) {

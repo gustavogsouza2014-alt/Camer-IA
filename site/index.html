@@ -142,8 +142,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .abertura { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #000; }
 .filme { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; animation: afastar 16s var(--ease) both; }
 @keyframes afastar { from { transform: scale(1.1); } to { transform: scale(1.02); } }
-.mergulho { position: absolute; inset: 0; z-index: -2; background: #000; opacity: 1; transition: opacity 900ms var(--ease); pointer-events: none; }
-.mergulho.claro { opacity: 0; }
 .sombra { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(5,5,6,.8) 0%, rgba(5,5,6,.35) 26%, rgba(5,5,6,0) 42%), linear-gradient(to top, #050506 0%, rgba(5,5,6,.82) 12%, rgba(5,5,6,.45) 30%, rgba(5,5,6,0) 50%), radial-gradient(120% 80% at 0% 100%, rgba(5,5,6,.55), transparent 60%); }
 .posicao { position: absolute; z-index: 3; top: calc(108px + env(safe-area-inset-top, 0px)); right: var(--side-r); display: none; text-align: right; font-size: 11px; line-height: 1.9; letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-2); }
 .posicao b { display: block; font-weight: 500; letter-spacing: .14em; color: var(--tinta); }
@@ -168,7 +166,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tempo .rec { width: 7px; height: 7px; border-radius: 50%; background: var(--laranja); box-shadow: 0 0 0 4px rgba(255,66,42,.22); }
 .trilho { position: relative; width: 140px; height: 2px; border-radius: 2px; overflow: hidden; background: var(--linha); }
 .trilho i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--tinta); }
-@media (max-width: 900px) { .filme { object-position: 64% 50%; } .sombra { background: linear-gradient(to bottom, rgba(5,5,6,.8) 0%, rgba(5,5,6,.3) 28%, rgba(5,5,6,0) 40%), linear-gradient(to top, #050506 0%, rgba(5,5,6,.75) 34%, rgba(5,5,6,0) 58%); } }
+@media (max-width: 900px) { .abertura { background: #050506; } .filme { height: 66%; object-position: 68% 50%; animation: none; } .sombra { background: linear-gradient(to bottom, rgba(5,5,6,.75) 0%, rgba(5,5,6,.2) 22%, rgba(5,5,6,0) 34%), linear-gradient(to top, #050506 0%, #050506 36%, rgba(5,5,6,.6) 46%, rgba(5,5,6,0) 60%); } }
 @media (max-height: 640px) { .abertura-texto p { display: none; } .botoes { margin-top: 0; } }
 
 /* entrada */
@@ -418,8 +416,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 <main id="conteudo">
   <section class="abertura" id="inicio" aria-labelledby="titulo-inicio">
-    <video class="filme" id="filme" muted playsinline loop preload="auto" poster="/video/urso-poster.jpg" aria-hidden="true"></video>
-    <div class="mergulho" id="mergulho" aria-hidden="true"></div>
+    <video class="filme" id="filme" autoplay muted playsinline loop preload="auto" disablepictureinpicture disableremoteplayback poster="/video/urso-poster.jpg" aria-hidden="true"><source src="/video/urso.mp4" type="video/mp4" media="(min-width: 900px)"><source src="/video/urso-720.mp4" type="video/mp4"></video>
     <div class="sombra" aria-hidden="true"></div>
 
     <p class="posicao sobe" style="animation-delay:.55s">Cursos on-line<b class="tab">12 aulas · R$&nbsp;29,90</b>Imagens &amp; Vídeos</p>
@@ -684,25 +681,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- filme da abertura ---------- */
   var filme = $('#filme');
-  var mergulho = $('#mergulho');
   var trilho = $('#trilho');
   var tempoAgora = $('#tempo-agora');
   var mmss = function (s) { s = Math.max(0, Math.floor(s)); return '00:' + (s < 10 ? '0' : '') + s; };
-  filme.src = window.matchMedia('(min-width: 900px)').matches ? '/video/urso.mp4' : '/video/urso-720.mp4';
-  var mergulhando = false;
   var aberturaVisivel = true;
   var quadro = 0;
-  function comecar() {
-    mergulhando = false;
-    filme.currentTime = 0;
+  filme.muted = true;
+  filme.defaultMuted = true;
+  filme.setAttribute('muted', '');
+  function tocar() {
     var p = filme.play();
     if (p && p.catch) p.catch(function () {});
-    requestAnimationFrame(function () { mergulho.classList.add('claro'); });
-  }
-  function segurarFim() {
-    filme.currentTime = Math.max(0, filme.duration - 0.05);
-    mergulho.classList.add('claro');
-    trilho.style.width = '100%';
   }
   function tique() {
     if (filme.duration) {
@@ -711,16 +700,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     quadro = requestAnimationFrame(tique);
   }
-  if (reduz) {
-    if (filme.readyState >= 1) segurarFim(); else filme.addEventListener('loadedmetadata', segurarFim, { once: true });
-  } else {
-    if (filme.readyState >= 2) comecar(); else filme.addEventListener('loadeddata', comecar, { once: true });
-    quadro = requestAnimationFrame(tique);
-  }
+  /* no celular o vídeo só carrega quando recebe o comando de tocar, então tocamos já */
+  tocar();
+  filme.addEventListener('loadedmetadata', function () { if (aberturaVisivel) tocar(); });
+  filme.addEventListener('canplay', function () { if (aberturaVisivel && filme.paused) tocar(); });
+  /* se o celular bloquear o autoplay (modo de economia de bateria), toca no primeiro toque ou rolagem */
+  var destravar = function () {
+    if (filme.paused && aberturaVisivel) tocar();
+    ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, destravar); });
+  };
+  ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, destravar, { passive: true }); });
+  quadro = requestAnimationFrame(tique);
   function rodarFilme() {
-    if (reduz) return;
     var deve = aberturaVisivel && !document.hidden;
-    if (deve && filme.paused && filme.readyState >= 2) { var p = filme.play(); if (p && p.catch) p.catch(function () {}); }
+    if (deve && filme.paused) tocar();
     if (!deve && !filme.paused) filme.pause();
     cancelAnimationFrame(quadro);
     if (deve) quadro = requestAnimationFrame(tique);

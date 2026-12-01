@@ -6,6 +6,7 @@
 - Dados do responsável (nome, CPF, e-mail): edite o bloco `EMPRESA` no começo do `<script>` em `site/index.html`.
 - Links da Kiwify, textos e benefícios dos cursos: lista `courses` no mesmo `<script>`.
 - `site/404.html`: página de erro em português.
+- Animações: GSAP (`site/vendor/gsap.min.js`, `ScrollTrigger`, `SplitText`) cuida do texto e da rolagem; o bloco fica no fim do `<script>` principal. A seção 3D "Cada pixel no lugar certo" usa Three.js (`site/vendor/three.module.min.js`, carregado só quando a seção chega perto) e fica no `<script type="module">` no fim do arquivo. Com "reduzir movimento" ligado, tudo aparece parado; sem WebGL, aparece o logo em SVG.
 
 A versão antiga em Next.js (pastas `app/`, `components/`, `lib/`) continua no repositório, mas não é mais a que vai ao ar.
 

@@ -6,316 +6,311 @@
 <title>Camer IA · Versão nova</title>
 <meta name="description" content="Aprenda a criar imagens e vídeos com inteligência artificial, mesmo começando do zero. Dois cursos com 12 aulas em texto cada, por R$ 29,90 e com garantia de 7 dias.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0e0e14">
+<meta name="theme-color" content="#171721">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,360..530&family=Inter:wght@360..480&display=swap" rel="stylesheet">
 <style>
+/* Estilo de referência: Mercury (styles.refero.design) — ônix + grafite, um único azul-cobalto para a ação principal */
 :root {
-  --ceu: #0e0e14;
-  --canvas: #171721;
-  --grafite: #1f1f2b;
-  --grafite-2: #272734;
-  --linha: rgba(232,232,240,.09);
-  --linha-forte: rgba(232,232,240,.18);
-  --tinta: #ececf2;
-  --tinta-2: #a4a4b4;
-  --tinta-3: #6f6f80;
-  --sinal: #ff5a3c;
+  --color-onyx-canvas: #171721;
+  --color-graphite-card: #1e1e2a;
+  --color-obsidian-button: #272735;
+  --color-slate-border: #70707d;
+  --color-mist-border: #e2e3ed;
+  --color-ash-text: #c3c3cc;
+  --color-ivory-text: #ededf3;
+  --color-cobalt: #5266eb;
+  --color-pure-white: #ffffff;
+
+  --font-arcadia: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-arcadiadisplay: "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-caption: 12px;
+  --text-body-sm: 14px;
+  --text-body: 16px;
+  --text-body-lg: 18px;
+  --text-subheading: 21px;
+  --text-heading-sm: 28px;
+  --text-heading: 32px;
+  --text-heading-lg: 42px;
+  --text-display: 65px;
+
+  --page-max-width: 1200px;
+  --section-gap: 72px;
+  --card-padding: 32px;
+  --element-gap: 12px;
+
+  --radius-cards: 12px;
+  --radius-buttons: 32px;
+  --radius-nav: 40px;
+  --radius-tags: 40px;
+
   --ease: cubic-bezier(.22,1,.36,1);
-  --titulo: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --texto: "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --lado: max(16px, env(safe-area-inset-left, 0px), 4vw);
-  --larg: 1180px;
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ceu); color: var(--tinta); font: 400 16px/1.65 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-onyx-canvas); color: var(--color-ivory-text); font: 400 var(--text-body)/1.5 var(--font-arcadia); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3, p, ul, figure { margin: 0; }
-ul { padding: 0; list-style: none; }
-::selection { background: var(--sinal); color: #000; }
-:focus-visible { outline: 2px solid var(--sinal); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: var(--color-cobalt); color: var(--color-pure-white); }
+:focus-visible { outline: 2px solid var(--color-mist-border); outline-offset: 3px; border-radius: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.caixa { width: 100%; max-width: var(--larg); margin: 0 auto; padding: 0 var(--lado); }
-.rotulo { font: 500 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-3); display: inline-flex; align-items: center; gap: 10px; }
-.rotulo b { color: var(--tinta-2); font-weight: 500; }
-.ponto { width: 6px; height: 6px; border-radius: 50%; background: var(--sinal); box-shadow: 0 0 0 4px rgba(255,90,60,.14); animation: pulsar 2.6s ease-in-out infinite; }
-@keyframes pulsar { 50% { box-shadow: 0 0 0 7px rgba(255,90,60,0); } }
-.h2 { font: 500 clamp(32px, 5vw, 56px)/1.04 var(--titulo); letter-spacing: -.035em; text-wrap: balance; }
-.h2 em { font-style: normal; color: var(--tinta-3); }
-.lead { color: var(--tinta-2); font-size: clamp(16px, 1.6vw, 18px); max-width: 54ch; }
 
-/* botões */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 12px; font: 600 15px/1 var(--texto); white-space: nowrap; transition: transform 300ms var(--ease), background-color 300ms var(--ease), border-color 300ms var(--ease); }
-.btn:active { transform: scale(.97); }
-.btn svg { width: 16px; height: 16px; transition: transform 300ms var(--ease); }
-.btn:hover svg { transform: translateX(3px); }
-.btn-sinal { background: var(--sinal); color: #120604; }
-.btn-sinal:hover { background: #ff7457; }
-.btn-linha { border: 1px solid var(--linha-forte); color: var(--tinta); background: rgba(23,23,33,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.btn-linha:hover { border-color: rgba(232,232,240,.4); background: rgba(39,39,52,.6); }
+.caixa { width: 100%; max-width: calc(var(--page-max-width) + 2 * max(16px, 4vw)); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px), 4vw); padding-right: max(16px, env(safe-area-inset-right, 0px), 4vw); }
+.display, .h2, .h3 { font-family: var(--font-arcadiadisplay); font-weight: 480; font-stretch: 112%; text-wrap: balance; }
+.h2 { font-size: clamp(var(--text-heading-sm), 4.4vw, var(--text-heading-lg)); line-height: 1.15; letter-spacing: .01em; }
+.h3 { font-size: var(--text-heading-sm); line-height: 1.2; letter-spacing: .015em; }
+.apoio { color: var(--color-ash-text); font-size: var(--text-body-lg); line-height: 1.5; max-width: 56ch; }
+.tag { display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border-radius: var(--radius-tags); background: var(--color-obsidian-button); color: var(--color-ash-text); font-size: var(--text-caption); font-weight: 480; letter-spacing: .01em; }
 
-/* cabeçalho */
-.cab { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background-color 400ms var(--ease), border-color 400ms var(--ease); }
-.cab.rolou { background: rgba(14,14,20,.72); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom-color: var(--linha); }
-.cab-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; padding-top: env(safe-area-inset-top, 0px); }
-.marca { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1 var(--titulo); letter-spacing: -.02em; }
+/* botões em pílula */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: var(--radius-buttons); font: 400 var(--text-body)/1 var(--font-arcadia); white-space: nowrap; border: 1px solid transparent; transition: background-color 250ms var(--ease), border-color 250ms var(--ease), transform 250ms var(--ease); }
+.btn:active { transform: scale(.98); }
+.btn svg { width: 16px; height: 16px; }
+.btn-cobalto { background: var(--color-cobalt); color: var(--color-pure-white); }
+.btn-cobalto:hover { background: #6274f0; }
+.btn-fantasma { border-color: var(--color-ivory-text); color: var(--color-ivory-text); border-radius: var(--radius-nav); }
+.btn-fantasma:hover { background: rgba(237,237,243,.08); }
+.btn-escuro { background: var(--color-obsidian-button); color: var(--color-ivory-text); }
+.btn-escuro:hover { background: #31313f; }
+
+/* navegação */
+.nav-topo { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color 400ms var(--ease); }
+.nav-topo.rolou { background: rgba(23,23,33,.78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding-top: env(safe-area-inset-top, 0px); }
+.marca { display: inline-flex; align-items: center; gap: 10px; font: 480 20px/1 var(--font-arcadiadisplay); font-stretch: 112%; letter-spacing: .01em; }
 .marca img { width: 26px; height: 26px; }
-.nav { display: none; gap: 28px; font-size: 14px; color: var(--tinta-2); }
-.nav a { transition: color 200ms; }
-.nav a:hover { color: var(--tinta); }
-.cab .btn { min-height: 40px; padding: 0 16px; font-size: 14px; border-radius: 10px; }
-@media (min-width: 820px) { .nav { display: flex; } }
+.links { display: none; gap: 2px; }
+.links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: var(--radius-nav); transition: background-color 250ms; }
+.links a:hover { background: rgba(237,237,243,.08); }
+.nav-in .btn { min-height: 40px; padding: 0 20px; }
+@media (min-width: 880px) { .links { display: flex; } }
 
-/* abertura */
-.abertura { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: flex-end; padding: 120px 0 clamp(40px, 7vh, 72px); overflow: hidden; }
-.abertura video, .abertura .poster { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: grayscale(.55) contrast(1.05) brightness(.8); }
-.abertura::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
-  linear-gradient(to top, var(--ceu) 0%, rgba(14,14,20,.88) 22%, rgba(14,14,20,.35) 55%, rgba(14,14,20,.7) 100%),
-  radial-gradient(80% 60% at 20% 90%, rgba(14,14,20,.7), transparent 70%); }
-.abertura::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5; background-image: linear-gradient(var(--linha) 1px, transparent 1px), linear-gradient(90deg, var(--linha) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000 20%, transparent 75%); mask-image: radial-gradient(70% 60% at 50% 40%, #000 20%, transparent 75%); }
-.h1 { margin-top: 22px; font: 500 clamp(44px, 8.4vw, 112px)/.95 var(--titulo); letter-spacing: -.045em; max-width: 13ch; }
-.h1 span { color: var(--tinta-3); }
-.abertura .lead { margin-top: 22px; color: #c9c9d4; }
-.abertura .rotulo { line-height: 1.5; }
-.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.leituras { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(40px, 7vh, 64px); border: 1px solid var(--linha); border-radius: 16px; background: rgba(23,23,33,.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.leituras div { padding: 16px clamp(12px, 2.4vw, 24px); }
-.leituras div + div { border-left: 1px solid var(--linha); }
-.leituras dt { font: 500 10.5px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); }
-.leituras dd { margin: 6px 0 0; font: 500 clamp(20px, 3.4vw, 30px)/1 var(--titulo); letter-spacing: -.03em; }
-@media (max-width: 480px) { .acoes .btn { flex: 1 1 100%; } }
+/* abertura em tela cheia */
+.abertura { position: relative; isolation: isolate; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 120px 0 96px; overflow: hidden; }
+.abertura .fundo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: saturate(.45) brightness(.78) hue-rotate(8deg); }
+.abertura::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(23,23,33,.55) 0%, rgba(23,23,33,.35) 40%, rgba(23,23,33,.75) 78%, var(--color-onyx-canvas) 100%); }
+.abertura-in { display: grid; justify-items: center; gap: 24px; max-width: 680px; margin: 0 auto; }
+.display { font-size: clamp(42px, 7vw, var(--text-display)); line-height: 1.1; font-weight: 530; color: var(--color-pure-white); }
+.abertura .apoio { color: var(--color-ivory-text); font-weight: 480; max-width: 520px; }
+.acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--element-gap); margin-top: 8px; }
+.dados { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 24px; color: var(--color-ash-text); font-size: var(--text-body-sm); letter-spacing: .005em; }
+.dados span { display: inline-flex; align-items: center; gap: 8px; }
+.dados svg { width: 16px; height: 16px; color: var(--color-ivory-text); }
+@media (max-width: 480px) { .acoes { width: 100%; } .acoes .btn { flex: 1 1 100%; } }
 
 /* seções */
-.secao { padding: clamp(80px, 12vw, 148px) 0; }
-.secao-cab { display: grid; gap: 18px; margin-bottom: clamp(40px, 6vw, 64px); }
-@media (min-width: 900px) { .secao-cab.duas { grid-template-columns: 1.1fr .9fr; align-items: end; gap: 48px; } }
+.secao { padding: var(--section-gap) 0; }
+@media (min-width: 900px) { .secao { padding: calc(var(--section-gap) * 1.5) 0; } }
+.cab-secao { display: grid; gap: 16px; margin-bottom: 40px; }
+@media (min-width: 900px) { .cab-secao.lado { grid-template-columns: 1fr 1fr; align-items: end; gap: 56px; } }
 
-/* sobre */
-.cards3 { display: grid; gap: 12px; }
-@media (min-width: 760px) { .cards3 { grid-template-columns: repeat(3, 1fr); } }
-.card { position: relative; padding: 28px; border: 1px solid var(--linha); border-radius: 18px; background: linear-gradient(180deg, var(--grafite), var(--canvas)); overflow: hidden; }
-.card::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(232,232,240,.22), transparent); }
-.card .num { font: 500 12px/1 var(--mono); color: var(--tinta-3); }
-.card h3 { margin-top: 44px; font: 500 22px/1.2 var(--titulo); letter-spacing: -.02em; }
-.card p { margin-top: 10px; color: var(--tinta-2); font-size: 15px; }
-.icone { position: absolute; top: 24px; right: 24px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--linha); color: var(--tinta-2); }
-.icone svg { width: 18px; height: 18px; }
+.grade3 { display: grid; gap: var(--element-gap); }
+@media (min-width: 760px) { .grade3 { grid-template-columns: repeat(3, 1fr); } }
+.card { padding: var(--card-padding); border-radius: var(--radius-cards); background: var(--color-graphite-card); }
+.card .ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--color-obsidian-button); }
+.card .ico svg { width: 20px; height: 20px; }
+.card h3 { margin-top: 40px; font-size: var(--text-subheading); }
+.card p { margin-top: 10px; color: var(--color-ash-text); }
 
 /* cursos */
-.cursos-fundo { background: var(--canvas); border-block: 1px solid var(--linha); }
-.cursos { display: grid; gap: 16px; }
-@media (min-width: 860px) { .cursos { grid-template-columns: 1fr 1fr; } }
-.curso { display: flex; flex-direction: column; border: 1px solid var(--linha); border-radius: 22px; background: var(--grafite); overflow: hidden; transition: border-color 400ms var(--ease), transform 400ms var(--ease); }
-.curso:hover { border-color: var(--linha-forte); transform: translateY(-3px); }
-.curso figure { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--canvas); }
-.curso figure img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.35) brightness(.85); transition: filter 600ms var(--ease), transform 900ms var(--ease); }
-.curso:hover figure img { filter: none; transform: scale(1.04); }
-.curso figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--grafite), transparent 55%); }
-.curso .selo { position: absolute; z-index: 1; top: 16px; left: 16px; padding: 7px 10px; border-radius: 8px; background: rgba(14,14,20,.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--linha); }
-.curso-corpo { display: flex; flex-direction: column; gap: 14px; flex: 1; padding: 4px clamp(22px, 3vw, 32px) clamp(22px, 3vw, 32px); }
-.curso h3 { font: 500 clamp(26px, 3vw, 34px)/1.08 var(--titulo); letter-spacing: -.03em; }
-.curso p { color: var(--tinta-2); }
-.lista { display: grid; gap: 10px; margin: 6px 0 8px; font-size: 15px; }
-.lista li { display: flex; gap: 10px; align-items: center; }
-.lista svg { width: 16px; height: 16px; flex: none; color: var(--tinta-3); }
-.curso-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--linha); }
-.preco { font: 500 30px/1 var(--titulo); letter-spacing: -.03em; }
-.preco small { display: block; margin-top: 6px; font: 400 12px/1 var(--mono); letter-spacing: .06em; color: var(--tinta-3); }
-.seguro { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; text-align: center; }
+.cursos { display: grid; gap: 32px; }
+@media (min-width: 880px) { .cursos { grid-template-columns: 1fr 1fr; } }
+.curso { display: flex; flex-direction: column; border-radius: var(--radius-cards); background: var(--color-graphite-card); overflow: hidden; }
+.curso figure { aspect-ratio: 16 / 10; overflow: hidden; }
+.curso figure img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.6) brightness(.9); transition: filter 700ms var(--ease), transform 900ms var(--ease); }
+.curso:hover figure img { filter: none; transform: scale(1.03); }
+.curso-corpo { display: flex; flex-direction: column; gap: 16px; flex: 1; padding: var(--card-padding); }
+.curso p { color: var(--color-ash-text); }
+.lista { display: grid; gap: 10px; }
+.lista li { display: flex; align-items: center; gap: 10px; }
+.lista svg { width: 18px; height: 18px; flex: none; color: var(--color-ash-text); }
+.curso-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 24px; border-top: 1px solid rgba(112,112,125,.4); }
+.preco { font: 480 var(--text-heading)/1 var(--font-arcadiadisplay); font-stretch: 112%; letter-spacing: .015em; }
+.preco small { display: block; margin-top: 8px; font: 400 var(--text-caption)/1 var(--font-arcadia); letter-spacing: .01em; color: var(--color-ash-text); }
+.nota { margin-top: 24px; text-align: center; color: var(--color-ash-text); font-size: var(--text-body-sm); }
 
-/* passos */
-.passos { display: grid; gap: 0; border-top: 1px solid var(--linha); }
-.passo { display: grid; gap: 8px 32px; padding: 28px 0; border-bottom: 1px solid var(--linha); }
-@media (min-width: 760px) { .passo { grid-template-columns: 120px 1fr 1.2fr; align-items: baseline; } }
-.passo .rotulo { color: var(--sinal); }
-.passo h3 { font: 500 24px/1.2 var(--titulo); letter-spacing: -.02em; }
-.passo p { color: var(--tinta-2); }
+/* como funciona: texto à esquerda, passos à direita */
+.dividido { display: grid; gap: 40px; }
+@media (min-width: 900px) { .dividido { grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; } }
+.passos { display: grid; gap: var(--element-gap); counter-reset: p; }
+.passos li { display: grid; grid-template-columns: 44px 1fr; gap: 4px 20px; padding: 24px; border-radius: var(--radius-cards); background: var(--color-graphite-card); }
+.passos li::before { counter-increment: p; content: counter(p); grid-row: span 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--color-obsidian-button); font-weight: 480; }
+.passos h3 { font-size: var(--text-body-lg); font-family: var(--font-arcadia); font-weight: 480; }
+.passos p { color: var(--color-ash-text); }
 
 /* garantia */
-.garantia { position: relative; display: grid; gap: 28px; padding: clamp(28px, 5vw, 56px); border: 1px solid var(--linha); border-radius: 24px; background: radial-gradient(90% 120% at 100% 0%, rgba(255,90,60,.10), transparent 55%), linear-gradient(180deg, var(--grafite), var(--canvas)); overflow: hidden; }
+.garantia { display: grid; gap: 32px; padding: clamp(32px, 6vw, 56px); border-radius: var(--radius-cards); background: var(--color-graphite-card); }
 @media (min-width: 860px) { .garantia { grid-template-columns: 1fr auto; align-items: center; } }
-.garantia .grande { font: 500 clamp(80px, 14vw, 160px)/.8 var(--titulo); letter-spacing: -.06em; color: var(--tinta); }
-.garantia .grande span { font-size: .28em; letter-spacing: -.02em; color: var(--tinta-3); margin-left: 8px; }
+.garantia .grande { font: 480 clamp(96px, 14vw, 160px)/.9 var(--font-arcadiadisplay); font-stretch: 112%; color: var(--color-ivory-text); }
+.garantia .grande span { display: block; font: 400 var(--text-body)/1 var(--font-arcadia); color: var(--color-ash-text); margin-top: 8px; text-align: right; }
 
 /* perguntas */
-.faq { border-top: 1px solid var(--linha); }
-.faq details { border-bottom: 1px solid var(--linha); }
-.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 16px 0; cursor: pointer; list-style: none; font: 500 clamp(18px, 2vw, 21px)/1.3 var(--titulo); letter-spacing: -.015em; }
+.faq { display: grid; gap: 8px; }
+.faq details { border-radius: var(--radius-cards); background: var(--color-graphite-card); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 24px; cursor: pointer; list-style: none; font-size: var(--text-body-lg); font-weight: 480; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary i { position: relative; width: 32px; height: 32px; flex: none; border: 1px solid var(--linha-forte); border-radius: 50%; }
-.faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.5px; margin: -.75px 0 0 -5.5px; background: var(--tinta-2); transition: transform 300ms var(--ease); }
+.faq summary i { position: relative; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--color-obsidian-button); }
+.faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.5px; margin: -.75px 0 0 -5.5px; background: var(--color-ivory-text); transition: transform 300ms var(--ease); }
 .faq summary i::after { transform: rotate(90deg); }
 .faq details[open] summary i::after { transform: rotate(0); }
-.faq details p { padding: 0 48px 24px 0; color: var(--tinta-2); max-width: 64ch; }
-@media (min-width: 900px) { .faq-grade { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; } }
+.faq details p { padding: 0 24px 24px; color: var(--color-ash-text); max-width: 64ch; }
 
 /* contato */
-.contato { display: grid; gap: 12px; }
+.contato { display: grid; gap: var(--element-gap); }
 @media (min-width: 760px) { .contato { grid-template-columns: 1fr 1fr; } }
-.contato a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 28px; border: 1px solid var(--linha); border-radius: 18px; background: var(--canvas); transition: border-color 300ms var(--ease), background-color 300ms var(--ease); }
-.contato a:hover { border-color: var(--linha-forte); background: var(--grafite); }
-.contato strong { display: block; margin-top: 10px; font: 500 clamp(20px, 2.4vw, 26px)/1.2 var(--titulo); letter-spacing: -.02em; }
-.contato .seta { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--linha-forte); }
+.contato a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: var(--card-padding); border-radius: var(--radius-cards); background: var(--color-graphite-card); transition: background-color 250ms var(--ease); }
+.contato a:hover { background: var(--color-obsidian-button); }
+.contato small { display: block; color: var(--color-ash-text); font-size: var(--text-body-sm); }
+.contato strong { display: block; margin-top: 8px; font: 480 var(--text-subheading)/1.3 var(--font-arcadiadisplay); font-stretch: 112%; }
+.contato .seta { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--color-ivory-text); }
 .contato .seta svg { width: 16px; height: 16px; }
 
 /* rodapé */
-.rodape { padding: 56px 0 calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linha); }
-.rodape-in { display: flex; flex-wrap: wrap; gap: 24px 40px; justify-content: space-between; align-items: flex-end; }
-.rodape nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--tinta-2); }
-.rodape nav a:hover { color: var(--tinta); }
-.rodape .copy { width: 100%; margin-top: 8px; font: 400 12px/1.6 var(--mono); color: var(--tinta-3); }
-.lema { font: 500 clamp(36px, 8vw, 96px)/.95 var(--titulo); letter-spacing: -.05em; color: var(--grafite-2); margin-bottom: 40px; -webkit-user-select: none; user-select: none; }
+.rodape { padding: 56px 0 calc(32px + env(safe-area-inset-bottom, 0px)); }
+.rodape-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid rgba(112,112,125,.4); }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.rodape nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: var(--radius-nav); color: var(--color-ash-text); font-size: var(--text-body-sm); }
+.rodape nav a:hover { color: var(--color-ivory-text); background: rgba(237,237,243,.06); }
+.aviso { margin-top: 24px; color: var(--color-ash-text); font-size: var(--text-caption); font-weight: 480; letter-spacing: .01em; line-height: 1.6; }
 
-/* entrada ao rolar */
-.js .surge { opacity: 0; transform: translateY(24px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+/* entrada suave */
+.js .surge { opacity: 0; transform: translateY(16px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
 .js .surge.visivel { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .surge { opacity: 1; transform: none; transition: none; }
-  .ponto { animation: none; }
-  .abertura video { display: none; }
+  video.fundo { display: none; }
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<header class="cab" id="cab">
-  <div class="caixa cab-in">
+<header class="nav-topo" id="nav">
+  <div class="caixa nav-in">
     <a class="marca" href="#inicio" aria-label="Camer IA, voltar ao início"><img src="../img/logo.svg" alt="" width="26" height="26">Camer IA</a>
-    <nav class="nav" aria-label="Principal">
+    <nav class="links" aria-label="Principal">
       <a href="#sobre">Sobre</a>
       <a href="#cursos">Cursos</a>
       <a href="#como">Como funciona</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
-    <a class="btn btn-linha" href="#cursos">Ver cursos</a>
+    <a class="btn btn-fantasma" href="#cursos">Ver cursos</a>
   </div>
 </header>
 
 <main id="inicio">
   <section class="abertura">
-    <img class="poster" src="../video/urso-poster.jpg" alt="">
-    <video autoplay muted loop playsinline preload="metadata" poster="../video/urso-poster.jpg" aria-hidden="true" tabindex="-1">
+    <img class="fundo" src="../video/urso-poster.jpg" alt="">
+    <video class="fundo" autoplay muted loop playsinline preload="metadata" poster="../video/urso-poster.jpg" aria-hidden="true" tabindex="-1">
       <source src="../video/urso-720.mp4" type="video/mp4">
     </video>
     <div class="caixa">
-      <p class="rotulo"><span class="ponto" aria-hidden="true"></span><span><b>Cursos on-line</b> · Imagens &amp; vídeos com IA</span></p>
-      <h1 class="h1">Aprender. Imaginar. <span>Transformar.</span></h1>
-      <p class="lead">Aprenda a criar imagens e vídeos com inteligência artificial, mesmo começando do zero. São 12 aulas em texto para ler no celular, no seu ritmo.</p>
-      <div class="acoes">
-        <a class="btn btn-sinal" href="#cursos">Ver os cursos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a class="btn btn-linha" href="https://wa.me/5561991382566?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20cursos%20da%20Camer%20IA" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <div class="abertura-in">
+        <span class="tag">Cursos on-line de imagens e vídeos com IA</span>
+        <h1 class="display">Aprender. Imaginar. Transformar.</h1>
+        <p class="apoio">Aprenda a criar imagens e vídeos com inteligência artificial, mesmo começando do zero. São 12 aulas em texto para ler no celular, no seu ritmo.</p>
+        <div class="acoes">
+          <a class="btn btn-cobalto" href="#cursos">Escolher meu curso</a>
+          <a class="btn btn-fantasma" href="https://wa.me/5561991382566?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20cursos%20da%20Camer%20IA" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+        <p class="dados">
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="1.5" width="9" height="13" rx="1.5"/><path d="M6 5h4M6 8h4"/></svg>12 aulas por curso</span>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v7M10 6c0-.8-.9-1.3-2-1.3S6 5.2 6 6s.9 1.2 2 1.4 2 .7 2 1.6-.9 1.4-2 1.4-2-.5-2-1.3"/></svg>R$&nbsp;29,90 cada</span>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 13.5 4v4c0 3.2-2.4 5.6-5.5 6.5C4.9 13.6 2.5 11.2 2.5 8V4Z"/><path d="m5.5 8 1.8 1.8L10.5 6.5"/></svg>7 dias de garantia</span>
+        </p>
       </div>
-      <dl class="leituras">
-        <div><dt>Aulas por curso</dt><dd>12</dd></div>
-        <div><dt>Cada curso</dt><dd>R$&nbsp;29,90</dd></div>
-        <div><dt>Garantia</dt><dd>7 dias</dd></div>
-      </dl>
     </div>
   </section>
 
   <section class="secao" id="sobre">
     <div class="caixa">
-      <div class="secao-cab duas surge">
-        <div>
-          <p class="rotulo"><b>01</b> · Sobre</p>
-          <h2 class="h2" style="margin-top:18px">IA explicada do jeito que <em>dá pra aplicar hoje.</em></h2>
-        </div>
-        <p class="lead">A Camer IA ensina a criar imagens e vídeos com inteligência artificial sem enrolação. Cada aula vai direto ao que você precisa fazer, na ordem certa, para sair da curiosidade e chegar ao resultado.</p>
+      <div class="cab-secao lado surge">
+        <h2 class="h2">IA explicada do jeito que dá pra aplicar hoje.</h2>
+        <p class="apoio">A Camer IA ensina a criar imagens e vídeos com inteligência artificial sem enrolação. Cada aula vai direto ao que você precisa fazer, na ordem certa, para sair da curiosidade e chegar ao resultado.</p>
       </div>
-      <div class="cards3">
+      <div class="grade3">
         <article class="card surge">
-          <span class="num">A.01</span>
-          <span class="icone" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="1.5" width="10" height="15" rx="2"/><path d="M7 5h4M7 8h4M7 11h2"/></svg></span>
-          <h3>Aulas em texto</h3>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="2" width="11" height="16" rx="2"/><path d="M7.5 6h5M7.5 9.5h5M7.5 13h3"/></svg></span>
+          <h3 class="h3">Aulas em texto</h3>
           <p>Leia no celular, volte em qualquer parte e avance quando quiser. Não precisa de fone nem de horário.</p>
         </article>
         <article class="card surge">
-          <span class="num">A.02</span>
-          <span class="icone" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15 7 9l3 3 6-8"/><path d="M12 4h4v4"/></svg></span>
-          <h3>Do zero ao resultado</h3>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16 8 10l3.5 3.5L17.5 5"/><path d="M13 5h4.5v4.5"/></svg></span>
+          <h3 class="h3">Do zero ao resultado</h3>
           <p>Feito para quem está começando e para quem já testou e quer ir mais fundo.</p>
         </article>
         <article class="card surge">
-          <span class="num">A.03</span>
-          <span class="icone" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l2.5 2"/></svg></span>
-          <h3>No seu ritmo</h3>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg></span>
+          <h3 class="h3">No seu ritmo</h3>
           <p>Um módulo, 12 aulas. Sem cronograma, sem pressa.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="secao cursos-fundo" id="cursos">
+  <section class="secao" id="cursos" style="padding-top:0">
     <div class="caixa">
-      <div class="secao-cab duas surge">
-        <div>
-          <p class="rotulo"><b>02</b> · Os dois cursos</p>
-          <h2 class="h2" style="margin-top:18px">Escolha por onde <em>começar.</em></h2>
-        </div>
-        <p class="lead">Cada curso é comprado separado, em pagamento único. Você pode fazer os dois, na ordem que preferir.</p>
+      <div class="cab-secao lado surge">
+        <h2 class="h2">Os dois cursos.</h2>
+        <p class="apoio">Cada curso é comprado separado, em pagamento único. Você pode fazer os dois, na ordem que preferir.</p>
       </div>
       <div class="cursos">
         <article class="curso surge">
-          <figure>
-            <span class="selo rotulo"><b>Curso 01</b> · Imagens</span>
-            <img src="../img/curso-imagens.webp" alt="Rapaz criando imagens com IA no computador" loading="lazy" width="800" height="500">
-          </figure>
+          <figure><img src="../img/curso-imagens.webp" alt="Rapaz criando imagens com IA no computador" loading="lazy" width="800" height="500"></figure>
           <div class="curso-corpo">
-            <h3>Do comando certo à sua imagem.</h3>
+            <span class="tag" style="align-self:flex-start">Imagens com IA</span>
+            <h3 class="h3">Do comando certo à sua imagem.</h3>
             <p>Do comando certo à imagem que você imaginou. São 12 aulas em texto para ler no celular, no seu ritmo.</p>
             <ul class="lista">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>1 módulo com 12 aulas em texto</li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>Começa do zero</li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>Garantia de 7 dias</li>
+              <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 9.5 3 3 7-7"/></svg>1 módulo com 12 aulas em texto</li>
+              <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 9.5 3 3 7-7"/></svg>Começa do zero</li>
+              <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 9.5 3 3 7-7"/></svg>Garantia de 7 dias</li>
             </ul>
             <div class="curso-pe">
-              <p class="preco">R$&nbsp;29,90<small>PAGAMENTO ÚNICO</small></p>
-              <a class="btn btn-sinal" href="https://pay.kiwify.com.br/eSQhGfa" target="_blank" rel="noopener">Quero criar imagens<span class="sr-only"> (abre a página de pagamento)</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              <p class="preco">R$&nbsp;29,90<small>Pagamento único</small></p>
+              <a class="btn btn-cobalto" href="https://pay.kiwify.com.br/eSQhGfa" target="_blank" rel="noopener">Quero criar imagens<span class="sr-only"> (abre a página de pagamento)</span></a>
             </div>
           </div>
         </article>
         <article class="curso surge">
-          <figure>
-            <span class="selo rotulo"><b>Curso 02</b> · Vídeos</span>
-            <img src="../img/curso-videos.webp" alt="Rapaz editando vídeo com IA no computador" loading="lazy" width="800" height="500">
-          </figure>
+          <figure><img src="../img/curso-videos.webp" alt="Rapaz editando vídeo com IA no computador" loading="lazy" width="800" height="500"></figure>
           <div class="curso-corpo">
-            <h3>Ideias que viram vídeos com IA.</h3>
+            <span class="tag" style="align-self:flex-start">Vídeos com IA</span>
+            <h3 class="h3">Ideias que viram vídeos com IA.</h3>
             <p>Transforme ideias em vídeos com IA, passo a passo. São 12 aulas em texto para ler no celular, no seu ritmo.</p>
             <ul class="lista">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>1 módulo com 12 aulas em texto</li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>Passo a passo, na ordem certa</li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>Garantia de 7 dias</li>
+              <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 9.5 3 3 7-7"/></svg>1 módulo com 12 aulas em texto</li>
+              <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 9.5 3 3 7-7"/></svg>Passo a passo, na ordem certa</li>
+              <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 9.5 3 3 7-7"/></svg>Garantia de 7 dias</li>
             </ul>
             <div class="curso-pe">
-              <p class="preco">R$&nbsp;29,90<small>PAGAMENTO ÚNICO</small></p>
-              <a class="btn btn-sinal" href="https://pay.kiwify.com.br/EePQS8N" target="_blank" rel="noopener">Quero criar vídeos<span class="sr-only"> (abre a página de pagamento)</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              <p class="preco">R$&nbsp;29,90<small>Pagamento único</small></p>
+              <a class="btn btn-cobalto" href="https://pay.kiwify.com.br/EePQS8N" target="_blank" rel="noopener">Quero criar vídeos<span class="sr-only"> (abre a página de pagamento)</span></a>
             </div>
           </div>
         </article>
       </div>
-      <p class="seguro rotulo"><span>Pagamento seguro pela Kiwify</span><span>Acesso liberado após a confirmação</span></p>
+      <p class="nota">Pagamento seguro pela Kiwify. O acesso é liberado assim que o pagamento é confirmado.</p>
     </div>
   </section>
 
-  <section class="secao" id="como">
-    <div class="caixa">
-      <div class="secao-cab surge">
-        <p class="rotulo"><b>03</b> · Como funciona</p>
-        <h2 class="h2">Três passos <em>até a primeira criação.</em></h2>
+  <section class="secao" id="como" style="padding-top:0">
+    <div class="caixa dividido">
+      <div class="cab-secao surge" style="margin:0">
+        <h2 class="h2">Da compra à primeira criação.</h2>
+        <p class="apoio">Sem instalar nada e sem horário marcado. Tudo acontece pelo celular.</p>
       </div>
-      <ol class="passos" style="padding:0;margin:0;list-style:none">
-        <li class="passo surge"><span class="rotulo">Passo 01</span><h3>Escolha o curso</h3><p>Imagens, vídeos ou os dois. Cada um custa R$&nbsp;29,90, em pagamento único.</p></li>
-        <li class="passo surge"><span class="rotulo">Passo 02</span><h3>Receba o acesso</h3><p>A Kiwify libera as aulas assim que o pagamento é confirmado.</p></li>
-        <li class="passo surge"><span class="rotulo">Passo 03</span><h3>Leia e pratique</h3><p>Siga as 12 aulas no seu ritmo e crie junto, direto pelo celular.</p></li>
+      <ol class="passos">
+        <li class="surge"><h3>Escolha o curso</h3><p>Imagens, vídeos ou os dois. Cada um custa R$&nbsp;29,90, em pagamento único.</p></li>
+        <li class="surge"><h3>Receba o acesso</h3><p>A Kiwify libera as aulas assim que o pagamento é confirmado.</p></li>
+        <li class="surge"><h3>Leia e pratique</h3><p>Siga as 12 aulas no seu ritmo e crie junto, direto pelo celular.</p></li>
       </ol>
     </div>
   </section>
@@ -324,20 +319,19 @@ ul { padding: 0; list-style: none; }
     <div class="caixa">
       <div class="garantia surge">
         <div>
-          <p class="rotulo"><b>04</b> · Garantia</p>
-          <h2 class="h2" style="margin-top:18px">Leia, teste e decida.</h2>
-          <p class="lead" style="margin-top:16px">Se não gostar, peça o reembolso pela Kiwify em até 7 dias ou fale com a gente no WhatsApp.</p>
+          <h2 class="h2">Leia, teste e decida.</h2>
+          <p class="apoio" style="margin-top:16px">Se não gostar, peça o reembolso pela Kiwify em até 7 dias ou fale com a gente no WhatsApp.</p>
         </div>
-        <p class="grande" aria-label="7 dias de garantia">7<span>dias</span></p>
+        <p class="grande" aria-label="7 dias de garantia">7<span>dias de garantia</span></p>
       </div>
     </div>
   </section>
 
-  <section class="secao cursos-fundo" id="perguntas">
-    <div class="caixa faq-grade">
-      <div class="secao-cab surge">
-        <p class="rotulo"><b>05</b> · Perguntas</p>
-        <h2 class="h2">Perguntas <em>frequentes.</em></h2>
+  <section class="secao" id="perguntas" style="padding-top:0">
+    <div class="caixa dividido">
+      <div class="cab-secao surge" style="margin:0">
+        <h2 class="h2">Perguntas frequentes.</h2>
+        <p class="apoio">Não achou sua dúvida? Chame no WhatsApp.</p>
       </div>
       <div class="faq surge">
         <details><summary>Preciso saber alguma coisa de IA?<i aria-hidden="true"></i></summary><p>Não. Os cursos começam do zero e também servem para quem quer se aprofundar.</p></details>
@@ -349,20 +343,19 @@ ul { padding: 0; list-style: none; }
     </div>
   </section>
 
-  <section class="secao" id="contato">
+  <section class="secao" id="contato" style="padding-top:0">
     <div class="caixa">
-      <div class="secao-cab surge">
-        <p class="rotulo"><b>06</b> · Contato</p>
-        <h2 class="h2">Ficou com dúvida? <em>Chama a gente.</em></h2>
+      <div class="cab-secao surge">
+        <h2 class="h2">Ficou com dúvida? Chama a gente.</h2>
       </div>
       <div class="contato surge">
         <a href="https://wa.me/5561991382566?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20cursos%20da%20Camer%20IA" target="_blank" rel="noopener">
-          <span><span class="rotulo">WhatsApp · resposta direta</span><strong>+55 61 99138-2566</strong></span>
-          <span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
+          <span><small>WhatsApp · resposta direta</small><strong>+55 61 99138-2566</strong></span>
+          <span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
         </a>
         <a href="https://instagram.com/cameriaofc" target="_blank" rel="noopener">
-          <span><span class="rotulo">Instagram · acompanhe</span><strong>@cameriaofc</strong></span>
-          <span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
+          <span><small>Instagram · acompanhe</small><strong>@cameriaofc</strong></span>
+          <span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
         </a>
       </div>
     </div>
@@ -371,7 +364,6 @@ ul { padding: 0; list-style: none; }
 
 <footer class="rodape">
   <div class="caixa">
-    <p class="lema" aria-hidden="true">Aprender. Imaginar. Transformar.</p>
     <div class="rodape-in">
       <a class="marca" href="#inicio"><img src="../img/logo.svg" alt="" width="26" height="26">Camer IA</a>
       <nav aria-label="Páginas legais">
@@ -380,15 +372,15 @@ ul { padding: 0; list-style: none; }
         <a href="../cookies/">Cookies</a>
         <a href="../reembolso/">Reembolso</a>
       </nav>
-      <p class="copy">© 2026 Camer IA · Enzo Lima De Souza</p>
     </div>
+    <p class="aviso">© 2026 Camer IA · Enzo Lima De Souza. Os cursos são vendidos e entregues pela Kiwify. As ferramentas de IA citadas nas aulas são de outras empresas e podem mudar recursos e preços sem aviso.</p>
   </div>
 </footer>
 
 <script>
 (function () {
-  var cab = document.getElementById('cab');
-  function rolar() { cab.classList.toggle('rolou', window.scrollY > 24); }
+  var nav = document.getElementById('nav');
+  function rolar() { nav.classList.toggle('rolou', window.scrollY > 24); }
   rolar(); window.addEventListener('scroll', rolar, { passive: true });
 
   var itens = document.querySelectorAll('.surge');
@@ -399,7 +391,7 @@ ul { padding: 0; list-style: none; }
     itens.forEach(function (el) { obs.observe(el); });
   } else { itens.forEach(function (el) { el.classList.add('visivel'); }); }
 
-  var v = document.querySelector('.abertura video');
+  var v = document.querySelector('video.fundo');
   if (v) { var p = v.play && v.play(); if (p && p.catch) p.catch(function () { v.style.display = 'none'; }); }
 })();
 </script>

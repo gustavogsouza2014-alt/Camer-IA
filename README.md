@@ -1,13 +1,16 @@
 # Camer IA — site
 
-**Versão publicada:** a pasta `site/` (HTML puro, sem build). O Cloudflare publica essa pasta (veja `wrangler.jsonc`).
+**Versão publicada:** a pasta `site/` (HTML, CSS e JS puros, sem build). O Cloudflare publica essa pasta (veja `wrangler.jsonc`).
 
-- `site/index.html`: o site inteiro (visual azul e amarelo), com as páginas legais (#privacidade, #termos, #cookies, #reembolso) e o aviso de cookies.
-- Dados do responsável (nome, CPF, e-mail): edite o bloco `EMPRESA` no começo do `<script>` em `site/index.html`.
-- Links da Kiwify, textos e benefícios dos cursos: lista `courses` no mesmo `<script>`.
+- `site/index.html`: início (vídeo de fundo, cursos, túnel 3D, passos, FAQ).
+- `site/imagens.html` e `site/videos.html`: página de cada curso, com o link da Kiwify.
+- `site/sobre.html`: sobre e contato (WhatsApp e Instagram).
+- `site/privacidade/`, `site/termos/`, `site/cookies/`, `site/reembolso/`: políticas.
 - `site/404.html`: página de erro em português.
+- `site/assets/css/site.css`: visual (vidro, 3D, layout). `site/assets/js/site.js`: animações de rolagem, aviso de cookies e PostHog.
+- `site/assets/video/`: vídeos de fundo.
 
-A versão antiga em Next.js (pastas `app/`, `components/`, `lib/`) continua no repositório, mas não é mais a que vai ao ar.
+O PostHog só para de medir se a pessoa clicar em "Recusar" no aviso de cookies (mesmo comportamento da versão anterior).
 
 ---
 

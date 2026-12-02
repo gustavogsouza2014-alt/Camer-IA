@@ -79,8 +79,39 @@
     });
     if (video.readyState >= 2) start();
   }
+  /* Videos further down the page only download when the visitor gets close to them */
+  const wake = v => {
+    if (!v.hasAttribute('data-lazy')) return;
+    v.removeAttribute('data-lazy');
+    $$('source[data-src]', v).forEach(s => { s.src = s.dataset.src; s.removeAttribute('data-src'); });
+    v.preload = 'auto'; v.load();
+  };
+  const lazyVids = $$('video[data-lazy]');
+  if (!reduce) {
+    if ('IntersectionObserver' in window) {
+      const lio = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { wake(e.target); lio.unobserve(e.target); } }), { rootMargin: '800px 0px' });
+      lazyVids.forEach(v => lio.observe(v));
+    } else lazyVids.forEach(wake);
+  }
   const vids = $$('video[data-loop]');
   vids.forEach(fadeLoop);
+
+  /* ---------- Floating WhatsApp steps aside when it would sit on top of a button or link ---------- */
+  const wa = $('.wa');
+  if (wa && document.elementsFromPoint) {
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const r = wa.getBoundingClientRect();
+      const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 6, r.top + 6], [r.right - 6, r.top + 6], [r.left + 6, r.bottom - 6], [r.right - 6, r.bottom - 6]];
+      const covers = pts.some(([x, y]) => document.elementsFromPoint(x, y).some(el => el !== wa && !wa.contains(el) && !el.closest('.cookie') && el.closest('a, button, summary, input, select, textarea')));
+      wa.classList.toggle('away', covers);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    setTimeout(check, 600);
+  }
   if ('IntersectionObserver' in window && !reduce) {
     const vio = new IntersectionObserver(entries => entries.forEach(e => {
       const v = e.target;

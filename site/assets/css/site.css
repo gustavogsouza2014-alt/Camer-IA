@@ -379,3 +379,21 @@ section{position:relative}
 .nf{min-height:100vh;min-height:100dvh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
 .nf .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px}
 .nf h1{font:300 clamp(120px,24vw,300px)/.8 var(--sans);letter-spacing:-.07em}
+
+/* ===== Mobile polish (360px audit) ===== */
+.wa{transition:transform .35s var(--ease),opacity .3s,bottom .4s var(--ease)}
+.wa.away{opacity:0;transform:scale(.8);pointer-events:none}
+.brand{min-height:44px}
+.foot ul{gap:0}
+.foot ul a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.foot-legal a,.foot-legal button{display:inline-flex;align-items:center;min-height:44px}
+.legal-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px}
+@media (max-width:640px){
+  .label,.tag,.price small,.foot h4,.legal-body .atual,.sheet li a span{font-size:12px;letter-spacing:.14em}
+  .hero h1{font-size:clamp(38px,11vw,48px)}
+  .phero h1,.legal h1{font-size:clamp(36px,10.5vw,48px)}
+  .hero-content{padding-bottom:28px}
+  .hero-ctas{margin-top:24px;gap:10px}
+  .manifesto p[data-words]{font-size:clamp(26px,7.6vw,34px)}
+  .cookie p{font-size:12.5px}
+}

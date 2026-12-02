@@ -1,5 +1,11 @@
 /* Camer IA — motion layer (Lenis + GSAP ScrollTrigger + CSS 3D) */
 (() => {
+  /* Always use HTTPS (except when testing on this computer) */
+  if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+    return;
+  }
+
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;

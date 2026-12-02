@@ -12,6 +12,13 @@
 
 O PostHog só para de medir se a pessoa clicar em "Recusar" no aviso de cookies (mesmo comportamento da versão anterior).
 
+## Segurança
+
+- `site/_headers` liga os cabeçalhos de segurança (HTTPS obrigatório, política de conteúdo, proteção contra o site ser aberto dentro de outro, etc.).
+- A política de conteúdo só deixa rodar dois `<script>` escritos direto no HTML (o que liga as animações e o do PostHog), pela "impressão" sha256 de cada um. **Se mudar algum desses dois scripts, atualize a impressão em `_headers`**, senão o navegador bloqueia o script.
+- CSS e JS levam a versão no endereço (`site.css?v=...`). Ao mudar um deles, troque o `?v=` nas páginas para os visitantes receberem a versão nova.
+- Bibliotecas em `site/assets/vendor`: GSAP 3.15.1 e Lenis 1.3.30.
+
 ---
 
 # Camer IA — site

@@ -171,11 +171,22 @@
     });
   }
 
-  if (reduce || !hasGSAP) {
-    // Static ring layout so the CTA still reads
-    layoutRing(false);
-    return;
+  /* ---------- 3D course covers (Three.js, loaded only when close) ---------- */
+  const c3 = $('[data-covers3d]');
+  if (c3 && !reduce && 'IntersectionObserver' in window) {
+    const probe = document.createElement('canvas');
+    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+    if (gl) {
+      const io3 = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        io3.disconnect();
+        import(c3.dataset.covers3d).then(m => m.mountCovers(c3)).catch(() => {});
+      }, { rootMargin: '600px' });
+      io3.observe(c3);
+    }
   }
+
+  if (reduce || !hasGSAP) return;
 
   /* ---------- Smooth scroll ---------- */
   gsap.registerPlugin(ScrollTrigger);
@@ -299,10 +310,8 @@
         const z = -i * GAP + camZ - 300;           // 0 = in focus, negative = far away
         const x = xs[i % 4] * spread * Math.min(1, Math.max(0, -z / GAP + 0.25));
         const op = z < -2600 ? 0 : z < -1400 ? (z + 2600) / 1200 : z < 260 ? 1 : Math.max(0, 1 - (z - 260) / 420);
-        const blur = z < -200 ? Math.min(8, (-z - 200) / 260) : z > 120 ? Math.min(10, (z - 120) / 40) : 0;
         el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), -50%, ${z.toFixed(1)}px) rotateY(${(xs[i % 4] * -Math.min(14, Math.max(0, -z / 140))).toFixed(2)}deg)`;
         el.style.opacity = op.toFixed(3);
-        el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : 'none';
         el.style.visibility = op < 0.01 ? 'hidden' : 'visible';
       });
       const seg = 1 / (panels.length - 1 || 1);
@@ -323,28 +332,8 @@
     });
   });
 
-  /* ---------- 3D text ring ---------- */
-  layoutRing(true);
-
   /* Recalculate after media/fonts settle */
   addEventListener('load', () => ScrollTrigger.refresh());
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
-  function layoutRing(animate) {
-    const ring = $('.ring'); if (!ring) return;
-    const items = $$('span', ring), n = items.length;
-    const size = () => Math.max(260, Math.min(innerWidth * 0.46, 620));
-    const set = () => {
-      const R = size();
-      items.forEach((s, i) => {
-        const a = (360 / n) * i;
-        s.style.transform = `translate(-50%,-50%) rotateY(${a}deg) translateZ(${R}px)`;
-      });
-    };
-    set(); addEventListener('resize', set);
-    if (!animate || !window.gsap) { ring.style.transform = 'rotateX(-14deg)'; return; }
-    const state = { spin: 0, scroll: 0 };
-    gsap.ticker.add((t, dt) => { state.spin += dt * 0.006; ring.style.transform = `rotateX(-14deg) rotateZ(-4deg) rotateY(${(state.spin + state.scroll).toFixed(2)}deg)`; });
-    ScrollTrigger.create({ trigger: '.ringcta', start: 'top bottom', end: 'bottom top', scrub: true, onUpdate: s => { state.scroll = s.progress * -160; } });
-  }
 })();

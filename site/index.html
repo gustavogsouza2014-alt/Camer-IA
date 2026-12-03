@@ -61,14 +61,13 @@ person_profiles: 'identified_only'
 
 <main id="conteudo">
 
-<!-- ===== HERO ===== -->
-<section class="hero" aria-label="Apresentação">
-  <div class="hero-stage">
-    <img class="vid-poster" src="/assets/video/hero.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-    <video class="vid" data-loop autoplay muted playsinline preload="auto" poster="/assets/video/hero.jpg" aria-hidden="true"><source src="/assets/video/hero-720.mp4" media="(max-width: 700px)" type="video/mp4"><source src="/assets/video/hero.mp4" type="video/mp4"></video>
+<!-- ===== ABERTURA: vídeo controlado pela rolagem ===== -->
+<section class="scrub hero-like" aria-label="Apresentação">
+  <div class="scrub-sticky">
+    <img class="scrub-media scrub-poster" src="/assets/video/scrub-start.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+    <video class="scrub-media scrub-video" muted playsinline preload="none" aria-hidden="true" data-src="/assets/video/scrub.mp4" data-src-mobile="/assets/video/scrub-720.mp4"></video>
     <div class="hero-scrim"></div>
-  </div>
-  <div class="hero-content">
+    <div class="chapter ch0 hero-content">
     <p class="label enter" data-enter="1"><span class="dot"></span>Camer IA · Cursos em texto</p>
     <h1>
       <span class="line"><span>Crie imagens</span></span>
@@ -85,13 +84,19 @@ person_profiles: 'identified_only'
     <span class="badge glass enter" data-enter="5"><b>2 cursos</b>Imagens e vídeos com IA</span>
     <span class="label scroll-cue enter" data-enter="6"><i></i>Role para explorar</span>
   </div>
-</section>
 
-<!-- ===== MANIFESTO ===== -->
-<section class="manifesto" aria-label="Manifesto">
-  <div class="wrap">
-    <p class="label" data-reveal>// O ponto de partida</p>
-    <p data-words style="margin-top:28px">A IA já consegue criar quase qualquer imagem ou vídeo. O que muda o resultado é <em>saber o que pedir</em> e como pedir. É isso que a Camer IA ensina, do zero, em texto e no seu ritmo.</p>
+    <div class="chapter mid" aria-hidden="false">
+      <h2 class="ch-title"><span class="l">A IA já consegue criar</span><span class="l">quase qualquer imagem</span><span class="l"><em>ou vídeo.</em></span></h2>
+    </div>
+    <div class="chapter mid">
+      <h2 class="ch-title"><span class="l">O que muda o resultado</span><span class="l">é <em>saber o que pedir</em></span><span class="l">e como pedir.</span></h2>
+    </div>
+    <div class="chapter">
+      <h2 class="ch-title"><span class="l">É isso que a</span><span class="l">Camer IA <em>ensina.</em></span></h2>
+      <p class="lede">Do zero, em texto e no seu ritmo.</p>
+      <div class="hero-ctas"><a class="btn btn--primary" href="#cursos">Ver os cursos<span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></span></a></div>
+    </div>
+    <div class="scrub-progress" aria-hidden="true"><b></b></div>
   </div>
 </section>
 

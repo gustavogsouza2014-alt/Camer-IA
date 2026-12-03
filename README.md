@@ -12,6 +12,11 @@
 
 O PostHog só para de medir se a pessoa clicar em "Recusar" no aviso de cookies (mesmo comportamento da versão anterior).
 
+## Abertura com vídeo controlado pela rolagem
+- A abertura do início (`.scrub` em `site/index.html`) usa um vídeo exclusivo gerado com IA (quadro inicial e final no Cloudinary, vídeo de 8 s).
+- `site/assets/video/scrub.mp4` (computador) e `scrub-720.mp4` (celular) são cópias otimizadas com todos os quadros completos (`-g 1`), pra o vídeo avançar e voltar com a rolagem sem engasgar.
+- O vídeo nunca toca sozinho: a posição da rolagem decide o momento dele (código em `site/assets/js/site.js`, bloco "Scroll-scrub").
+
 ## Segurança
 
 - `site/_headers` liga os cabeçalhos de segurança (HTTPS obrigatório, política de conteúdo, proteção contra o site ser aberto dentro de outro, etc.).

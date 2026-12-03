@@ -121,6 +121,55 @@
     vids.forEach(v => vio.observe(v));
   }
 
+  /* ---------- Scroll-scrub opening: the video follows the scroll ---------- */
+  const scrub = $('.scrub');
+  if (scrub) {
+    const v = $('.scrub-video', scrub);
+    const chapters = $$('.chapter', scrub);
+    const bar = $('.scrub-progress b', scrub);
+    // [start, end] windows of scroll progress where each chapter is visible
+    const windows = [[-1, 0.2], [0.27, 0.47], [0.54, 0.74], [0.82, 2]];
+    const FADE = 0.06;
+    let dur = 0, target = 0, shown = 0, raf = 0, top = 0, height = 1;
+    const measure = () => { const r = scrub.getBoundingClientRect(); top = r.top + scrollY; height = Math.max(1, scrub.offsetHeight - innerHeight); };
+    const keepPaused = () => { if (!v.paused) v.pause(); };
+    v.muted = true; v.playsInline = true; v.pause();
+    v.addEventListener('play', keepPaused);
+    // Download the whole optimized file first so every seek is local and instant
+    const pick = matchMedia('(max-width: 700px)').matches ? v.dataset.srcMobile : v.dataset.src;
+    if (pick && window.fetch && window.URL) {
+      fetch(pick).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = pick; });
+    } else if (pick) v.src = pick;
+    v.addEventListener('loadedmetadata', () => { dur = v.duration || 0; tick(); });
+    v.addEventListener('loadeddata', () => { scrub.classList.add('ready'); keepPaused(); });
+    const loop = () => {
+      raf = 0;
+      shown += (target - shown) * 0.5;               // light damping (page scroll is already smoothed)
+      if (Math.abs(target - shown) < 0.004) shown = target;
+      if (dur && !v.seeking && Math.abs(v.currentTime - shown) > 0.012) v.currentTime = shown;
+      if (shown !== target) raf = requestAnimationFrame(loop);
+    };
+    const tick = () => {
+      const p = clamp((scrollY - top) / height, 0, 1);
+      if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      target = dur ? p * (dur - 0.05) : 0;
+      if (!raf) raf = requestAnimationFrame(loop);
+      chapters.forEach((ch, i) => {
+        const [a, b] = windows[i] || [2, 2];
+        const inA = clamp((p - a) / FADE, 0, 1), outB = clamp((b - p) / FADE, 0, 1);
+        const o = Math.min(inA, outB);
+        ch.style.opacity = o.toFixed(3);
+        ch.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+        if (!reduce) ch.style.transform = `translateY(${((1 - inA) * 40 - (1 - outB) * 40).toFixed(1)}px)`;
+      });
+    };
+    function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    measure(); tick();
+    addEventListener('scroll', tick, { passive: true });
+    addEventListener('resize', () => { measure(); tick(); });
+    addEventListener('load', () => { measure(); tick(); });
+  }
+
   /* ---------- Mobile menu ---------- */
   const burger = $('.burger');
   const setMenu = open => {

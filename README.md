@@ -72,3 +72,14 @@ components/Sections.tsx todas as seções
 components/Renders.tsx  ilustrações
 lib/site.ts           textos, links e preços
 ```
+
+## Página inicial (design "Norte", globo 3D)
+
+A página inicial (`site/index.html`) agora é feita na pasta `landing/` (Vite, Three.js e Lenis), com o conteúdo da Camer IA.
+As outras páginas (imagens, vídeos, sobre, políticas) continuam em `site/` como antes.
+
+- Editar textos: `landing/src/sections/*.html` (uma seção por arquivo). Cores: `landing/src/styles/tokens.css`.
+- Publicar: dentro de `landing/`, rode `npm install` (só na primeira vez) e depois `npm run publicar`.
+  Isso gera a página e copia para `site/` (`index.html`, `l/`, `img/`, `textures/`). Depois é só enviar para o GitHub.
+- O script do PostHog no `<head>` é o mesmo de antes: se mudar, atualize a "impressão" sha256 no `site/_headers`.
+- O guia do design está em `landing/CLAUDE.md`.

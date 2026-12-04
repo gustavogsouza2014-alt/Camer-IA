@@ -383,4 +383,9 @@ main > section > .palavra,
   .rodape__col { gap: 0; }
   .rodape .link { padding: 14px 0; --sublinha: 12px; }
   .rodape__base-links { gap: 20px; }
+  .rodape .link { min-width: 44px; }
+  .planos__nota .link,
+  .menu__pe .link,
+  .linha-form__ok .link,
+  .cookie .link { padding: 14px 0; margin-block: -14px; --sublinha: 12px; }
 }

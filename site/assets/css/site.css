@@ -482,3 +482,11 @@ em,.serif{font-family:inherit;font-style:normal;font-weight:inherit;letter-spaci
   .hero h1{font-size:clamp(36px,10.5vw,46px)}
   .step{grid-template-columns:1fr;gap:12px}
 }
+/* Revisão 360px: texto mínimo de 13px e área de toque de 44px no celular */
+@media (max-width:760px){
+  .label,.tag,.price small,.foot h4,.legal-body .atual,.sheet li a span{font-size:13px}
+  .cookie p{font-size:13.5px}
+  .cookie .btn,.btn--sm{min-height:44px}
+  .legal-body p a,.legal-body li a,.ans a,.cookie p a{display:inline-block;padding:12px 0;margin-block:-12px}
+  .cookie p a{padding:13px 0;margin-block:-13px}
+}

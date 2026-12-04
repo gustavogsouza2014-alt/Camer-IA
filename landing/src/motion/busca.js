@@ -149,7 +149,7 @@ export function iniciarBusca() {
     posicionar();
     if (msg) {
       timers.forEach(clearTimeout);
-      itens.forEach(item => { marcar(item, null); textoEstado(item, '—'); item.querySelector('.tld__acao').disabled = true; limparSugestoes(item); });
+      itens.forEach(item => { marcar(item, null); textoEstado(item, 'Digite um nome'); item.querySelector('.tld__acao').disabled = true; limparSugestoes(item); });
       ultimoNome = null;
       return;
     }

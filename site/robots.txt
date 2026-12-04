@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://camer-ia.cameriaofc.workers.dev/sitemap.xml

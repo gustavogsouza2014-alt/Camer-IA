@@ -171,7 +171,7 @@ export function criarGlobo(canvas, { leve = false } = {}) {
   texRelevo.anisotropy = aniso;
 
   // a cor do acento vem do CSS (--acento em tokens.css): trocar a paleta troca a luz dos pontos
-  const laranja = new Color(getComputedStyle(document.documentElement).getPropertyValue('--acento').trim() || '#f2a65a');
+  const laranja = new Color(getComputedStyle(document.documentElement).getPropertyValue('--acento').trim() || '#ff9cc6');
   const pontos = REGIOES.map(r => pontoNaEsfera(r.lat, r.lon));
   const brilho = new Float32Array(N);
   const rot = new Matrix3();

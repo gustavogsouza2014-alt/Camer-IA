@@ -1,4 +1,4 @@
-/* 7. suporte 24h: o relógio de quem visita na escala dos números; a foto entra pela direita, esfumada no preto */
+/* 7. suporte 24h: o relógio de quem visita na escala dos números; o vídeo do pôr do sol entra pela direita, esfumada no preto */
 .suporte {
   position: relative;
   min-height: 108vh;
@@ -17,9 +17,9 @@
   mask-image: linear-gradient(90deg, transparent 0, #000 42%), linear-gradient(180deg, transparent 0, #000 18%, #000 78%, transparent 100%);
   mask-composite: intersect;
 }
-.suporte__foto img { object-position: 30% 40%; }
+.suporte__foto video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 65% 50%; }
 @supports (animation-timeline: view()) {
-  .suporte__foto img {
+  .suporte__foto video {
     height: 114%;
     animation: paralaxe-suporte linear both;
     animation-timeline: view();
@@ -55,11 +55,11 @@
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 64%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 64%, transparent 100%);
   }
-  .suporte__foto img { object-position: 50% 40%; }
+  .suporte__foto video { object-position: 65% 50%; }
   .suporte__conteudo { display: block; padding: 0 var(--margem) 10vh; margin-top: -9vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .suporte__foto img { animation: none; height: 100%; }
+  .suporte__foto video { animation: none; height: 100%; }
   .suporte__dois { animation: none; }
 }

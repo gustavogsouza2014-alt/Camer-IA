@@ -15,6 +15,7 @@ import { iniciarPlanos } from './motion/planos.js';
 import { iniciarMigracao } from './motion/migracao.js';
 import { iniciarNumeros } from './motion/numeros.js';
 import { iniciarRelogio } from './motion/relogio.js';
+import { iniciarVideos } from './motion/video.js';
 import { ajustarPalavras } from './motion/layout.js';
 import { iniciarCookies } from './motion/cookies.js';
 
@@ -27,6 +28,7 @@ const busca = iniciarBusca();
 iniciarPlanos();
 iniciarMigracao();
 iniciarRelogio();
+iniciarVideos();
 iniciarCookies();
 medirTudo();
 // nada transiciona no primeiro quadro (a trava inline do <head>): libera depois de dois quadros

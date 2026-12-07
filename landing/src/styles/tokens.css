@@ -3,27 +3,38 @@
    acesos. ?tema=azul e ?tema=verde mostram outros acentos. Regra: o acento fica claro o bastante para o texto escuro do
    botão (--sobre-acento) e para brilhar sobre o preto. */
 :root {
-  /* preto quente (o degradê do hero continua pela página) */
-  --preto-topo: #161412;
-  --preto: #0e0d0c;
-  --preto-fim: #0c0b0a;
-  --superficie: #1a1817;
-  --fantasma: #24211f; /* palavra gigante em baixo contraste */
+  /* a paleta da Camer IA: pôr do sol sobre o mar à noite */
+  --rosa: #b03c60;
+  --ameixa: #561842;
+  --ocre: #c4874c;
+  --laranja: #e8592f;
+  --vermelho: #d04344;
+  --terra: #0e1f17; /* os continentes do globo */
+
+  /* fundo: a noite cor de ameixa (o degradê do hero continua pela página) */
+  --preto-topo: #2a0e24;
+  --preto: #150a13;
+  --preto-fim: #10070e;
+  --superficie: #22101d;
+  --fantasma: #2f1529; /* palavra gigante em baixo contraste */
 
   /* texto */
-  --tinta: #f2ede6;
-  --tinta-2: #a39d96;
-  --tinta-3: #6f6a64;
+  --tinta: #f7ece6;
+  --tinta-2: #bca6ae;
+  --tinta-3: #84697a;
   --fio: color-mix(in srgb, var(--tinta) 14%, transparent);
   --fio-forte: color-mix(in srgb, var(--tinta) 32%, transparent);
 
-  /* o único acento: a luz dos pontos (o globo lê esta cor) */
-  --acento: #ff9cc6;        /* Camer IA: o rosa da marca, sempre como luz */
-  --acento-claro: #ffe8f2;  /* o miolo dos pontos acesos */
-  --acento-escuro: #a8336a; /* o "−20%" sobre o alternador claro */
+  /* o acento: a luz dos pontos (o globo lê esta cor) */
+  --acento: var(--laranja);  /* Camer IA: o laranja do pôr do sol, sempre como luz */
+  --acento-claro: #ffd9c4;   /* o miolo dos pontos acesos */
+  --acento-escuro: var(--rosa); /* o "−20%" sobre o alternador claro */
   --acento-brilho: color-mix(in srgb, var(--acento) 45%, transparent);
-  --sobre-acento: #14120f;  /* texto sobre o acento e sobre o botão claro */
-  --apagado: #2c2926;       /* o "seunegocio" da busca quando o campo ganha foco */
+  --sobre-acento: #150a13;   /* texto sobre o acento e sobre o botão claro */
+  --apagado: #3b1c33;        /* o "seunegocio" da busca quando o campo ganha foco */
+
+  /* o brilho do horizonte atrás do globo, nas cores da paleta */
+  --horizonte: radial-gradient(72% 40% at 50% 58%, color-mix(in srgb, var(--laranja) 26%, transparent) 0, color-mix(in srgb, var(--vermelho) 20%, transparent) 30%, color-mix(in srgb, var(--rosa) 14%, transparent) 52%, color-mix(in srgb, var(--ameixa) 22%, transparent) 72%, transparent 100%);
 
   /* tipo: uma família, eixo de largura */
   --fonte: 'Archivo Variable', 'Archivo', system-ui, sans-serif;

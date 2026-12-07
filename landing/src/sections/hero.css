@@ -1,6 +1,7 @@
 /* 1. hero "Online": medidas da palavra e do globo vêm de layout.js (variáveis no .hero) */
 .hero {
   position: relative;
+  background: var(--horizonte);
   height: 100vh;
   height: 100svh;
   min-height: 600px;

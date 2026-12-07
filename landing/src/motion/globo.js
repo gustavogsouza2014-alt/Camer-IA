@@ -52,6 +52,8 @@ const fragTerra = /* glsl */ `
   uniform vec3 uPontos[${N}];
   uniform float uBrilho[${N}];
   uniform vec3 uLaranja;
+  uniform vec3 uVerde;
+  uniform float uVerdeForca;
   uniform mat3 uRot;
   uniform float uRelevoForca;
   uniform float uExposicao;
@@ -68,6 +70,10 @@ const fragTerra = /* glsl */ `
     float agua = smoothstep(0.35, 0.65, rel.b);
     // contraste só nos continentes, em torno do cinza médio; o oceano fica grafite
     base = mix(max(vec3(0.0), (base - 0.16) * uContraste + 0.16), base, agua);
+    // continentes no verde da marca (--terra): a textura cinza vira só a luz e o desenho do relevo
+    float lum = dot(base, vec3(0.2126, 0.7152, 0.0722));
+    vec3 verde = uVerde * uVerdeForca * pow(max(lum, 0.0) / 0.15, 0.55);
+    base = mix(verde, base, agua);
 
     // base tangente: leste e norte da própria esfera
     vec3 leste = normalize(vec3(n0.z, 0.0, -n0.x) + vec3(1e-5, 0.0, 1e-5));
@@ -171,6 +177,8 @@ export function criarGlobo(canvas, { leve = false } = {}) {
   texRelevo.anisotropy = aniso;
 
   // a cor do acento vem do CSS (--acento em tokens.css): trocar a paleta troca a luz dos pontos
+  // o verde dos continentes vem do CSS (--terra em tokens.css)
+  const verdeTerra = new Color(getComputedStyle(document.documentElement).getPropertyValue('--terra').trim() || '#0e1f17');
   const laranja = new Color(getComputedStyle(document.documentElement).getPropertyValue('--acento').trim() || '#ff9cc6');
   const pontos = REGIOES.map(r => pontoNaEsfera(r.lat, r.lon));
   const brilho = new Float32Array(N);
@@ -184,6 +192,8 @@ export function criarGlobo(canvas, { leve = false } = {}) {
     uPontos: { value: pontos },
     uBrilho: { value: brilho },
     uLaranja: { value: laranja },
+    uVerde: { value: verdeTerra },
+    uVerdeForca: { value: 2.6 },
     uRot: { value: rot },
     uRelevoForca: { value: 1.0 },
     uExposicao: { value: 1.0 },

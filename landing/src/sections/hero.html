@@ -1,15 +1,60 @@
-<!-- 1. HERO: fundo preto, a Lua de verdade (NASA) que gira com a mão e com a rolagem -->
+<!-- 1. HERO: título largo, selo que gira, e os três cartões verdes com os objetos 3D (objetos.js mexe com a rolagem) -->
 <section class="hero" id="topo">
-  <div class="hero__texto moldura" data-revela>
-    <p class="hero__olho">Camer IA</p>
-    <h1 class="display">Crie com IA.<br>Do zero.</h1>
-  </div>
-  <div class="hero__lua lua" data-lua="hero" role="img" aria-label="A Lua em 3D, feita com fotos reais da NASA. Arraste para girar."></div>
-  <div class="hero__compra moldura" data-revela>
-    <p class="hero__preco">R$ 29,90 por curso, pagamento único</p>
-    <div class="hero__botoes">
-      <a class="pilula" href="#cursos">Comprar</a>
-      <a class="link-seta" href="#recursos">Saiba mais</a>
+  <div class="moldura">
+    <div class="hero__topo">
+      <h1 class="hero__titulo" data-revela>
+        <span class="linha"><span>Crie <svg class="estrela" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg> imagens</span></span>
+        <span class="linha"><span>e vídeos com</span></span>
+        <span class="linha"><span><span class="caixa">IA</span> do zero</span></span>
+      </h1>
+      <div class="hero__lado" data-revela style="--atraso:.25s">
+        <div class="selo" aria-hidden="true">
+          <svg class="selo__anel" viewBox="0 0 120 120"><defs><path id="selo-circulo" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#selo-circulo">AULAS EM TEXTO ✦ DO ZERO ✦ CAMER IA ✦ </textPath></text></svg>
+          <span class="selo__num">12</span>
+        </div>
+        <svg class="pixel" viewBox="0 0 30 30" aria-hidden="true"><rect x="10" y="0" width="10" height="10"/><rect x="0" y="10" width="10" height="10"/><rect x="20" y="10" width="10" height="10"/><rect x="10" y="20" width="10" height="10"/></svg>
+        <p class="hero__texto">Cursos online em texto, com 12 aulas cada. Para quem nunca criou e quer aprender do zero.</p>
+        <div class="botoes">
+          <a class="botao botao--verde" href="#cursos">Ver os cursos <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+          <a class="botao botao--vidro" href="https://wa.me/5561991382566" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
     </div>
   </div>
+
+  <div class="cartoes" data-carrossel>
+    <button class="cartoes__seta cartoes__seta--volta vidro" type="button" data-volta aria-label="Cartão anterior"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H2M5.5 2.5 2 6l3.5 3.5"/></svg></button>
+    <ul class="carrossel__trilho moldura">
+      <li class="cartao" data-revela style="--atraso:.1s">
+        <a href="/imagens" class="cartao__link">
+          <span class="cartao__num">01</span>
+          <span class="cartao__arte"><img data-gira="1" src="/img/r3d-camera-560.webp" srcset="/img/r3d-camera-560.webp 560w, /img/r3d-camera-960.webp 960w" sizes="(max-width: 760px) 80vw, 31vw" width="560" height="560" alt="Câmera fotográfica de cromo em 3D" fetchpriority="high"></span>
+          <span class="cartao__rotulo vidro"><span>Criação de Imagens</span><span class="cartao__ir" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6"/></svg></span></span>
+        </a>
+      </li>
+      <li class="cartao" data-revela style="--atraso:.2s">
+        <a href="/videos" class="cartao__link">
+          <span class="cartao__num">02</span>
+          <span class="cartao__arte"><img data-gira="-1" src="/img/r3d-claquete-560.webp" srcset="/img/r3d-claquete-560.webp 560w, /img/r3d-claquete-960.webp 960w" sizes="(max-width: 760px) 80vw, 31vw" width="560" height="560" alt="Claquete de cinema de cromo em 3D"></span>
+          <span class="cartao__rotulo vidro"><span>Criação de Vídeos</span><span class="cartao__ir" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6"/></svg></span></span>
+        </a>
+      </li>
+      <li class="cartao" data-revela style="--atraso:.3s">
+        <a href="#como" class="cartao__link">
+          <span class="cartao__num">03</span>
+          <span class="cartao__arte"><img data-gira="1" src="/img/r3d-mao-560.webp" srcset="/img/r3d-mao-560.webp 560w, /img/r3d-mao-960.webp 960w" sizes="(max-width: 760px) 80vw, 31vw" width="560" height="560" alt="Mão de cromo segurando um cubo de vidro com uma paisagem dentro"></span>
+          <span class="cartao__rotulo vidro"><span>Do zero, em texto</span><span class="cartao__ir" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6"/></svg></span></span>
+        </a>
+      </li>
+    </ul>
+    <button class="cartoes__seta cartoes__seta--vai vidro" type="button" data-vai aria-label="Próximo cartão"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></button>
+  </div>
 </section>
+
+<!-- faixa que corre -->
+<div class="faixa" aria-hidden="true">
+  <div class="faixa__trilho">
+    <span>✦ 12 aulas em texto</span><span>✦ R$ 29,90 pagamento único</span><span>✦ 7 dias de garantia</span><span>✦ Acesso pela Kiwify</span>
+    <span>✦ 12 aulas em texto</span><span>✦ R$ 29,90 pagamento único</span><span>✦ 7 dias de garantia</span><span>✦ Acesso pela Kiwify</span>
+  </div>
+</div>

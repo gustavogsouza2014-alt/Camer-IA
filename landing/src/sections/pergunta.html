@@ -1,11 +1,11 @@
 <!-- 6. PERGUNTA NO WHATSAPP: a mensagem abre no WhatsApp já escrita (migracao.js) -->
-<section class="pergunta claro" id="pergunta">
+<section class="pergunta" id="pergunta">
   <div class="moldura pergunta__grade">
     <div class="pergunta__cab" data-revela>
-      <h2 class="titulo-g">Ficou alguma dúvida?</h2>
+      <h2 class="titulo"><span class="rotulo-verde">Contato</span>Ficou alguma dúvida?</h2>
       <p class="texto">Escreva aqui. A mensagem abre no WhatsApp da Camer IA, já escrita, e você só aperta enviar.</p>
     </div>
-    <form class="form" novalidate data-migracao data-whatsapp="5561991382566" data-revela style="--atraso:.08s">
+    <form class="form vidro" novalidate data-migracao data-whatsapp="5561991382566" data-revela style="--atraso:.08s">
       <label class="campo">
         <span class="campo__rotulo">Seu nome</span>
         <input class="campo__input" name="nome" type="text" data-vazio="Diga como você se chama." data-ruim="Confira o seu nome." autocomplete="given-name" placeholder="Como você se chama">
@@ -16,7 +16,7 @@
         <input class="campo__input" name="duvida" type="text" data-vazio="Escreva a sua dúvida." data-ruim="Escreva um pouco mais." autocomplete="off" placeholder="Qual curso é para mim?">
         <span class="campo__erro" aria-live="polite"></span>
       </label>
-      <button class="botao pilula" type="submit"><span class="rola__a">Abrir no WhatsApp</span> <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></button>
+      <button class="botao botao--verde" type="submit"><span class="rola__a">Abrir no WhatsApp</span> <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></button>
       <p class="linha-form__ok miudo" role="status">Abrimos o WhatsApp com a sua mensagem. Não abriu? <a data-wa-link href="https://wa.me/5561991382566" target="_blank" rel="noopener">Toque aqui</a>.</p>
     </form>
   </div>

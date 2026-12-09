@@ -14,7 +14,7 @@
 .rodape {
   padding: 56px var(--m) calc(var(--m) + 64px);
   border-top: 1px solid var(--fio);
-  background: color-mix(in srgb, var(--branco) 18%, transparent);
+  background: color-mix(in srgb, var(--fundo-claro) 92%, transparent);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }

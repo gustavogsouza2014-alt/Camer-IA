@@ -1,11 +1,23 @@
-// A cena: milhares de partículas na névoa. Elas passam de uma figura para outra (formas.js) com um
-// redemoinho no meio da troca, como uma imagem sendo gerada a partir do ruído. Embaixo, anéis de
-// pontos que giram devagar, como uma plataforma. O mouse inclina tudo um pouco.
+// A cena: um objeto 3D de metal e vidro por trecho da página (objetos.js: a lente, o rolo de filme,
+// o símbolo da Camer IA), trocando um pelo outro com um giro. Em volta, uma poeira fina de partículas
+// na névoa; embaixo, anéis de pontos que giram devagar, como uma plataforma. O mouse inclina tudo um pouco.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Points, ShaderMaterial,
   NormalBlending, Group,
 } from 'three';
+import * as THREE from 'three';
 import { criarFormas } from './formas.js';
+import { criarObjetos } from './objetos.js';
+
+// a pose de cada parada (data-forma): qual objeto, inclinação, giro, abertura da lente e tamanho
+const POSES = [
+  { obj: 'lente', rx: 0.2, ry: -0.62, ab: 0.35, esc: 1 },
+  { obj: 'lente', rx: 0.1, ry: 0.55, ab: 0.62, esc: 1.06 },
+  { obj: 'rolo', rx: 0.16, ry: -0.45, ab: 0, esc: 0.9 },
+  { obj: 'marca', rx: 0.1, ry: 0.38, ab: 0, esc: 1 },
+];
+const limitar = x => Math.min(1, Math.max(0, x));
+const liso = x => x * x * (3 - 2 * x);
 
 const vert = /* glsl */ `
   attribute vec3 aF0;
@@ -104,7 +116,7 @@ const fragAnel = /* glsl */ `
 `;
 
 export function criarCena(canvas, { leve = false } = {}) {
-  const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   const dpr = Math.min(window.devicePixelRatio || 1, leve ? 1.5 : 2);
   renderer.setPixelRatio(dpr);
@@ -114,7 +126,7 @@ export function criarCena(canvas, { leve = false } = {}) {
   camera.position.set(0, 0.32, 4.2);
   camera.lookAt(0, 0, 0);
 
-  const N = leve ? 16000 : 40000;
+  const N = leve ? 5000 : 12000;
   const formas = criarFormas(N);
   const geo = new BufferGeometry();
   geo.setAttribute('position', new BufferAttribute(formas[3], 3));
@@ -128,7 +140,7 @@ export function criarCena(canvas, { leve = false } = {}) {
     uDe: { value: 3 },
     uPara: { value: 0 },
     uMix: { value: 0 },
-    uTam: { value: (leve ? 6.4 : 5.8) * dpr },
+    uTam: { value: (leve ? 4.6 : 4.2) * dpr },
     uRuido: { value: 0.0 },
     uNevoa: { value: [0.63, 0.65, 0.69] },
   };
@@ -159,8 +171,11 @@ export function criarCena(canvas, { leve = false } = {}) {
   aneis.position.y = -1.05;
   aneis.frustumCulled = false;
 
+  pontos.scale.setScalar(1.7);
+  const objetos = criarObjetos(THREE, renderer, cena);
   const grupo = new Group();
   grupo.add(pontos, aneis);
+  Object.values(objetos).forEach(o => grupo.add(o.grupo));
   cena.add(grupo);
 
   let W = 1;
@@ -173,16 +188,41 @@ export function criarCena(canvas, { leve = false } = {}) {
     camera.updateProjectionMatrix();
   }
 
-  /** estado: de, para, mix (a troca de figura), x e y (deslocamento), escala, giro (mouse) e o tempo */
+  /** estado: de, para, mix (a troca de pose), entrada (0 a 1), x e y (deslocamento), escala, giro (mouse) e o tempo */
   function desenhar(e) {
     u.uT.value = e.t;
-    u.uDe.value = e.de;
-    u.uPara.value = e.para;
-    u.uMix.value = e.mix;
-    u.uRuido.value = e.ruido || 0;
+    u.uDe.value = 3;
+    u.uPara.value = 3;
+    u.uMix.value = 0;
+    u.uRuido.value = 0.12;
+    const A = POSES[e.de] || POSES[0];
+    const B = POSES[e.para] || POSES[0];
+    const m = e.mix;
+    const ent = liso(e.entrada ?? 1);
+    for (const nome of Object.keys(objetos)) {
+      const o = objetos[nome];
+      let w = 0, p = A, dir = 0;
+      if (A.obj === nome && B.obj === nome) {
+        w = 1;
+        p = { rx: A.rx + (B.rx - A.rx) * m, ry: A.ry + (B.ry - A.ry) * m, ab: A.ab + (B.ab - A.ab) * m, esc: A.esc + (B.esc - A.esc) * m };
+      } else if (A.obj === nome) { w = 1 - limitar(m * 2); p = A; dir = 1; }
+      else if (B.obj === nome) { w = limitar(m * 2 - 1); p = B; dir = -1; }
+      const es = liso(w) * ent;
+      o.grupo.visible = es > 0.01;
+      if (!o.grupo.visible) continue;
+      o.grupo.scale.setScalar(p.esc * (0.35 + 0.65 * es));
+      o.grupo.rotation.set(
+        p.rx + e.inclina * 0.16 + Math.sin(e.t * 0.27) * 0.05,
+        p.ry + e.gira * 0.45 + Math.sin(e.t * 0.33) * 0.14 + (1 - liso(w)) * 1.8 * dir + (1 - ent) * 1.6,
+        0,
+      );
+      o.grupo.position.y = Math.sin(e.t * 0.8) * 0.03;
+      o.abrir((p.ab + Math.sin(e.t * 0.5) * 0.08) * ent);
+      o.quadro(e.t);
+    }
     grupo.position.set(e.x, e.y, 0);
     grupo.scale.setScalar(e.escala);
-    pontos.rotation.set(e.inclina * 0.18, Math.sin(e.t * 0.18) * 0.22 + e.gira * 0.35, 0);
+    pontos.rotation.set(e.inclina * 0.1, e.t * 0.03 + e.gira * 0.2, 0);
     aneis.rotation.y = e.t * 0.05;
     aneis.visible = e.aneis > 0.01;
     renderer.render(cena, camera);

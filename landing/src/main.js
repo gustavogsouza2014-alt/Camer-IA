@@ -32,7 +32,9 @@ function medir() {
     const r = el.getBoundingClientRect();
     const topo = r.top + window.scrollY;
     const lado = Number(el.dataset.lado || 0);
-    return { centro: topo + r.height / 2, forma: Number(el.dataset.forma), nome: el.dataset.nome || '', lado };
+    const alto = el.dataset.y === undefined ? null : Number(el.dataset.y);
+    const esc = Number(el.dataset.esc || 1);
+    return { centro: topo + r.height / 2, forma: Number(el.dataset.forma), nome: el.dataset.nome || '', lado, alto, esc };
   });
 }
 medir();
@@ -79,20 +81,22 @@ aCadaQuadro((dt, t) => {
 
   // a troca de figura acontece no miolo do caminho entre duas paradas
   const mixRolagem = suave(Math.min(1, Math.max(0, (o.t - 0.18) / 0.64)));
-  let de = o.a.forma;
-  let para = o.b.forma;
-  let mix = mixRolagem;
-  // a entrada: do ruído para a marca, por tempo
+  const de = o.a.forma;
+  const para = o.b.forma;
+  const mix = mixRolagem;
+  // a entrada: o objeto chega girando, por tempo
   if (inicio < 0) inicio = t;
-  const entrada = reduzido ? 1 : Math.min(1, (t - inicio) / 2.6);
-  if (entrada < 1 && tela.y < tela.h * 0.3) { de = 3; para = 0; mix = suave(entrada); }
+  const entrada = reduzido ? 1 : Math.min(1, (t - inicio) / 2.2);
 
   const celular = tela.celular;
   const meiaL = cena.meiaLargura();
   const lado = o.a.lado + (o.b.lado - o.a.lado) * suave(o.t);
   const alvoX = celular ? 0 : lado * meiaL * 0.5;
-  const alvoY = celular ? 0.42 : 0.1;
-  const alvoEscala = celular ? Math.min(0.62, meiaL * 0.92) : Math.min(0.9, meiaL * 0.44);
+  const altoA = o.a.alto ?? 0.1;
+  const altoB = o.b.alto ?? 0.1;
+  const alvoY = celular ? 0.42 : altoA + (altoB - altoA) * suave(o.t);
+  const fator = celular ? 1 : o.a.esc + (o.b.esc - o.a.esc) * suave(o.t);
+  const alvoEscala = (celular ? Math.min(0.62, meiaL * 0.92) : Math.min(0.9, meiaL * 0.44)) * fator;
   const k = reduzido ? 1 : 1 - Math.exp(-dt * 4);
   estado.x += (alvoX - estado.x) * k;
   estado.y += (alvoY - estado.y) * k;
@@ -100,8 +104,8 @@ aCadaQuadro((dt, t) => {
   estado.gira += (mouse.x - estado.gira) * (1 - Math.exp(-dt * 2.5));
   estado.inclina += (mouse.y - estado.inclina) * (1 - Math.exp(-dt * 2.5));
   cena.desenhar({
-    t: reduzido ? 0 : t, de, para, mix, x: estado.x, y: estado.y, escala: estado.escala,
-    gira: estado.gira, inclina: estado.inclina, aneis: 1, ruido: de === 3 && para === 3 ? 0.08 : 0,
+    t: reduzido ? 0 : t, de, para, mix, entrada, x: estado.x, y: estado.y, escala: estado.escala,
+    gira: estado.gira, inclina: estado.inclina, aneis: 1,
   });
 });
 

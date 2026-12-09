@@ -1,4 +1,4 @@
-/* Moon IA: the two course covers as real-time 3D cards.
+/* Camer IA: the two course covers as real-time 3D cards.
    They lean toward the cursor, turn with a drag on touch screens and shift a little with the scroll.
    Three.js is loaded only when the section gets close, the loop stops when it leaves the screen,
    and the still image stays in place when WebGL is missing or motion is reduced. */

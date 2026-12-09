@@ -1,4 +1,4 @@
-/* Moon IA: a Lua em 3D (fotos reais da NASA) no topo das páginas internas.
+/* Camer IA: a Lua em 3D (fotos reais da NASA) no topo das páginas internas.
    Gira com a mão e com a rolagem, e só desenha enquanto está na tela.
    Sem WebGL, o espaço fica vazio e a página segue normal; com movimento reduzido, fica parada. */
 import * as THREE from '../vendor/three.module.min.js';

@@ -1,14 +1,6 @@
-/* Folha única do site, ligada no <head> do index.html. Ordem: as fontes, os tokens, a base e uma folha por seção. */
-@import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/jetbrains-mono/index.css';
+/* Folha única do site, ligada no <head> do index.html: a fonte, os tokens, a base e as seções. */
+@import '@fontsource-variable/inter/index.css';
 @import 'lenis/dist/lenis.css';
 @import './tokens.css';
 @import './base.css';
-@import './cena.css';
-@import '../sections/hud.css';
-@import '../sections/hero.css';
-@import '../sections/cursos.css';
-@import '../sections/formato.css';
-@import '../sections/duvidas.css';
-@import '../sections/pergunta.css';
-@import '../sections/fecho.css';
+@import './secoes.css';

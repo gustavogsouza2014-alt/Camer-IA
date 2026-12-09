@@ -1,40 +1,40 @@
-<!-- 2. OS CURSOS: um painel por curso; as partículas viram uma imagem e depois um vídeo -->
-<section class="cursos" id="cursos" data-secao="cursos">
-  <article class="curso curso--dir" data-forma="1" data-lado="-1" data-nome="Imagens">
-    <div class="painel" data-revela>
-      <span class="painel__canto" aria-hidden="true"></span>
-      <p class="painel__topo"><span class="etiqueta">Curso 01</span><span class="mono">1 módulo · 12 aulas</span></p>
-      <h2 class="titulo-l" data-decifra-titulo>Imagens<br>com IA</h2>
-      <p class="mono painel__texto">Aprenda a criar imagens com inteligência artificial em 12 aulas em texto. Para quem nunca criou e quer aprender do zero.</p>
-      <dl class="leituras">
-        <div><dt>Formato</dt><dd>Texto</dd></div>
-        <div><dt>Garantia</dt><dd>7 dias</dd></div>
-        <div><dt>Pagamento</dt><dd>Único</dd></div>
-      </dl>
-      <div class="painel__preco"><span class="mono">R$</span><span class="painel__valor">29,90</span></div>
-      <div class="painel__acoes">
-        <a class="caixa caixa--escura" href="https://pay.kiwify.com.br/eSQhGfa">Comprar na Kiwify <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
-        <a class="link" href="/imagens"><span>Detalhes</span> <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+<!-- 4. CURSOS: alternador Imagens / Vídeos (abas.js), cada um com o seu botão da Kiwify -->
+<section class="cursos claro" id="cursos">
+  <div class="moldura">
+    <div class="duas" data-revela>
+      <h2 class="titulo-g">Escolha o seu curso.</h2>
+      <p class="texto">Dois cursos, o mesmo formato: 12 aulas em texto num módulo só, por R$ 29,90 em pagamento único. Para quem nunca criou e quer aprender do zero.</p>
+    </div>
+    <div class="abas" data-abas>
+      <div class="abas__botoes" role="tablist" aria-label="Cursos">
+        <button role="tab" id="aba-img" aria-controls="painel-img" aria-selected="true">Imagens</button>
+        <button role="tab" id="aba-vid" aria-controls="painel-vid" aria-selected="false" tabindex="-1">Vídeos</button>
+        <span class="abas__marca" aria-hidden="true"></span>
+      </div>
+      <div class="painel" role="tabpanel" id="painel-img" aria-labelledby="aba-img">
+        <div class="painel__info">
+          <h3 class="titulo-m">Criação de Imagens com IA</h3>
+          <p class="texto">Aprenda a criar imagens com inteligência artificial em 12 aulas em texto. Para quem nunca criou e quer aprender do zero.</p>
+          <p class="painel__preco">R$ 29,90 <span>pagamento único</span></p>
+          <div class="painel__botoes">
+            <a class="pilula" href="https://pay.kiwify.com.br/eSQhGfa">Comprar</a>
+            <a class="link-seta" href="/imagens">Ver o curso</a>
+          </div>
+        </div>
+        <div class="painel__lua lua" data-lua="lado" role="img" aria-label="A Lua em 3D. Arraste para girar."></div>
+      </div>
+      <div class="painel" role="tabpanel" id="painel-vid" aria-labelledby="aba-vid" hidden>
+        <div class="painel__info">
+          <h3 class="titulo-m">Criação de Vídeos com IA</h3>
+          <p class="texto">Aprenda a criar vídeos com inteligência artificial em 12 aulas em texto. Para quem nunca criou e quer aprender do zero.</p>
+          <p class="painel__preco">R$ 29,90 <span>pagamento único</span></p>
+          <div class="painel__botoes">
+            <a class="pilula" href="https://pay.kiwify.com.br/EePQS8N">Comprar</a>
+            <a class="link-seta" href="/videos">Ver o curso</a>
+          </div>
+        </div>
+        <div class="painel__lua lua" data-lua="fase" role="img" aria-label="A Lua em 3D. Arraste para girar."></div>
       </div>
     </div>
-  </article>
-  <article class="curso curso--esq" data-forma="2" data-lado="1" data-nome="Vídeos">
-    <div class="painel" data-revela>
-      <span class="painel__canto" aria-hidden="true"></span>
-      <p class="painel__topo"><span class="etiqueta">Curso 02</span><span class="mono">1 módulo · 12 aulas</span></p>
-      <h2 class="titulo-l" data-decifra-titulo>Vídeos<br>com IA</h2>
-      <p class="mono painel__texto">Aprenda a criar vídeos com inteligência artificial em 12 aulas em texto. Para quem nunca criou e quer aprender do zero.</p>
-      <dl class="leituras">
-        <div><dt>Formato</dt><dd>Texto</dd></div>
-        <div><dt>Garantia</dt><dd>7 dias</dd></div>
-        <div><dt>Pagamento</dt><dd>Único</dd></div>
-      </dl>
-      <div class="painel__preco"><span class="mono">R$</span><span class="painel__valor">29,90</span></div>
-      <div class="painel__acoes">
-        <a class="caixa caixa--escura" href="https://pay.kiwify.com.br/EePQS8N">Comprar na Kiwify <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
-        <a class="link" href="/videos"><span>Detalhes</span> <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
-      </div>
-    </div>
-  </article>
-  <p class="cursos__nota mono" data-revela>Cada curso é comprado separado, pela Kiwify.</p>
+  </div>
 </section>

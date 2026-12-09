@@ -1,0 +1,35 @@
+<!-- Comparar: painel carvão com o seletor do curso; os blocos abaixo mudam com a escolha -->
+<section class="comparar" id="comparar" aria-labelledby="comparar-titulo">
+  <div class="moldura">
+    <div class="comparar__painel" data-painel-comparar>
+      <h2 class="comparar__titulo" id="comparar-titulo">Qual curso é o seu?</h2>
+      <label class="sr" for="seletor-curso">Escolha o curso</label>
+      <div class="seletor">
+        <select id="seletor-curso" data-seletor>
+          <option value="imagens">Criação de Imagens com IA</option>
+          <option value="videos">Criação de Vídeos com IA</option>
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+      </div>
+      <div class="comparar__grade" aria-live="polite">
+        <div class="bloco bloco--compara">
+          <p class="bloco__rotulo">Você aprende</p>
+          <p class="bloco__texto" data-curso-texto>A criar imagens com inteligência artificial, do zero.</p>
+        </div>
+        <div class="bloco bloco--compara">
+          <p class="bloco__rotulo">Formato</p>
+          <p class="bloco__texto">12 aulas em texto, num módulo só.</p>
+        </div>
+        <div class="bloco bloco--compara">
+          <p class="bloco__rotulo">Preço</p>
+          <p class="bloco__texto">R$&nbsp;29,90, pagamento único.</p>
+        </div>
+        <div class="bloco bloco--compara">
+          <p class="bloco__rotulo">O que não vem</p>
+          <p class="bloco__texto">Certificado e aulas em vídeo. As contas nas ferramentas de IA são suas.</p>
+        </div>
+      </div>
+      <a class="link comparar__link" href="/imagens" data-curso-link>Ver o curso de Imagens</a>
+    </div>
+  </div>
+</section>

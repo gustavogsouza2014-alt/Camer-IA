@@ -1,5 +1,4 @@
-/* Folha única do site, ligada no <head> do index.html: as fontes, os tokens, a base e as seções. */
-@import '@fontsource-variable/unbounded/index.css';
+/* Folha única do site, ligada no <head> do index.html: a fonte, os tokens, a base e as seções. */
 @import '@fontsource-variable/inter/index.css';
 @import 'lenis/dist/lenis.css';
 @import './tokens.css';

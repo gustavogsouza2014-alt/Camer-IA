@@ -1,19 +1,25 @@
-// Ordem de inicialização. O CSS não entra por aqui: ele vem por <link> no index.html (src/styles/site.css).
-//   nav, carrossel dos cartões, formulário do WhatsApp, cookies, textos que entram;
-//   e os objetos 3D (imagens) que giram e sobem com a rolagem, num laço só (rolagem.js).
-import { aCadaQuadro, reduzido } from './motion/rolagem.js';
-import { revelar } from './motion/revelar.js';
-import { iniciarMigracao } from './motion/migracao.js';
+// Ordem: nav, cookies, a coreografia (GSAP) e o palco 3D (Three.js, carregado depois do texto).
+import gsap from 'gsap';
+import { estado } from './scene-estado.js';
 import { iniciarCookies } from './motion/cookies.js';
 import { iniciarNav } from './motion/nav.js';
-import { iniciarCarrossel } from './motion/carrossel.js';
-import { iniciarObjetos } from './motion/objetos.js';
+import { iniciarCoreografia } from './motion/coreo.js';
 
-if (reduzido) document.documentElement.classList.add('reduzido');
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const celular = matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches;
+const palco = document.querySelector('.palco');
+const poster = document.querySelector('.palco__poster');
+
 iniciarNav();
-iniciarCarrossel();
-iniciarMigracao();
 iniciarCookies();
-revelar();
-iniciarObjetos({ aCadaQuadro, reduzido });
+iniciarCoreografia({ estado, reduzido, celular, palco });
+
+// o Three.js vem depois: o texto do hero não espera o 3D
+import('./scene.js').then(({ criarPalco }) => {
+  const { quadro } = criarPalco(palco, { celular, reduzido, estado });
+  let ultimo = 0;
+  gsap.ticker.add((t) => { const dt = ultimo ? Math.min(0.05, t - ultimo) : 1 / 60; ultimo = t; quadro(dt, t); });
+  requestAnimationFrame(() => { palco.classList.add('is-pronto'); poster?.classList.add('is-saiu'); });
+}).catch(() => { /* sem WebGL: fica o pôster */ });
+
 requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('assentou')));

@@ -1,0 +1,37 @@
+<!-- Destaques: uma moldura grande com vídeo, texto por cima e a paginação de vidro -->
+<section class="destaques" id="destaques" aria-labelledby="destaques-titulo">
+  <h2 class="sr" id="destaques-titulo">Os cursos</h2>
+  <div class="destaques__moldura" data-moldura>
+    <div class="destaques__trilho" data-trilho>
+      <figure class="slide is-ativo" data-slide>
+        <video muted loop playsinline preload="metadata" poster="/assets/video/imagens-800.jpg" data-src="/assets/video/imagens-720.mp4" aria-hidden="true"></video>
+        <figcaption>
+          <p class="slide__rotulo">Curso 01</p>
+          <p class="slide__titulo">Criação de Imagens com IA.</p>
+          <a class="link" href="/imagens">Ver o curso</a>
+        </figcaption>
+      </figure>
+      <figure class="slide" data-slide>
+        <video muted loop playsinline preload="none" poster="/assets/video/videos-800.jpg" data-src="/assets/video/videos-720.mp4" aria-hidden="true"></video>
+        <figcaption>
+          <p class="slide__rotulo">Curso 02</p>
+          <p class="slide__titulo">Criação de Vídeos com IA.</p>
+          <a class="link" href="/videos">Ver o curso</a>
+        </figcaption>
+      </figure>
+      <figure class="slide" data-slide>
+        <video muted loop playsinline preload="none" poster="/assets/video/ondas-800.jpg" data-src="/assets/video/ondas-720.mp4" aria-hidden="true"></video>
+        <figcaption>
+          <p class="slide__rotulo">O formato</p>
+          <p class="slide__titulo">Do zero, em texto.</p>
+          <a class="link" href="#recursos">Como é</a>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="paginas" role="tablist" aria-label="Escolher destaque">
+      <button type="button" role="tab" aria-selected="true" aria-label="Criação de Imagens"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="Criação de Vídeos"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="O formato"></button>
+    </div>
+  </div>
+</section>

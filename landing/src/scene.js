@@ -42,7 +42,7 @@ export function criarPalco(canvas, { celular, reduzido }) {
   const poeira = new THREE.Points(pg, poMat); cena.add(poeira);
 
   // o modelo: no celular, as texturas de 1k; no computador, as de 2k
-  const carregado = new GLTFLoader().loadAsync(`/modelo/camera-${celular ? '1k' : '2k'}.gltf`).then(gltf => {
+  const carregado = new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}modelo/camera-${celular ? '1k' : '2k'}.gltf`).then(gltf => {
     const m = gltf.scene;
     const caixa = new THREE.Box3().setFromObject(m);
     const tam = caixa.getSize(new THREE.Vector3()), centro = caixa.getCenter(new THREE.Vector3());

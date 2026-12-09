@@ -203,7 +203,7 @@ export function iniciarCoreografia({ estado, reduzido, celular, palco }) {
     costas: { rotY: Math.PI - 0.32, rotX: 0.1, x: 0, telaY: 0.3, escala: 0.82 },
     costasFim: { rotY: Math.PI + 0.18, rotX: 0.04, x: 0, telaY: 0.27, escala: 0.82 },
   } : {
-    frente: { rotY: 0.55, rotX: 0.06, x: 0, telaY: 0.32, escala: 0.74 },
+    frente: { rotY: 0.55, rotX: 0.06, x: 0, telaY: 0.34, escala: 0.62 },
     costas: { rotY: Math.PI - 0.32, rotX: 0.12, x: -0.44, telaY: 0.6, escala: 0.9 },
     costasFim: { rotY: Math.PI + 0.18, rotX: 0.04, x: -0.44, telaY: 0.59, escala: 0.9 },
   };

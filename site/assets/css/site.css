@@ -557,3 +557,69 @@ em,.serif{font-family:var(--sans);font-style:normal;font-weight:600;letter-spaci
   .phero .lede{max-width:30rem}
 }
 @media (max-width:760px){.palco3d:not(.palco3d--lado){height:34%;top:64px}}
+
+/* ===== Visual novo (igual à página inicial): preto #101010, branco, verde-limão #CAFF00 e vidro ===== */
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url(/assets/fonts/unbounded-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url(/assets/fonts/unbounded-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#101010;--fg:255 255 255;--accent:#caff00;--verde:#caff00;--titulo:"Unbounded","Arial Black",system-ui,sans-serif;
+  --vidro:rgba(255,255,255,.055);--vidro-forte:rgba(255,255,255,.09);--vidro-borda:rgba(255,255,255,.13);--ease:cubic-bezier(.16,1,.3,1)}
+html,body{background:#101010}
+body{color:#fff;letter-spacing:-.011em}
+body::before{content:"";position:fixed;z-index:-1;width:46vmax;height:46vmax;left:-14vmax;top:-18vmax;border-radius:50%;background:#caff00;filter:blur(90px);opacity:.2;pointer-events:none}
+body::after{content:"";position:fixed;z-index:-1;width:38vmax;height:38vmax;right:-16vmax;bottom:-16vmax;border-radius:50%;background:#caff00;filter:blur(90px);opacity:.12;pointer-events:none}
+::selection{background:#caff00;color:#101010}
+:focus-visible{outline-color:#caff00}
+.muted,.phero .lede,.label{color:#a6a6a6}
+.label{font:600 13px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#caff00;display:flex;align-items:center;gap:10px}
+.label::before{content:"";width:8px;height:8px;background:#caff00;flex:none}
+.phero h1,.legal h1,.h2,h1,h2{font-family:var(--titulo);font-weight:700;letter-spacing:-.03em;line-height:1.04}
+.h2{font-size:clamp(30px,4.4vw,60px)}
+em,.serif{font-family:inherit;font-weight:inherit;font-style:normal;color:#caff00}
+/* vidro */
+.glass,.glass--strong,.glass--dark{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.05) 60%);
+  border:1px solid rgba(255,255,255,.13);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 60px -30px rgba(0,0,0,.8)}
+.glass::before{display:none}
+/* botões */
+.btn{border-radius:999px;min-height:52px;padding:0 26px;font:600 16px/1 var(--sans);gap:10px;justify-content:center}
+.btn--sm{min-height:44px;padding:0 20px;font-size:15px}
+.btn--primary{background:#caff00;color:#101010}
+.btn--primary:hover{background:#caff00;box-shadow:0 10px 40px -8px rgba(202,255,0,.55);transform:translateY(-2px)}
+.btn--glass{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.13)}
+.btn--glass:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(202,255,0,.6)}
+/* nav de vidro flutuante */
+.nav{top:14px;left:var(--gutter);right:var(--gutter);max-width:1360px;margin:0 auto;height:auto;padding:8px 8px 8px 20px;border-radius:999px!important;
+  background:rgba(20,20,20,.55)!important;border:1px solid rgba(255,255,255,.13);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.brand{font-family:var(--titulo);font-weight:700;font-size:17px;letter-spacing:-.01em;min-height:44px;display:flex;align-items:center}
+.brand svg{width:28px;color:#caff00}
+.brand svg path[stroke]{stroke:#101010}
+.nav-links a{font-size:15px;padding:10px 16px;border-radius:999px!important;color:#a6a6a6}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.09)!important}
+/* topo das páginas de curso: o objeto 3D num cartão verde com o canto cortado */
+.phero{background:transparent;padding-top:120px}
+.phero .scrim{display:none}
+.obj3d{position:absolute;z-index:1;top:50%;right:var(--gutter);width:min(36vw,560px);translate:0 -46%;pointer-events:none}
+.obj3d__moldura{aspect-ratio:1;border-radius:36px;overflow:hidden;background:#c8f01c;
+  clip-path:polygon(0 0,calc(100% - 130px) 0,calc(100% - 92px) 38px,100% 38px,100% 100%,0 100%);box-shadow:0 40px 120px -40px rgba(202,255,0,.45)}
+.obj3d__moldura img{width:100%;height:100%;object-fit:cover;will-change:transform;transform:scale(1.06)}
+.obj3d--lado{position:fixed;width:min(30vw,420px);top:56%;z-index:0}
+@media (min-width:761px){.phero h1{font-size:clamp(40px,5vw,76px);max-width:11ch}.phero .wrap{position:relative;z-index:2}.phero .wrap>*{max-width:min(560px,52vw)}}
+@media (max-width:1100px){.obj3d--lado{display:none}}
+@media (max-width:760px){
+  .nav{top:10px;padding-left:14px}
+  .phero{min-height:auto;padding-top:96px;display:flex;flex-direction:column}
+  .obj3d{position:relative;order:-1;top:auto;right:auto;translate:none;width:min(78vw,340px);margin:8px auto 28px}
+  .phero h1{font-size:clamp(34px,10vw,44px)}
+  .legal{padding-top:120px}
+}
+/* blocos */
+.legal-body{border-radius:28px}
+.legal-body p,.legal-body li{color:#bdbdbd}
+.legal-body a,.legal a{color:#caff00}
+.legal-nav a[aria-current="page"]{background:#caff00;color:#101010}
+.hero h1 em,.phero h1 em,.h2 em,.ccard h3 em,.ringcta-inner h2 em,.ringcta h2 em,.quote em{color:#caff00}
+.faq summary .pm::before{display:block}
+.faq summary .pm::before,.faq summary .pm::after{background:#caff00}
+.faq summary{font-weight:600}
+.fact h3,.ccard h3{font-family:var(--titulo);font-weight:700;letter-spacing:-.02em;font-size:20px}
+.fact .ico svg,.ccard .ico svg{stroke:#caff00}

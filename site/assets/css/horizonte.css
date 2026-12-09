@@ -64,16 +64,17 @@ p{margin:0}
 /* hero com o horizonte */
 .horizonte{position:relative;height:340vh}
 .horizonte__palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.horizonte canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease}
+.horizonte canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease;image-rendering:auto}
 .horizonte canvas.pronto{opacity:1}
 .horizonte__brilho{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 55%,rgba(255,110,20,.16),transparent 70%);pointer-events:none}
 .horizonte__conteudo{position:absolute;inset:0;max-width:var(--largura);margin:0 auto;padding:96px 24px 64px;display:grid;grid-template-rows:auto 1fr auto;pointer-events:none}
 .horizonte__conteudo a{pointer-events:auto}
-.gigante{font-size:clamp(54px,9.4vw,128px);line-height:.94;letter-spacing:-.055em;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+.gigante{font-size:clamp(54px,9.4vw,128px);line-height:.94;letter-spacing:-.055em}
+[data-some]{will-change:transform,opacity}
 .gigante--fim{justify-self:end;align-self:end;text-align:right}
 .horizonte__base{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:22px}
 .horizonte__lado{max-width:340px}
-.horizonte__lado p{color:var(--suave);font-size:15px;margin-bottom:18px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.horizonte__lado p{color:var(--suave);font-size:15px;margin-bottom:18px}
 .acoes{display:flex;flex-wrap:wrap;gap:10px}
 .leitura{position:absolute;right:24px;top:50%;transform:translateY(-50%);text-align:right;font-family:var(--mono);font-size:11px;color:var(--suave);line-height:1.7}
 .leitura b{color:var(--texto);font-weight:500}

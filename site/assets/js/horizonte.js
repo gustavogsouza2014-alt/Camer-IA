@@ -5,11 +5,11 @@
 
   var VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   var FRAG = [
-    "precision highp float;",
+    "precision mediump float;",
     "uniform vec2 uRes;uniform float uT;uniform float uZoom;uniform float uLuz;uniform float uY;",
     "float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
     "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}",
-    "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}",
+    "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}",
     "vec3 fogo(float t){vec3 c=mix(vec3(.22,.03,.0),vec3(.92,.3,.04),smoothstep(0.,.3,t));c=mix(c,vec3(1.,.66,.26),smoothstep(.3,.7,t));return mix(c,vec3(1.,.95,.84),smoothstep(.7,1.25,t));}",
     "float disco0(float r,float a,float R){",
     "  float u=r/R;",
@@ -18,7 +18,7 @@
     "  float fio=pow(n(vec2(a*1.3+uT*.05,u*60.)),3.);",
     "  return pow(s,1.7)*2.1*(.55+.9*f)+fio*.9;",
     "}",
-    "float disco(float r,float a,float R){float w=smoothstep(2.5,3.1416,abs(a));return mix(disco0(r,a,R),disco0(r,a-sign(a)*6.2832,R),w*.5);}",
+    "float disco(float r,float a,float R){float w=smoothstep(2.5,3.1416,abs(a));float v=disco0(r,a,R);if(w>0.){v=mix(v,disco0(r,a-sign(a)*6.2832,R),w*.5);}return v;}",
     "void main(){",
     "  vec2 uv=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y);",
     "  uv.y-=uY;uv/=uZoom;",
@@ -33,12 +33,12 @@
     "  float faixa=smoothstep(ini,ini*1.12,dr)*(1.-smoothstep(fim*.45,fim,dr));",
     "  float calor=1.-smoothstep(ini,fim*.8,dr);",
     "  float dop=1.+.28*cos(da+3.1416);",
-    "  float D=faixa*disco(dr,da,R)*(.25+1.9*calor*calor)*dop;",
+    "  float D=0.;if(faixa>.001){D=faixa*disco(dr,da,R)*(.25+1.9*calor*calor)*dop;}",
     "  float frente=1.-smoothstep(-.003,.003,uv.y);",
     "  float ang=atan(uv.y,uv.x);",
     "  float anel=smoothstep(R*1.0,R*1.07,r)*(1.-smoothstep(R*1.22,R*2.05,r));",
     "  float topo=.35+.65*smoothstep(-.5,.85,sin(ang));",
-    "  float L=anel*disco(r*2.6,ang*1.,R)*1.25*topo;",
+    "  float L=0.;if(anel>.001){L=anel*disco(r*2.6,ang,R)*1.25*topo;}",
     "  float foton=exp(-pow((r-R*1.035)/(R*.03),2.))*1.15;",
     "  float sombra=1.-smoothstep(R*.975,R*1.005,r);",
     "  float atras=(D*(1.-frente)+L+foton)*(1.-sombra);",
@@ -73,9 +73,10 @@
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     var u = {res:gl.getUniformLocation(pr,"uRes"), t:gl.getUniformLocation(pr,"uT"), zoom:gl.getUniformLocation(pr,"uZoom"), luz:gl.getUniformLocation(pr,"uLuz"), y:gl.getUniformLocation(pr,"uY")};
     var estado = {zoom:opcoes.zoom||1, luz:1, y:opcoes.y||0, visivel:true};
-    var maxDpr = opcoes.dpr || 1.5;
+    var escala = opcoes.escala || .7, minimo = .35;
+    var medias = 0, quadros = 0, anterior = 0;
     function medir(){
-      var d = Math.min(window.devicePixelRatio||1, maxDpr);
+      var d = escala;
       var w = Math.max(1, Math.round(canvas.clientWidth*d)), hh = Math.max(1, Math.round(canvas.clientHeight*d));
       if(canvas.width!==w || canvas.height!==hh){canvas.width=w;canvas.height=hh;gl.viewport(0,0,w,hh);}
     }
@@ -90,7 +91,17 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     function laco(agora){
-      if(estado.visivel) desenha(agora);
+      if(estado.visivel && estado.luz > 0 && !document.hidden){
+        desenha(agora);
+        if(anterior){
+          medias += agora - anterior; quadros++;
+          if(quadros >= 20){
+            var m = medias / quadros; medias = 0; quadros = 0;
+            if(m > 24 && escala > minimo){ escala = Math.max(minimo, escala - .1); }
+          }
+        }
+        anterior = agora;
+      } else { anterior = 0; }
       if(!calmo) requestAnimationFrame(laco);
     }
     requestAnimationFrame(laco);
@@ -105,7 +116,7 @@
   /* hero: o buraco cresce com a rolagem até cobrir a tela */
   var hero = document.querySelector(".horizonte");
   var tela = document.getElementById("buraco");
-  var bh = tela ? criaBuraco(tela, {zoom:1, y:celular ? .02 : -.02, dpr: celular ? 1.25 : 1.5}) : null;
+  var bh = tela ? criaBuraco(tela, {zoom:1, y:celular ? .02 : -.02, escala: celular ? .55 : .7}) : null;
   if(bh){ setTimeout(function(){ tela.classList.add("pronto"); }, 150); }
   var textos = document.querySelectorAll("[data-some]");
   var veu = document.querySelector(".horizonte__veu");
@@ -120,17 +131,18 @@
       if(calmo) bh.redesenha();
     }
     var o = Math.max(0, 1 - p/.18);
-    for(var i=0;i<textos.length;i++){ textos[i].style.opacity = o; textos[i].style.transform = "translateY(" + (-p*60) + "px)"; }
+    for(var i=0;i<textos.length;i++){ textos[i].style.opacity = o; textos[i].style.transform = "translate3d(0," + (-p*60) + "px,0)"; textos[i].style.visibility = o > 0 ? "visible" : "hidden"; }
     if(veu) veu.style.opacity = Math.max(0, (p-.86)/.14);
     if(raio) raio.textContent = (20 * (1-p)).toFixed(2).replace(".", ",");
   }
-  window.addEventListener("scroll", rolagem, {passive:true});
+  var pedido = 0;
+  window.addEventListener("scroll", function(){ if(!pedido) pedido = requestAnimationFrame(function(){ pedido = 0; rolagem(); }); }, {passive:true});
   window.addEventListener("resize", rolagem);
   rolagem();
 
   /* buraco pequeno do rodapé */
   var telaPe = document.getElementById("buraco-pe");
-  if(telaPe){ criaBuraco(telaPe, {zoom: celular ? 1.2 : 1.45, y:.04, dpr:1.25}); }
+  if(telaPe){ criaBuraco(telaPe, {zoom: celular ? 1.2 : 1.45, y:.04, escala:.5}); }
 
   /* topo fica escuro depois de rolar */
   var nav = document.querySelector(".nav");

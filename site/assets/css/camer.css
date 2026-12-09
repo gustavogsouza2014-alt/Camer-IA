@@ -85,6 +85,9 @@ p{margin:0}
 .palco .p-mao{width:clamp(90px,11vw,150px);left:50%;bottom:-8%;margin-left:calc(clamp(90px,11vw,150px)/-2);animation:flutua 8s ease-in-out -2s infinite}
 .palco .p-claquete{width:clamp(150px,20vw,270px);right:5%;bottom:10%;animation:flutua 6.5s ease-in-out -4s infinite}
 @keyframes flutua{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -14px;rotate:1.5deg}}
+.maos{position:relative;margin-top:28px;animation:surge 1.4s cubic-bezier(.2,.7,.2,1) .3s both}
+.maos img{width:100%;max-width:1500px;margin:0 auto;mix-blend-mode:multiply}
+@keyframes surge{from{opacity:0;transform:scale(1.04);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,transparent,var(--fundo));pointer-events:none}
 
 /* faixa */
@@ -260,6 +263,8 @@ p{margin:0}
   .secao{padding:72px 0}
   .hero{padding-top:118px}
   .hero p.sub{font-size:16px}
+  .maos{margin-top:18px;overflow:hidden}
+  .maos img{width:auto;height:200px;max-width:none;position:relative;left:50%;transform:translateX(-50%)}
   .palco{height:260px;margin-top:20px}
   .palco .p-camera{left:-4%;width:190px}
   .palco .p-claquete{right:-4%;width:150px}

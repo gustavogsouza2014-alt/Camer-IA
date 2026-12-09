@@ -4,7 +4,7 @@
 //   2. o hero entra quando as fontes chegam; o globo (Three.js, num pedaço próprio) entra quando as texturas chegam
 //   3. a cada quadro: o giro da mão, o roteiro do globo, o voo do ponto até a busca
 // Cada módulo confere se a seção dele existe: tirar uma seção do index.html não quebra nada.
-import { tela, aCadaQuadro, reduzido } from './motion/rolagem.js';
+import { tela, aCadaQuadro, reduzido, suave, limitar } from './motion/rolagem.js';
 import { medirTudo, L } from './motion/layout.js';
 import { prepararLinhas, revelar } from './motion/revelar.js';
 import { iniciarNav } from './motion/nav.js';
@@ -65,7 +65,22 @@ let globo = null;
       voo.quadro();
       // desenha enquanto o globo está na tela e mais um quadro quando ele sai (limpa o canvas)
       const visivel = coreografia.visivel();
-      if (visivel || visivelAntes) globo.desenhar();
+      if (visivel || visivelAntes) {
+        // a água do hero: presa ao globo (sobe junto com ele) e some conforme a página desce
+        const hh = L.hero;
+        const r0 = hh.d / 2;
+        const k = (Math.min(hh.globoTopo + hh.d * 0.62, hh.altura * 0.84) - (hh.globoTopo + r0)) / r0;
+        const e = globo.estado;
+        const forca = 1 - suave(limitar(tela.y / (hh.altura * 0.36)));
+        const contato = e.cy + e.r * k;
+        globo.definirAgua(forca > 0 ? {
+          forca,
+          contato,
+          horizonte: contato - hh.altura * 0.17 * (e.r / r0),
+          fundo: tela.h + 20,
+        } : null);
+        globo.desenhar(reduzido ? 0 : t);
+      }
       visivelAntes = visivel;
     });
     if (import.meta.env.DEV) window.__norte = { globo, coreografia, L };

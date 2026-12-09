@@ -5,7 +5,9 @@ import {
   WebGLRenderer, Scene, OrthographicCamera, SphereGeometry, Mesh, ShaderMaterial, Group,
   TextureLoader, SRGBColorSpace, Vector3, Matrix3, Color, BufferGeometry, Float32BufferAttribute,
   Points, AdditiveBlending, LinearMipmapLinearFilter, LinearFilter,
+  WebGLRenderTarget, PlaneGeometry, Vector2, NoBlending, HalfFloatType,
 } from 'three';
+import { vertAgua, fragAgua } from './agua.js';
 
 // As regiões vêm da lista <ol class="globo__regioes"> do index.html (lat, lon), na ordem. Sem nome na página: só a luz.
 // Sem a lista, ficam as doze da demo. O shader é montado para a quantidade que houver.
@@ -271,7 +273,62 @@ export function criarGlobo(canvas, { leve = false } = {}) {
     return alvo;
   }
 
-  function desenhar() { renderer.render(cena, camera); }
+  // a água do hero: o globo é desenhado numa textura e uma camada de tela cheia põe o mar
+  // por baixo dele (reflexo ondulado, anéis em volta, brilho do pôr do sol). Some com a rolagem.
+  const css = (v, f) => new Color(getComputedStyle(document.documentElement).getPropertyValue(v).trim() || f);
+  const alvo = new WebGLRenderTarget(1, 1, { samples: 4, type: HalfFloatType });
+  const uAgua = {
+    uGlobo: { value: alvo.texture },
+    uTela: { value: new Vector2(1, 1) },
+    uDpr: { value: dpr },
+    uT: { value: 0 },
+    uForca: { value: 0 },
+    uHorizonte: { value: 0 },
+    uContato: { value: 0 },
+    uFundo: { value: 0 },
+    uCentro: { value: new Vector2() },
+    uRaio: { value: 100 },
+    uFundoCor: { value: css('--preto', '#150a13') },
+    uAmeixa: { value: css('--ameixa', '#561842') },
+    uBrilhoCor: { value: css('--laranja', '#e8592f') },
+    uClaro: { value: css('--acento-claro', '#ffd9c4') },
+    uRosa: { value: css('--rosa', '#b03c60') },
+  };
+  const cenaAgua = new Scene();
+  const camAgua = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
+    uniforms: uAgua, vertexShader: vertAgua, fragmentShader: fragAgua,
+    blending: NoBlending, depthTest: false, depthWrite: false,
+  }));
+  quad.frustumCulled = false;
+  cenaAgua.add(quad);
+  let agua = null;
+
+  /** liga a água (horizonte, contato e fundo em px de CSS na tela; forca de 0 a 1) ou desliga (null) */
+  // aparelho que não desenha em textura de meia precisão fica sem a água (o globo segue normal)
+  const ext = renderer.extensions;
+  const podeAgua = renderer.capabilities.isWebGL2 && (ext.has('EXT_color_buffer_float') || ext.has('EXT_color_buffer_half_float'));
+  function definirAgua(a) { agua = podeAgua && a && a.forca > 0.001 ? a : null; }
+
+  function desenhar(t = 0) {
+    if (!agua) { renderer.render(cena, camera); return; }
+    const w = Math.max(1, Math.round(W * dpr));
+    const h = Math.max(1, Math.round(H * dpr));
+    if (alvo.width !== w || alvo.height !== h) alvo.setSize(w, h);
+    renderer.setRenderTarget(alvo);
+    renderer.clear();
+    renderer.render(cena, camera);
+    renderer.setRenderTarget(null);
+    uAgua.uTela.value.set(W, H);
+    uAgua.uT.value = t;
+    uAgua.uForca.value = agua.forca;
+    uAgua.uHorizonte.value = agua.horizonte;
+    uAgua.uContato.value = agua.contato;
+    uAgua.uFundo.value = agua.fundo;
+    uAgua.uCentro.value.set(estado.cx, estado.cy);
+    uAgua.uRaio.value = estado.r;
+    renderer.render(cenaAgua, camAgua);
+  }
 
   return {
     renderer,
@@ -281,6 +338,7 @@ export function criarGlobo(canvas, { leve = false } = {}) {
     aplicar,
     projetar,
     desenhar,
+    definirAgua,
     estado,
     set onPronto(fn) { aoCarregar = fn; if (faltam === 0) fn(); },
   };

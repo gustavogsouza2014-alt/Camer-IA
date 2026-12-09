@@ -50,18 +50,21 @@ main, .rodape { position: relative; z-index: 1; }
 .hero__texto { text-align: center; width: min(100% - 2 * var(--margem), 980px); will-change: transform, filter, opacity; }
 .hero__nome { font: 600 32px/36px var(--display); letter-spacing: .128px; color: var(--porcelain); margin-bottom: 4px; }
 .hero__titulo { font: 600 clamp(48px, 7vw, 80px)/1.05 var(--display); letter-spacing: -1.2px; color: var(--porcelain); }
-.linha { display: block; overflow: hidden; padding: .04em 0 .1em; margin: -.04em 0 -.1em; }
-.linha > span { display: inline-block; }
+.hero__linha { display: block; }
+.hero[data-arrasto] { touch-action: pan-y pinch-zoom; cursor: grab; }
+.hero.is-arrastando { cursor: grabbing; }
+.hero.is-arrastando .hero__texto { user-select: none; }
 .hero__sub { margin: 14px auto 22px; color: var(--ash); max-width: 34ch; }
 .hero__compra { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .hero__botoes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
-/* ===== Por dentro (as 3 camadas) ===== */
-.dentro { position: relative; height: 100svh; }
-.dentro__fixo { position: relative; height: 100%; width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; padding-top: 120px; }
+/* ===== Por dentro: a câmera de costas à esquerda (canvas fixo), os painéis passando à direita ===== */
+.dentro { position: relative; padding: 18vh 0 34vh; }
+.dentro__grade { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 40px; }
+.dentro__lado { align-self: start; position: sticky; top: 110px; }
 .dentro__titulo { font: 600 clamp(40px, 5.2vw, 56px)/1.07 var(--display); letter-spacing: -.84px; }
-.dentro__paineis { position: absolute; right: 0; top: 50%; transform: translateY(-46%); display: grid; gap: 16px; width: min(340px, 34vw); }
-.painel { padding: 24px 28px; opacity: 0; transform: translateY(24px); }
+.dentro__paineis { display: grid; gap: 62vh; padding-top: 34vh; }
+.painel { padding: 24px 28px; }
 .painel__rotulo { font: 600 19px/1.21 var(--display); letter-spacing: .228px; }
 .painel__metrica { font: 600 56px/1.07 var(--display); letter-spacing: -.84px; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
 .painel[data-painel="0"] .painel__metrica { color: var(--camer-red); }
@@ -86,7 +89,6 @@ main, .rodape { position: relative; z-index: 1; }
 .manifesto { background: var(--black); padding: 144px var(--margem) 210px; }
 .manifesto__texto { width: min(100%, 1060px); margin-inline: auto; font: 600 clamp(36px, 5.6vw, 80px)/1.05 var(--display); letter-spacing: -1.2px; color: var(--steel); }
 .manifesto__texto em { font-style: normal; }
-.palavra { color: var(--steel); }
 
 /* ===== Recursos (blocos pretos na faixa carvão) ===== */
 .recursos { background: var(--gradient-carbon); background-color: var(--black); padding: 144px 0 90px; }
@@ -162,9 +164,10 @@ main, .rodape { position: relative; z-index: 1; }
   .global__links { display: none; }
   .global__menu { display: grid; }
   .recursos__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dentro__paineis { left: 0; right: 0; width: auto; top: auto; bottom: 32px; transform: none; display: block; min-height: 150px; }
-  .painel { position: absolute; left: 0; right: 0; bottom: 0; }
-  .dentro__fixo { padding-top: 112px; }
+  .dentro { padding: 12vh 0 30vh; }
+  .dentro__grade { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dentro__lado { position: relative; top: 0; }
+  .dentro__paineis { gap: 58vh; padding-top: 62vh; }
   .rodape__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* ===== Celular ===== */
@@ -190,9 +193,26 @@ main, .rodape { position: relative; z-index: 1; }
 }
 
 /* ===== Movimento reduzido: tudo no estado final ===== */
-.reduzido .painel, .reduzido .destaques__moldura { opacity: 1; transform: none; }
+.reduzido .destaques__moldura { transform: none; }
 .reduzido .destaques__moldura { border-radius: var(--r-card); }
 .reduzido .planos__branco { clip-path: none; }
-.reduzido .manifesto__texto, .reduzido .palavra { color: var(--porcelain); }
-.reduzido .manifesto__texto em, .reduzido .manifesto__texto em .palavra { color: var(--camer-red); }
-@media (prefers-reduced-motion: reduce) { .dentro__paineis { position: static; transform: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); width: auto; margin-top: 40px; } .reduzido .painel { position: static; } .dentro { height: auto; padding-bottom: 90px; } }
+.reduzido .iris { display: none; }
+@media (prefers-reduced-motion: reduce) { .dentro__paineis { gap: 40vh; } }
+
+/* ===== A íris: lâminas de diafragma que fecham sobre a tela e reabrem ===== */
+.iris { position: fixed; inset: 0; z-index: 30; pointer-events: none; visibility: hidden; }
+.iris svg { width: 100%; height: 100%; display: block; }
+.iris__lamina { fill: #0b0b0c; }
+.iris__fio { fill: none; stroke: #3a3a3c; stroke-width: .35; }
+
+/* ===== Entrar em foco: como uma lente ajustando (desfoque e escala que assentam, uma vez) ===== */
+.com-js [data-foco] { filter: blur(14px); opacity: 0; transform: scale(1.045); transition: filter 1.1s var(--ease), opacity .9s var(--ease), transform 1.3s var(--ease); transition-delay: calc(var(--i, 0) * 110ms); }
+.com-js [data-foco].em-foco { filter: blur(0); opacity: 1; transform: none; }
+.palavra { display: inline-block; color: var(--slate); filter: blur(10px); transition: filter .9s var(--ease), color .9s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
+.palavra.em-foco { filter: blur(0); color: var(--porcelain); }
+.manifesto__texto em .palavra.em-foco { color: var(--camer-red); }
+.is-refoca { animation: refoca .8s var(--ease); }
+@keyframes refoca { from { filter: blur(8px); opacity: .3; } }
+.com-js .bloco[data-bloco] { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.045); }
+.com-js .bloco[data-bloco].em-foco { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: filter 1.1s var(--ease), opacity .9s var(--ease), transform .7s var(--ease), box-shadow .4s var(--ease); }
+.reduzido.com-js [data-foco], .reduzido .palavra { filter: none; opacity: 1; transform: none; transition: none; }

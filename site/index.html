@@ -30,13 +30,14 @@ person_profiles: 'identified_only'
 })
 </script>
   <style>html{background:#000}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
-  <script type="module" crossorigin src="./l/index-DvVVCmUu.js"></script>
-  <link rel="stylesheet" crossorigin href="./l/index-DBWXUiLb.css">
+  <script type="module" crossorigin src="./l/index-CCtfZ0XI.js"></script>
+  <link rel="stylesheet" crossorigin href="./l/index-DgrvLCdW.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <canvas class="palco" aria-hidden="true"></canvas>
-  <img class="palco__poster" src="./img/lente-poster.webp" alt="" aria-hidden="true">
+  <img class="palco__poster" src="./img/camera-poster.webp" alt="" aria-hidden="true">
+  <div class="iris" aria-hidden="true"><svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"><g class="iris__laminas"></g></svg></div>
 
   <!-- Nav global (vidro, 44px) com a barra de leitura, a faixa de aviso e a nav local que gruda -->
 <header class="global" id="topo">
@@ -86,17 +87,17 @@ person_profiles: 'identified_only'
 
 
   <main id="conteudo">
-    <!-- Hero: o palco preto. O objeto 3D (canvas fixo) fica no alto; o texto e a compra na borda de baixo. -->
-<section class="hero" data-hero aria-labelledby="hero-titulo">
+    <!-- Hero: o palco preto. A câmera 3D (canvas fixo) fica no alto e gira com a mão; o texto e a compra na borda de baixo. -->
+<section class="hero" data-hero data-arrasto aria-labelledby="hero-titulo">
   <div class="hero__fixo">
     <div class="hero__texto">
-      <p class="hero__nome" data-entra>Camer IA</p>
+      <p class="hero__nome" data-foco>Camer IA</p>
       <h1 class="hero__titulo" id="hero-titulo">
-        <span class="linha"><span>Imagine. Escreva.</span></span>
-        <span class="linha"><span>Crie.</span></span>
+        <span class="hero__linha" data-foco>Imagine. Escreva.</span>
+        <span class="hero__linha" data-foco>Crie.</span>
       </h1>
-      <p class="hero__sub" data-entra>Cursos online para criar imagens e vídeos com IA, do zero.</p>
-      <div class="hero__compra" data-entra>
+      <p class="hero__sub" data-foco>Cursos online para criar imagens e vídeos com IA, do zero.</p>
+      <div class="hero__compra" data-foco>
         <span class="capsula">R$&nbsp;29,90 por curso · pagamento único</span>
         <div class="hero__botoes">
           <a class="pilula" href="#planos">Começar</a>
@@ -107,22 +108,24 @@ person_profiles: 'identified_only'
   </div>
 </section>
 
-    <!-- Por dentro do curso: o objeto se abre em 3 camadas; um painel de vidro ao lado de cada uma. -->
+    <!-- Por dentro do curso: a câmera virou de costas e fica parada à esquerda; os painéis passam pela direita. -->
 <section class="dentro" id="por-dentro" data-dentro aria-labelledby="dentro-titulo">
-  <div class="dentro__fixo">
-    <h2 class="dentro__titulo" id="dentro-titulo">Por dentro<br>do curso.</h2>
+  <div class="dentro__grade">
+    <div class="dentro__lado">
+      <h2 class="dentro__titulo" id="dentro-titulo" data-foco>Por dentro<br>do curso.</h2>
+    </div>
     <div class="dentro__paineis">
-      <div class="vidro painel" data-painel="0">
+      <div class="vidro painel" data-foco>
         <p class="painel__rotulo">Aulas em texto</p>
         <p class="painel__metrica"><span data-conta="12">12</span></p>
         <p class="painel__nota">em cada curso, para ler no seu ritmo.</p>
       </div>
-      <div class="vidro painel" data-painel="1">
+      <div class="vidro painel" data-foco>
         <p class="painel__rotulo">Módulo</p>
         <p class="painel__metrica"><span data-conta="1">1</span></p>
         <p class="painel__nota">tudo num lugar só, do começo ao fim.</p>
       </div>
-      <div class="vidro painel" data-painel="2">
+      <div class="vidro painel" data-foco>
         <p class="painel__rotulo">Garantia</p>
         <p class="painel__metrica"><span data-conta="7">7</span> dias</p>
         <p class="painel__nota">para pedir o reembolso, se não gostar.</p>
@@ -169,7 +172,7 @@ person_profiles: 'identified_only'
   </div>
 </section>
 
-    <!-- Manifesto: as palavras acendem uma a uma com a rolagem; a última em vermelho -->
+    <!-- Manifesto: as palavras entram em foco uma a uma, como uma lente ajustando; a última em vermelho -->
 <section class="manifesto" aria-label="Manifesto">
   <p class="manifesto__texto" data-manifesto>Você escreve o que imagina. A IA transforma em imagem e em vídeo. Em doze aulas em texto, você aprende a criar <em>do&nbsp;zero.</em></p>
 </section>
@@ -177,7 +180,7 @@ person_profiles: 'identified_only'
     <!-- Recursos: blocos pretos numa faixa carvão, só com fatos dos cursos -->
 <section class="recursos" id="recursos" aria-labelledby="recursos-titulo">
   <div class="moldura">
-    <h2 class="titulo-secao" id="recursos-titulo" data-sobe>Simples assim.</h2>
+    <h2 class="titulo-secao" id="recursos-titulo" data-foco>Simples assim.</h2>
     <ul class="recursos__grade">
       <li class="bloco" data-bloco>
         <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></svg>
@@ -216,7 +219,7 @@ person_profiles: 'identified_only'
     <!-- Comparar: painel carvão com o seletor do curso; os blocos abaixo mudam com a escolha -->
 <section class="comparar" id="comparar" aria-labelledby="comparar-titulo">
   <div class="moldura">
-    <div class="comparar__painel" data-painel-comparar>
+    <div class="comparar__painel" data-painel-comparar data-foco>
       <h2 class="comparar__titulo" id="comparar-titulo">Qual curso é o seu?</h2>
       <label class="sr" for="seletor-curso">Escolha o curso</label>
       <div class="seletor">
@@ -295,8 +298,8 @@ person_profiles: 'identified_only'
     <!-- Chamada final: o objeto volta pequeno, inteiro, girando devagar acima do texto -->
 <section class="final" data-final aria-labelledby="final-titulo">
   <div class="final__espaco" aria-hidden="true"></div>
-  <h2 class="final__titulo" id="final-titulo" data-sobe>A próxima imagem<br>é sua.</h2>
-  <div class="final__acoes" data-sobe>
+  <h2 class="final__titulo" id="final-titulo" data-foco>A próxima imagem<br>é sua.</h2>
+  <div class="final__acoes" data-foco>
     <a class="pilula pilula--g" href="#planos">Começar agora</a>
     <a class="link" href="https://wa.me/5561991382566" target="_blank" rel="noopener">Tirar uma dúvida no WhatsApp</a>
   </div>
@@ -306,7 +309,7 @@ person_profiles: 'identified_only'
 
   <footer class="rodape">
   <div class="moldura">
-    <p class="rodape__nota">Compra e acesso pela Kiwify. As aulas são em texto e os cursos não dão certificado.</p>
+    <p class="rodape__nota">Compra e acesso pela Kiwify. As aulas são em texto e os cursos não dão certificado. Câmera 3D: “Vintage Video Camera”, de Jenelle van Heerden e James Ray Cock, Poly Haven (licença CC0).</p>
     <div class="rodape__grade">
       <div class="rodape__col">
         <p class="rodape__rotulo">Cursos</p>

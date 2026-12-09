@@ -1,14 +1,14 @@
-<!-- Hero: o palco preto. O objeto 3D (canvas fixo) fica no alto; o texto e a compra na borda de baixo. -->
-<section class="hero" data-hero aria-labelledby="hero-titulo">
+<!-- Hero: o palco preto. A câmera 3D (canvas fixo) fica no alto e gira com a mão; o texto e a compra na borda de baixo. -->
+<section class="hero" data-hero data-arrasto aria-labelledby="hero-titulo">
   <div class="hero__fixo">
     <div class="hero__texto">
-      <p class="hero__nome" data-entra>Camer IA</p>
+      <p class="hero__nome" data-foco>Camer IA</p>
       <h1 class="hero__titulo" id="hero-titulo">
-        <span class="linha"><span>Imagine. Escreva.</span></span>
-        <span class="linha"><span>Crie.</span></span>
+        <span class="hero__linha" data-foco>Imagine. Escreva.</span>
+        <span class="hero__linha" data-foco>Crie.</span>
       </h1>
-      <p class="hero__sub" data-entra>Cursos online para criar imagens e vídeos com IA, do zero.</p>
-      <div class="hero__compra" data-entra>
+      <p class="hero__sub" data-foco>Cursos online para criar imagens e vídeos com IA, do zero.</p>
+      <div class="hero__compra" data-foco>
         <span class="capsula">R$&nbsp;29,90 por curso · pagamento único</span>
         <div class="hero__botoes">
           <a class="pilula" href="#planos">Começar</a>

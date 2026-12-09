@@ -221,3 +221,31 @@ html.menu-aberto { overflow: hidden; }
   .rodape__col .link { min-height: 44px; display: flex; align-items: center; padding: 0; }
   .cookie a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* ===== por dentro da câmera (dentro.js) ===== */
+.dentro { position: relative; height: 420vh; background: var(--cinza-claro); color: var(--texto); }
+.dentro__fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.dentro__palco { position: relative; width: min(1100px, 92vw); aspect-ratio: 16 / 9; will-change: transform, opacity; }
+.dentro__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.dentro__foto--raio { opacity: 0; }
+.dentro__nota {
+  position: absolute; top: 50%; width: min(280px, 26vw); font-size: 14px; line-height: 1.43; color: var(--texto-2);
+  opacity: 0; transform: translateY(calc(-50% + 16px)); transition: opacity .6s var(--ease-out), transform .8s var(--ease);
+}
+.dentro__nota strong { color: var(--texto); font-weight: 600; }
+.dentro__nota--esq { left: max(22px, calc((100% - 1100px) / 2)); }
+.dentro__nota--dir { right: max(22px, calc((100% - 1100px) / 2)); }
+.dentro__nota--alto { top: 26%; }
+.dentro__nota.is-visivel { opacity: 1; transform: translateY(-50%); }
+.dentro.is-parado { height: auto; }
+.dentro.is-parado .dentro__fixo { position: relative; height: auto; padding: 96px 0; display: block; }
+.dentro.is-parado .dentro__palco { margin: 0 auto; }
+.dentro.is-parado .dentro__foto--raio { opacity: 1; }
+.dentro.is-parado .dentro__foto:not(.dentro__foto--raio) { opacity: 0; }
+.dentro.is-parado .dentro__nota { position: static; opacity: 1; transform: none; width: auto; max-width: 36em; margin: 16px auto 0; padding: 0 22px; }
+@media (max-width: 833px) {
+  .dentro { height: 380vh; }
+  .dentro__palco { width: 118vw; margin-top: -18vh; }
+  .dentro__nota, .dentro__nota--alto { top: auto; bottom: 9vh; left: 22px; right: 22px; width: auto; font-size: 17px; transform: translateY(16px); }
+  .dentro__nota.is-visivel { transform: none; }
+}

@@ -1,4 +1,4 @@
-// Camer IA: aviso de cookies. O PostHog só mede depois de "Aceitar" (a mesma regra e a mesma chave do site antigo,
+// Moon IA: aviso de cookies. O PostHog só mede depois de "Aceitar" (a mesma regra e a mesma chave do site antigo,
 // para quem já escolheu não ver o aviso de novo). "Rever cookies", no rodapé, abre o aviso outra vez.
 const CHAVE = 'camer-cookies';
 const ler = () => { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } };

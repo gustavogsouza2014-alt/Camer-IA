@@ -8,11 +8,13 @@ import { iniciarCookies } from './motion/cookies.js';
 import { iniciarNav } from './motion/nav.js';
 import { iniciarAbas } from './motion/abas.js';
 import { iniciarCarrossel } from './motion/carrossel.js';
+import { iniciarDentro } from './motion/dentro.js';
 
 if (reduzido) document.documentElement.classList.add('reduzido');
 iniciarNav();
 iniciarAbas();
 iniciarCarrossel();
+iniciarDentro();
 iniciarMigracao();
 iniciarCookies();
 revelar();

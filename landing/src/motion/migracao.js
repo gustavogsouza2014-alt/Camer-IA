@@ -61,7 +61,7 @@ export function iniciarMigracao() {
       primeiro.querySelector('input').focus();
       return;
     }
-    // Camer IA: a pergunta abre no WhatsApp, já escrita (aberto aqui, no clique, para o navegador não bloquear)
+    // Moon IA: a pergunta abre no WhatsApp, já escrita (aberto aqui, no clique, para o navegador não bloquear)
     const wa = form.dataset.whatsapp;
     if (wa) {
       const nome = form.querySelector('[name="nome"]')?.value.trim() ?? '';

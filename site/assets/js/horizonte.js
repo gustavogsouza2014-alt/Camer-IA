@@ -74,7 +74,7 @@
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     var u = {res:gl.getUniformLocation(pr,"uRes"), t:gl.getUniformLocation(pr,"uT"), zoom:gl.getUniformLocation(pr,"uZoom"), luz:gl.getUniformLocation(pr,"uLuz"), y:gl.getUniformLocation(pr,"uY")};
     var estado = {zoom:opcoes.zoom||1, luz:1, y:opcoes.y||0, visivel:true};
-    var escala = opcoes.escala || .7, minimo = .35;
+    var escala = opcoes.escala || .8, minimo = opcoes.minimo || .55;
     var medias = 0, quadros = 0, anterior = 0;
     function medir(){
       var d = escala;
@@ -98,7 +98,7 @@
           medias += agora - anterior; quadros++;
           if(quadros >= 20){
             var m = medias / quadros; medias = 0; quadros = 0;
-            if(m > 24 && escala > minimo){ escala = Math.max(minimo, escala - .1); }
+            if(m > 30 && escala > minimo){ escala = Math.max(minimo, escala - .05); }
           }
         }
         anterior = agora;
@@ -117,7 +117,7 @@
   /* hero: o buraco cresce com a rolagem até cobrir a tela */
   var hero = document.querySelector(".horizonte");
   var tela = document.getElementById("buraco");
-  var bh = tela ? criaBuraco(tela, {zoom:1, y:celular ? .02 : -.02, escala: celular ? .55 : .7}) : null;
+  var bh = tela ? criaBuraco(tela, {zoom:1, y:celular ? .02 : -.02, escala: celular ? .7 : .8, minimo: celular ? .5 : .6}) : null;
   if(bh){ setTimeout(function(){ tela.classList.add("pronto"); }, 150); }
   var textos = document.querySelectorAll("[data-some]");
   var veu = document.querySelector(".horizonte__veu");
@@ -143,7 +143,7 @@
 
   /* buraco pequeno do rodapé */
   var telaPe = document.getElementById("buraco-pe");
-  if(telaPe){ criaBuraco(telaPe, {zoom: celular ? 1.2 : 1.45, y:.04, escala:.5}); }
+  if(telaPe){ criaBuraco(telaPe, {zoom: celular ? 1.2 : 1.45, y:.04, escala:.65}); }
 
   /* topo fica escuro depois de rolar */
   var nav = document.querySelector(".nav");

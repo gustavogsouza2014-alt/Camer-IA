@@ -1,98 +1,46 @@
-/* Camer IA — Dúvidas: perguntas em linhas separadas por fios, sem cards. Também o aviso de cookies e os ajustes
-   dos cursos (preço de pagamento único). */
+/* 4. dúvidas */
 .duvidas {
-  padding: 16vh var(--margem) 10vh;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-  row-gap: 7vh;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+  padding: 18vh var(--m);
 }
-.duvidas__topo { grid-column: 1 / 6; position: relative; z-index: 2; display: grid; gap: 20px; align-content: start; }
-.duvidas__lista { grid-column: 7 / 13; position: relative; z-index: 2; border-top: 1px solid var(--fio); }
+.duvidas__topo { display: grid; gap: 18px; position: sticky; top: 24vh; }
+.duvidas__lista { width: 100%; padding: 6px 22px; gap: 0; }
 .duvida { border-bottom: 1px solid var(--fio); }
+.duvida:last-of-type { border-bottom: 0; }
 .duvida summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  min-height: 44px;
-  padding: 22px 0;
-  font-stretch: var(--lead-largura);
-  font-size: clamp(18px, 1.5vw, 23px);
-  line-height: 1.25;
-  color: var(--tinta);
-  transition: color var(--t-micro) var(--ease-snap), padding-left var(--t-micro) var(--ease-snap);
-}
-.duvida summary::-webkit-details-marker { display: none; }
-:where(html:not(.is-scrolling)) .duvida summary:hover,
-.duvida summary.is-toque { padding-left: 8px; }
-.duvida summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: 4px; }
-.duvida__mais { position: relative; flex: none; width: 14px; height: 14px; }
-.duvida__mais::before,
-.duvida__mais::after {
-  content: '';
-  position: absolute;
-  left: 0; top: 50%;
-  width: 14px; height: 1.5px;
-  background: var(--tinta-2);
-  transition: transform var(--t-micro) var(--ease-snap), background-color var(--t-micro);
-}
-.duvida__mais::after { transform: rotate(90deg); }
-.duvida[open] .duvida__mais::after { transform: rotate(0); }
-.duvida[open] .duvida__mais::before,
-.duvida[open] .duvida__mais::after { background: var(--acento); }
-.duvida .corpo { padding: 0 0 24px; color: var(--tinta-2); max-width: 46ch; }
-@media (max-width: 760px) {
-  .duvidas { padding: 12vh var(--margem) 6vh; row-gap: 5vh; }
-  .duvidas__topo, .duvidas__lista { grid-column: 1 / -1; }
-}
-
-/* cursos: "único" no lugar de "/mês" (pagamento único); no celular continua escondido como o "/mês" */
-.planos__nota .link { color: var(--tinta-2); }
-
-/* aviso de cookies: uma linha fina no pé da tela */
-.cookie {
-  position: fixed;
-  left: 50%;
-  bottom: 14px;
-  z-index: 60;
-  width: min(820px, calc(100% - 24px));
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 10px 10px 10px 20px;
-  border: 1px solid var(--fio);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--preto) 82%, transparent);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  transform: translate(-50%, 140%);
-  opacity: 0;
-  transition: transform 0.7s var(--ease-out), opacity 0.5s var(--ease-out);
-}
-.cookie.is-aberto { transform: translate(-50%, 0); opacity: 1; }
-.cookie p { flex: 1; margin: 0; font-size: var(--t-pequeno); line-height: 1.4; color: var(--tinta-2); }
-.cookie p .link { color: var(--tinta); }
-.cookie__acoes { display: flex; gap: 6px; flex: none; }
-.cookie__botao {
-  min-height: 40px;
-  padding: 0 18px;
-  border: 1px solid var(--fio-forte);
-  border-radius: var(--raio);
-  background: transparent;
-  color: var(--tinta);
-  font: 450 14px/1 var(--fonte);
-  font-stretch: var(--ui-largura);
+  min-height: 60px;
+  padding: 12px 0;
   cursor: pointer;
-  transition: background-color var(--t-micro) var(--ease-snap), transform 0.2s var(--ease-snap);
+  list-style: none;
+  font-weight: 650;
+  font-stretch: 112%;
+  font-size: 16px;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
-.cookie__botao--claro { background: var(--tinta); border-color: var(--tinta); color: var(--sobre-acento); }
-.cookie__botao:active { transform: scale(0.97); }
-.cookie__botao:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
-.rodape__botao { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
-@media (max-width: 640px) {
-  .cookie { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; bottom: 8px; }
-  .cookie__acoes .cookie__botao { flex: 1; min-height: 44px; }
+.duvida summary::-webkit-details-marker { display: none; }
+.duvida__n { color: var(--tinta-3); flex: none; }
+.duvida__mais { position: relative; width: 12px; height: 12px; margin-left: auto; flex: none; }
+.duvida__mais::before, .duvida__mais::after {
+  content: ''; position: absolute; left: 0; top: 5.5px; width: 12px; height: 1px; background: var(--tinta);
+  transition: transform 0.4s var(--curva);
+}
+.duvida__mais::after { transform: rotate(90deg); }
+.duvida[open] .duvida__mais::after { transform: rotate(0deg); }
+.duvida p { padding: 0 28px 20px 36px; color: var(--tinta-2); }
+@media (hover: hover) {
+  .duvida summary:hover > span:nth-child(2) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+}
+@media (max-width: 760px) {
+  .duvidas { grid-template-columns: 1fr; gap: 28px; padding: 14vh var(--m); }
+  .duvidas__topo { position: static; }
+  .duvidas__lista { padding: 4px 16px; }
+  .duvida summary { font-size: 15px; gap: 12px; }
+  .duvida p { padding: 0 0 18px 30px; }
 }

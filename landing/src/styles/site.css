@@ -1,16 +1,14 @@
-/* Folha única do site, ligada no <head> do index.html (segura a primeira pintura até chegar). Importada pelo JS, no
-   dev do Vite ela só entraria depois dos módulos e a página apareceria crua por um instante.
-   Ordem: a fonte, os tokens, a base e uma folha por seção, na ordem da página. */
+/* Folha única do site, ligada no <head> do index.html. Ordem: as fontes, os tokens, a base e uma folha por seção. */
 @import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
 @import 'lenis/dist/lenis.css';
 @import './tokens.css';
 @import './base.css';
-@import '../sections/nav.css';
+@import './cena.css';
+@import '../sections/hud.css';
 @import '../sections/hero.css';
-@import '../sections/regioes.css';
+@import '../sections/cursos.css';
+@import '../sections/formato.css';
 @import '../sections/duvidas.css';
-@import '../sections/planos.css';
-@import '../sections/migracao.css';
-@import '../sections/numeros.css';
-@import '../sections/suporte.css';
+@import '../sections/pergunta.css';
 @import '../sections/fecho.css';

@@ -1,0 +1,36 @@
+/* 3. formato: leituras de painel, só fatos */
+.formato { padding: 24vh var(--m) 18vh; }
+.formato__topo { display: grid; gap: 18px; max-width: 640px; }
+.formato__texto { color: var(--tinta-2); max-width: 520px; }
+.formato__grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 56px;
+  max-width: 1040px;
+}
+.tabela {
+  margin: 0;
+  padding: 20px 22px 8px;
+  background: var(--vidro);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px var(--fio);
+}
+.tabela__titulo { margin-bottom: 10px; }
+.tabela > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--fio);
+}
+.tabela > div:last-child { border-bottom: 0; }
+.tabela dt { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.tabela dd { margin: 0; text-align: right; font-weight: 650; font-stretch: 112%; font-size: 15px; text-transform: uppercase; }
+
+@media (max-width: 760px) {
+  .formato { padding: 18vh var(--m) 12vh; }
+  .formato__grade { grid-template-columns: 1fr; margin-top: 36px; }
+}

@@ -14,7 +14,7 @@
   <meta property="og:description" content="Camer IA: cursos online de criação de imagens e vídeos com IA para todo o Brasil. Em texto, 12 aulas cada, R$ 29,90 em pagamento único e 7 dias de garantia.">
   <meta property="og:image" content="https://camer-ia.cameriaofc.workers.dev/assets/video/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2a0e24">
+  <meta name="theme-color" content="#a0a5b1">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/logo-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,313 +29,241 @@ defaults: '2026-05-30',
 person_profiles: 'identified_only'
 })
 </script>
-  <style>html{background:#150a13}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
-  <script type="module" crossorigin src="./l/index-cO_lvm9P.js"></script>
-  <link rel="stylesheet" crossorigin href="./l/index-BhOyiYQD.css">
+  <style>html{background:#a0a5b1}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+  <script type="module" crossorigin src="./l/index-BeMkt6VC.js"></script>
+  <link rel="stylesheet" crossorigin href="./l/index-W6HJE2iv.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- camada fixa do globo: atrás do conteúdo, na frente das palavras gigantes -->
-  <canvas class="globo" aria-hidden="true"></canvas>
-  <!-- Os pontos que acendem no globo (src/motion/globo.js), em latitude e longitude; o nome é só para quem edita.
-       Quantos quiser (de 4 a 30 ficam bem). data-cai e data-assume: na frase "Uma para, outra assume.", o ponto que
-       apaga e o vizinho que brilha mais (a posição na lista, contando do 0). data-voa: o ponto que se solta do globo
-       e pousa no ".com" da busca. -->
-  <ol class="globo__regioes" hidden data-cai="7" data-assume="8" data-voa="10">
-    <li data-lat="-23.5" data-lon="-46.6">América do Sul, sudeste</li>
-    <li data-lat="-3.7" data-lon="-38.5">América do Sul, nordeste</li>
-    <li data-lat="-33.4" data-lon="-70.6">América do Sul, oeste</li>
-    <li data-lat="4.7" data-lon="-74.1">América do Sul, norte</li>
-    <li data-lat="19.4" data-lon="-99.1">América do Norte, sul</li>
-    <li data-lat="38.9" data-lon="-77.4">América do Norte, leste</li>
-    <li data-lat="37.4" data-lon="-121.9">América do Norte, oeste</li>
-    <li data-lat="38.7" data-lon="-9.1">Europa, oeste</li>
-    <li data-lat="50.1" data-lon="8.7">Europa, centro</li>
-    <li data-lat="-26.2" data-lon="28.0">África, sul</li>
-    <li data-lat="1.35" data-lon="103.8">Ásia, sudeste</li>
-    <li data-lat="35.7" data-lon="139.7">Ásia, leste</li>
-  </ol>
-  <!-- o ponto que se solta do globo e vira o cursor da busca -->
-  <span class="ponto-voo" aria-hidden="true"></span>
+  <!-- a cena: milhares de partículas que saem do ruído e formam a marca, a imagem e o vídeo (src/motion/cena.js) -->
+  <div class="nevoa" aria-hidden="true"></div>
+  <canvas class="cena" aria-hidden="true"></canvas>
 
-  <header class="nav" data-nav>
-  <nav class="nav__grupo nav__grupo--esq" aria-label="Cursos">
-    <a class="link" href="#planos">Cursos</a>
-    <a class="link" href="/imagens">Imagens</a>
-    <a class="link" href="/videos">Vídeos</a>
-    <a class="link" href="/sobre">Sobre</a>
-  </nav>
-  <a class="nav__marca" href="#topo" aria-label="Camer IA, voltar ao topo"><span class="nav__ponto" aria-hidden="true"></span>Camer IA</a>
-  <div class="nav__grupo nav__grupo--dir">
-    <a class="link" href="#duvidas">Dúvidas</a>
-    <a class="link" href="https://wa.me/5561991382566" target="_blank" rel="noopener">WhatsApp</a>
+  <!-- HUD: a moldura fixa da tela, como um painel de controle. Marca e menu em cima, leitura da página embaixo. -->
+<header class="hud" data-hud>
+  <a class="hud__marca" href="#topo" aria-label="Camer IA, voltar ao topo">
+    <svg class="hud__simbolo" viewBox="80 56 500 472" aria-hidden="true"><g fill="currentColor" transform="translate(20 20) scale(.94)"><path d="M300 130H500Q590 130 590 220V272H500V250Q500 220 470 220H288Q258 220 258 250V420Q258 450 288 450H470Q500 450 500 420V390H590V445Q590 535 500 535H260Q170 535 170 445V215H240V160H300Z"/><path d="M342 268L452 338L342 406Z"/><rect x="68" y="82" width="40" height="40"/><rect x="162" y="44" width="40" height="40"/><rect x="116" y="130" width="60" height="60"/><rect x="204" y="92" width="62" height="62"/></g></svg>
+    <span class="hud__nome">Camer IA</span>
+  </a>
+  <div class="hud__info" aria-hidden="true">
+    <span class="etiqueta" data-decifra>Cursos de IA</span>
+    <span class="mono hud__linha" data-decifra>Imagens · Vídeos</span>
+    <span class="mono hud__linha" data-decifra>Online, todo o Brasil</span>
   </div>
-  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="rola" data-texto="Menu">Menu</span></button>
+
+  <nav class="hud__nav" aria-label="Principal">
+    <a class="hud__link" href="#cursos" data-decifra>Cursos</a>
+    <a class="hud__link" href="/imagens" data-decifra>Imagens</a>
+    <a class="hud__link" href="/videos" data-decifra>Vídeos</a>
+    <a class="hud__link" href="#duvidas" data-decifra>Dúvidas</a>
+    <a class="hud__link" href="/sobre" data-decifra>Sobre</a>
+    <a class="hud__link hud__link--claro" href="https://wa.me/5561991382566" target="_blank" rel="noopener" data-decifra>WhatsApp</a>
+  </nav>
+  <button class="hud__menu etiqueta" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+  <div class="hud__pe" aria-hidden="true">
+    <span class="etiqueta hud__secao" data-hud-secao>00 · Início</span>
+    <span class="mono hud__progresso"><span data-hud-pct>000</span>%</span>
+  </div>
+  <div class="hud__pe hud__pe--dir" aria-hidden="true">
+    <span class="mono">Hora local <span data-relogio><span data-h>00</span>:<span data-m>00</span></span></span>
+    <span class="hud__regua"><span class="hud__regua-ponto" data-hud-regua></span></span>
+  </div>
+  <span class="hud__canto hud__canto--a" aria-hidden="true"></span>
+  <span class="hud__canto hud__canto--b" aria-hidden="true"></span>
+  <span class="hud__canto hud__canto--c" aria-hidden="true"></span>
+  <span class="hud__canto hud__canto--d" aria-hidden="true"></span>
 </header>
 
-<!-- o menu de tela cheia do celular (abre pelo botão Menu da nav) -->
 <div class="menu" id="menu" hidden>
   <nav class="menu__links" aria-label="Menu">
-    <a class="menu__link" href="#planos"><span>Cursos</span></a>
-    <a class="menu__link" href="/imagens"><span>Imagens</span></a>
-    <a class="menu__link" href="/videos"><span>Vídeos</span></a>
-    <a class="menu__link" href="/sobre"><span>Sobre</span></a>
-    <a class="menu__link" href="#duvidas"><span>Dúvidas</span></a>
+    <a class="menu__link" href="#cursos"><span class="mono">01</span>Cursos</a>
+    <a class="menu__link" href="/imagens"><span class="mono">02</span>Imagens</a>
+    <a class="menu__link" href="/videos"><span class="mono">03</span>Vídeos</a>
+    <a class="menu__link" href="#duvidas"><span class="mono">04</span>Dúvidas</a>
+    <a class="menu__link" href="/sobre"><span class="mono">05</span>Sobre</a>
   </nav>
-  <div class="menu__pe">
-    <a class="link" href="https://wa.me/5561991382566" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="botao" href="#planos"><span class="rola" data-texto="Ver os cursos">Ver os cursos</span></a>
-  </div>
+  <a class="caixa caixa--escura" href="https://wa.me/5561991382566" target="_blank" rel="noopener">Falar no WhatsApp <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
 </div>
 
 
   <main id="conteudo">
+    <!-- 1. HERO: a marca se forma no meio das partículas; o título embaixo, à esquerda -->
+<section class="hero" id="topo" data-secao="hero" data-forma="0" data-lado="1" data-nome="Início">
+  <div class="hero__texto">
+    <p class="etiqueta" data-decifra>Curso 01 + Curso 02</p>
+    <h1 class="titulo-xl" data-decifra-titulo>Crie imagens<br>e vídeos com IA,<br>do zero.</h1>
+    <p class="mono hero__sub">Cursos em texto · R$ 29,90 cada · pagamento único</p>
+    <div class="hero__acoes">
+      <a class="caixa caixa--escura" href="#cursos">Ver os cursos <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+      <a class="link" href="#formato"><span>Como funciona</span> <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+    </div>
+  </div>
+  <p class="hero__leitura mono" aria-hidden="true"><span>Gerando a partir do ruído</span><span class="hero__barra"><span></span></span></p>
+</section>
 
-    <!-- 1. HERO -->
-<section class="hero" id="topo" data-secao="hero">
-  <p class="palavra hero__palavra" aria-hidden="true" data-palavra>Criar</p>
-  <h1 class="hero__lead">
-    <span class="linha"><span>Crie imagens</span></span>
-    <span class="linha"><span>e vídeos com IA,</span></span>
-    <span class="linha"><span>do zero.</span></span>
-  </h1>
-  <p class="hero__preco">
-    <span class="linha"><span>Cursos em texto por</span></span>
-    <span class="linha"><span>R$ 29,90 cada</span></span>
-  </p>
-  <div class="hero__acoes">
-    <a class="botao" href="#planos"><span class="rola" data-texto="Ver os cursos">Ver os cursos</span></a>
-    <a class="botao-seta" href="#planos" aria-label="Ver os cursos">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
-    </a>
+    <!-- 2. OS CURSOS: um painel por curso; as partículas viram uma imagem e depois um vídeo -->
+<section class="cursos" id="cursos" data-secao="cursos">
+  <article class="curso curso--dir" data-forma="1" data-lado="-1" data-nome="Imagens">
+    <div class="painel" data-revela>
+      <span class="painel__canto" aria-hidden="true"></span>
+      <p class="painel__topo"><span class="etiqueta">Curso 01</span><span class="mono">1 módulo · 12 aulas</span></p>
+      <h2 class="titulo-l" data-decifra-titulo>Imagens<br>com IA</h2>
+      <p class="mono painel__texto">Aprenda a criar imagens com inteligência artificial em 12 aulas em texto. Para quem nunca criou e quer aprender do zero.</p>
+      <dl class="leituras">
+        <div><dt>Formato</dt><dd>Texto</dd></div>
+        <div><dt>Garantia</dt><dd>7 dias</dd></div>
+        <div><dt>Pagamento</dt><dd>Único</dd></div>
+      </dl>
+      <div class="painel__preco"><span class="mono">R$</span><span class="painel__valor">29,90</span></div>
+      <div class="painel__acoes">
+        <a class="caixa caixa--escura" href="https://pay.kiwify.com.br/eSQhGfa">Comprar na Kiwify <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+        <a class="link" href="/imagens"><span>Detalhes</span> <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <article class="curso curso--esq" data-forma="2" data-lado="1" data-nome="Vídeos">
+    <div class="painel" data-revela>
+      <span class="painel__canto" aria-hidden="true"></span>
+      <p class="painel__topo"><span class="etiqueta">Curso 02</span><span class="mono">1 módulo · 12 aulas</span></p>
+      <h2 class="titulo-l" data-decifra-titulo>Vídeos<br>com IA</h2>
+      <p class="mono painel__texto">Aprenda a criar vídeos com inteligência artificial em 12 aulas em texto. Para quem nunca criou e quer aprender do zero.</p>
+      <dl class="leituras">
+        <div><dt>Formato</dt><dd>Texto</dd></div>
+        <div><dt>Garantia</dt><dd>7 dias</dd></div>
+        <div><dt>Pagamento</dt><dd>Único</dd></div>
+      </dl>
+      <div class="painel__preco"><span class="mono">R$</span><span class="painel__valor">29,90</span></div>
+      <div class="painel__acoes">
+        <a class="caixa caixa--escura" href="https://pay.kiwify.com.br/EePQS8N">Comprar na Kiwify <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+        <a class="link" href="/videos"><span>Detalhes</span> <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <p class="cursos__nota mono" data-revela>Cada curso é comprado separado, pela Kiwify.</p>
+</section>
+
+    <!-- 3. O FORMATO: leituras de painel, só fatos. As partículas voltam a ser ruído. -->
+<section class="formato" id="formato" data-secao="formato" data-forma="3" data-lado="0.6" data-nome="Formato">
+  <div class="formato__topo" data-revela>
+    <p class="etiqueta" data-decifra>Como funciona</p>
+    <h2 class="titulo-l" data-decifra-titulo>Qualquer hora<br>serve pra estudar.</h2>
+    <p class="mono formato__texto">Sem aula ao vivo e sem horário marcado. Você abre a aula quando der, no celular ou no computador, e continua de onde parou.</p>
+  </div>
+  <div class="formato__grade">
+    <dl class="tabela" data-revela>
+      <p class="tabela__titulo etiqueta">O que vem</p>
+      <div><dt>Aulas</dt><dd>12 em texto</dd></div>
+      <div><dt>Módulos</dt><dd>1, em sequência</dd></div>
+      <div><dt>Ritmo</dt><dd>O seu</dd></div>
+      <div><dt>Pagamento</dt><dd>Único, sem mensalidade</dd></div>
+      <div><dt>Garantia</dt><dd>7 dias</dd></div>
+    </dl>
+    <dl class="tabela tabela--nao" data-revela style="--atraso: 120ms">
+      <p class="tabela__titulo etiqueta">O que não vem</p>
+      <div><dt>Videoaula</dt><dd>Não, é tudo em texto</dd></div>
+      <div><dt>Certificado</dt><dd>Não</dd></div>
+      <div><dt>Ferramentas de IA</dt><dd>A conta é sua</dd></div>
+    </dl>
   </div>
 </section>
 
-
-    <!-- 2. O globo fica no meio e as frases passam pelos lados -->
-<section class="regioes" id="regioes" data-secao="regioes">
-  <div class="regioes__bloco regioes__bloco--a" data-revela>
-    <h2 class="titulo">
-      <span class="linha"><span>Estude de</span></span>
-      <span class="linha"><span>onde estiver</span></span>
-    </h2>
-    <p class="corpo">As aulas são em texto. Dá pra ler no celular ou no computador, no seu ritmo.</p>
-  </div>
-  <div class="regioes__bloco regioes__bloco--b" data-revela data-falha>
-    <h2 class="titulo">
-      <span class="linha"><span>Uma aula,</span></span>
-      <span class="linha"><span>depois a outra</span></span>
-    </h2>
-    <p class="corpo">Um módulo com 12 aulas em sequência. Você sabe onde está e o que vem depois.</p>
-  </div>
-</section>
-
-
-    <!-- 3. OS CURSOS: duas linhas em tipografia, sem cards -->
-<section class="planos" id="planos" data-secao="planos">
-  <div class="planos__topo" data-revela>
-    <h2 class="titulo">
-      <span class="linha"><span>Escolha por</span></span>
-      <span class="linha"><span>onde começar</span></span>
-    </h2>
-  </div>
-
-  <div class="planos__lista" role="radiogroup" aria-label="Cursos" data-planos>
-    <button class="plano" type="button" role="radio" aria-checked="true" data-plano="imagens" data-mensal="29,90" data-anual="29,90" data-link="https://pay.kiwify.com.br/eSQhGfa">
-      <span class="plano__ponto" aria-hidden="true"></span>
-      <span class="plano__nome">Imagens</span>
-      <span class="plano__spec">1 módulo · 12 aulas em texto · garantia de 7 dias</span>
-      <span class="plano__preco"><span class="plano__moeda">R$</span><span class="plano__valor">29,90</span><span class="plano__mes">único</span></span>
-    </button>
-    <button class="plano" type="button" role="radio" aria-checked="false" data-plano="videos" data-mensal="29,90" data-anual="29,90" data-link="https://pay.kiwify.com.br/EePQS8N">
-      <span class="plano__ponto" aria-hidden="true"></span>
-      <span class="plano__nome">Vídeos</span>
-      <span class="plano__spec">1 módulo · 12 aulas em texto · garantia de 7 dias</span>
-      <span class="plano__preco"><span class="plano__moeda">R$</span><span class="plano__valor">29,90</span><span class="plano__mes">único</span></span>
-    </button>
-  </div>
-
-  <div class="planos__resumo" data-revela>
-    <p class="planos__frase" aria-live="polite">Criação de <span data-plano-nome>Imagens</span> com IA, <span data-plano-preco>R$ 29,90 em pagamento único</span>.</p>
-    <a class="botao botao--claro" href="https://pay.kiwify.com.br/eSQhGfa" data-comprar><span class="rola" data-texto="Comprar na Kiwify">Comprar na Kiwify</span></a>
-  </div>
-  <p class="planos__nota" data-revela>Cada curso é comprado separado, pela Kiwify. <a class="link" href="/imagens">Detalhes de Imagens</a> · <a class="link" href="/videos">Detalhes de Vídeos</a></p>
-</section>
-
-
-    <!-- 4. NÚMEROS: só fatos dos cursos -->
-<section class="numeros" data-secao="numeros">
-  <div class="numero numero--a" data-numero>
-    <p class="numero__valor" aria-label="12 aulas">12</p>
-    <p class="numero__legenda">aulas em texto em cada curso.<br>Um módulo, do começo ao fim.</p>
-  </div>
-  <div class="numero numero--b" data-numero>
-    <p class="numero__valor" aria-label="7 dias">7 dias</p>
-    <p class="numero__legenda">de garantia.<br>Não gostou, dá pra pedir o reembolso.</p>
-  </div>
-</section>
-
-
-    <!-- 5. DÚVIDAS: as perguntas reais, com o que vem e o que não vem -->
-<section class="duvidas" id="duvidas" data-secao="duvidas">
+    <!-- 4. DÚVIDAS -->
+<section class="duvidas" id="duvidas" data-secao="duvidas" data-forma="3" data-nome="Dúvidas">
   <div class="duvidas__topo" data-revela>
-    <h2 class="titulo">
-      <span class="linha"><span>Antes de</span></span>
-      <span class="linha"><span>comprar</span></span>
-    </h2>
-    <p class="corpo">O que vem e o que não vem. Vale para os dois cursos.</p>
+    <p class="etiqueta" data-decifra>Antes de comprar</p>
+    <h2 class="titulo-l" data-decifra-titulo>Perguntas<br>frequentes.</h2>
   </div>
-  <div class="duvidas__lista" data-revela>
-    <details class="duvida"><summary><span>Como são as aulas?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="corpo">Cada curso tem um módulo com 12 aulas em texto. Não tem videoaula: você lê no celular ou no computador, no seu ritmo.</p></details>
-    <details class="duvida"><summary><span>Quanto custa?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="corpo">R$ 29,90 por curso, com pagamento único. Não tem mensalidade.</p></details>
-    <details class="duvida"><summary><span>Tem garantia?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="corpo">Sim. Você tem 7 dias de garantia para pedir o reembolso.</p></details>
-    <details class="duvida"><summary><span>Os cursos dão certificado?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="corpo">Não. Os cursos não emitem certificado.</p></details>
-    <details class="duvida"><summary><span>O acesso às ferramentas de IA está incluso?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="corpo">Não. As aulas ensinam a usar as ferramentas, mas a conta em cada uma é sua.</p></details>
-    <details class="duvida"><summary><span>Onde eu compro?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="corpo">Pela Kiwify, no botão "Comprar na Kiwify" de cada curso.</p></details>
+  <div class="duvidas__lista painel" data-revela>
+    <span class="painel__canto" aria-hidden="true"></span>
+    <details class="duvida"><summary><span class="mono duvida__n">01</span><span>Como são as aulas?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="mono">Cada curso tem um módulo com 12 aulas em texto. Não tem videoaula: você lê no celular ou no computador, no seu ritmo.</p></details>
+    <details class="duvida"><summary><span class="mono duvida__n">02</span><span>Quanto custa?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="mono">R$ 29,90 por curso, com pagamento único. Não tem mensalidade.</p></details>
+    <details class="duvida"><summary><span class="mono duvida__n">03</span><span>Tem garantia?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="mono">Sim. Você tem 7 dias de garantia para pedir o reembolso.</p></details>
+    <details class="duvida"><summary><span class="mono duvida__n">04</span><span>Os cursos dão certificado?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="mono">Não. Os cursos não emitem certificado.</p></details>
+    <details class="duvida"><summary><span class="mono duvida__n">05</span><span>O acesso às ferramentas de IA está incluso?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="mono">Não. As aulas ensinam a usar as ferramentas, mas a conta em cada uma é sua.</p></details>
+    <details class="duvida"><summary><span class="mono duvida__n">06</span><span>Onde eu compro?</span><span class="duvida__mais" aria-hidden="true"></span></summary><p class="mono">Pela Kiwify, no botão "Comprar na Kiwify" de cada curso.</p></details>
   </div>
 </section>
 
-
-    <!-- 6. PERGUNTA NO WHATSAPP: a foto à esquerda, esfumada no preto; texto e formulário à direita -->
-<section class="migracao" id="pergunta" data-secao="migracao">
-  <figure class="foto migracao__foto">
-    <picture>
-      <source media="(max-width: 760px)" srcset="img/migracao-vertical-800.webp 800w, img/migracao-vertical-1200.webp 1200w" sizes="100vw">
-      <img src="./img/migracao-1800.webp" srcset="img/migracao-1100.webp 1100w, img/migracao-1800.webp 1800w, img/migracao-2400.webp 2400w" sizes="(max-width: 760px) 100vw, 62vw" width="2400" height="1592" alt="Mulher trabalhando no notebook à noite, num balcão de madeira com uma luminária acesa" loading="lazy" decoding="async">
-    </picture>
-  </figure>
-  <div class="migracao__conteudo">
-    <div class="migracao__texto" data-revela>
-      <h2 class="titulo">
-        <span class="linha"><span>Ficou alguma</span></span>
-        <span class="linha"><span>dúvida?</span></span>
-      </h2>
-      <p class="corpo">Escreva aqui. A mensagem abre no WhatsApp da Camer IA, já escrita, e você só aperta enviar.</p>
-    </div>
-    <form class="linha-form" novalidate data-migracao data-whatsapp="5561991382566" data-revela>
-      <label class="campo">
-        <span class="campo__rotulo">Seu nome</span>
-        <input class="campo__input" name="nome" type="text" data-vazio="Diga como você se chama." data-ruim="Confira o seu nome." autocomplete="given-name" placeholder="Seu nome">
-        <span class="campo__linha" aria-hidden="true"></span>
-        <span class="campo__erro" aria-live="polite"></span>
-      </label>
-      <label class="campo">
-        <span class="campo__rotulo">Sua dúvida</span>
-        <input class="campo__input" name="duvida" type="text" data-vazio="Escreva a sua dúvida." data-ruim="Escreva um pouco mais." autocomplete="off" placeholder="Qual curso é para mim?">
-        <span class="campo__linha" aria-hidden="true"></span>
-        <span class="campo__erro" aria-live="polite"></span>
-      </label>
-      <button class="botao" type="submit"><span class="rola" data-texto="Abrir no WhatsApp">Abrir no WhatsApp</span></button>
-      <p class="linha-form__ok" role="status"><span class="ponto" aria-hidden="true"></span><span>Abrimos o WhatsApp com a sua mensagem. Não abriu? <a class="link" data-wa-link href="https://wa.me/5561991382566" target="_blank" rel="noopener">Toque aqui</a>.</span></p>
-    </form>
+    <!-- 5. PERGUNTA NO WHATSAPP: a mensagem abre no WhatsApp já escrita (migracao.js) -->
+<section class="pergunta" id="pergunta" data-secao="pergunta" data-forma="3" data-lado="0.6" data-nome="Contato">
+  <div class="pergunta__topo" data-revela>
+    <p class="etiqueta" data-decifra>Contato</p>
+    <h2 class="titulo-l" data-decifra-titulo>Ficou alguma<br>dúvida?</h2>
+    <p class="mono">Escreva aqui. A mensagem abre no WhatsApp da Camer IA, já escrita, e você só aperta enviar.</p>
   </div>
+  <form class="linha-form painel" novalidate data-migracao data-whatsapp="5561991382566" data-revela>
+    <span class="painel__canto" aria-hidden="true"></span>
+    <label class="campo">
+      <span class="campo__rotulo mono">Seu nome</span>
+      <input class="campo__input" name="nome" type="text" data-vazio="Diga como você se chama." data-ruim="Confira o seu nome." autocomplete="given-name" placeholder="Seu nome">
+      <span class="campo__erro mono" aria-live="polite"></span>
+    </label>
+    <label class="campo">
+      <span class="campo__rotulo mono">Sua dúvida</span>
+      <input class="campo__input" name="duvida" type="text" data-vazio="Escreva a sua dúvida." data-ruim="Escreva um pouco mais." autocomplete="off" placeholder="Qual curso é para mim?">
+      <span class="campo__erro mono" aria-live="polite"></span>
+    </label>
+    <button class="botao caixa caixa--escura" type="submit"><span class="rola__a">Abrir no WhatsApp</span> <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></button>
+    <p class="linha-form__ok mono" role="status">Abrimos o WhatsApp com a sua mensagem. Não abriu? <a data-wa-link href="https://wa.me/5561991382566" target="_blank" rel="noopener">Toque aqui</a>.</p>
+  </form>
 </section>
 
-
-    <!-- 7. A HORA: o relógio de quem visita -->
-<section class="suporte" id="hora" data-secao="suporte">
-  <figure class="foto suporte__foto">
-    <video class="suporte__video" data-video muted loop playsinline preload="none" poster="./img/suporte-sol-1600.jpg" width="1600" height="900" aria-label="Vídeo de um pôr do sol sobre o mar calmo, com ondas suaves e o reflexo laranja do sol na água">
-      <source src="./img/suporte-sol-vertical.mp4" type="video/mp4" media="(max-width: 760px)">
-      <source src="./img/suporte-sol.mp4" type="video/mp4">
-    </video>
-  </figure>
-  <div class="suporte__conteudo">
-    <div class="numero numero--c" data-numero>
-      <p class="numero__valor suporte__relogio" data-relogio><span data-h>23</span><span class="suporte__dois">:</span><span data-m>41</span></p>
-      <p class="numero__legenda" data-relogio-legenda>é a hora aí.</p>
-    </div>
-    <div class="suporte__texto" data-revela>
-      <h2 class="titulo">
-        <span class="linha"><span>Qualquer hora</span></span>
-        <span class="linha"><span>serve pra estudar</span></span>
-      </h2>
-      <p class="corpo">Sem aula ao vivo e sem horário marcado. Você abre a aula quando der e continua de onde parou.</p>
-      <a class="botao" href="#planos"><span class="rola" data-texto="Ver os cursos">Ver os cursos</span></a>
-    </div>
-  </div>
-</section>
-
-
-    <!-- 8. FECHO -->
-<section class="fecho" data-secao="fecho" data-revela>
-  <div class="fecho__nome">
-    <span class="ponto ponto--vivo fecho__ponto" aria-hidden="true"></span>
-    <p class="fecho__dominio" data-ajusta>Comece hoje</p>
-  </div>
-  <div class="fecho__linha" data-revela>
-    <p class="fecho__frase">por <span data-fecho-preco>R$ 29,90</span> cada curso, pagamento único.</p>
-    <div class="fecho__acoes">
-      <a class="botao" href="#planos"><span class="rola" data-texto="Escolher curso">Escolher curso</span></a>
-      <a class="botao-seta" href="#planos" aria-label="Ver os cursos">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
-      </a>
-    </div>
+    <!-- 6. FECHO: a marca se forma de novo -->
+<section class="fecho" data-secao="fecho" data-forma="0" data-lado="0.9" data-nome="Comece">
+  <div class="fecho__texto" data-revela>
+    <p class="etiqueta" data-decifra>Comece hoje</p>
+    <p class="titulo-xl" data-decifra-titulo>R$ 29,90<br>cada curso.</p>
+    <p class="mono">Pagamento único. 7 dias de garantia.</p>
+    <a class="caixa caixa--escura" href="#cursos">Escolher curso <svg class="seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6 6.5 9.5"/></svg></a>
   </div>
 </section>
 
   </main>
 
   <footer class="rodape">
-  <div class="rodape__topo">
-    <a class="rodape__status" href="#planos">
-      <span class="ponto ponto--vivo" aria-hidden="true"></span>
-      <span>Cursos à venda agora</span>
-    </a>
-    <nav class="rodape__cols" aria-label="Rodapé">
-      <div class="rodape__col">
-        <p class="rodape__titulo">Cursos</p>
-        <a class="link" href="/imagens">Criação de Imagens</a>
-        <a class="link" href="/videos">Criação de Vídeos</a>
-      </div>
-      <div class="rodape__col">
-        <p class="rodape__titulo">Camer IA</p>
-        <a class="link" href="/sobre">Sobre</a>
-        <a class="link" href="/sobre#contato">Contato</a>
-      </div>
-      <div class="rodape__col">
-        <p class="rodape__titulo">Redes</p>
-        <a class="link" href="https://wa.me/5561991382566" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="link" href="https://www.instagram.com/cameriaofc/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-      <div class="rodape__col">
-        <p class="rodape__titulo">Políticas</p>
-        <a class="link" href="/privacidade/">Privacidade</a>
-        <a class="link" href="/termos/">Termos de uso</a>
-        <a class="link" href="/cookies/">Cookies</a>
-        <a class="link" href="/reembolso/">Reembolso</a>
-      </div>
-    </nav>
-  </div>
-  <div class="rodape__base">
-    <p class="rodape__legal"><span>© 2026 Camer IA</span><span class="rodape__sep" aria-hidden="true"> · </span><span>Pagamentos processados pela Kiwify</span></p>
-    <div class="rodape__base-links">
-      <button class="link rodape__botao" type="button" data-cookies-rever>Rever cookies</button>
-      <a class="link" href="#topo">Voltar ao topo</a>
+  <div class="rodape__grade">
+    <div class="rodape__col">
+      <p class="etiqueta">Cursos</p>
+      <a class="link" href="/imagens"><span>Criação de Imagens</span></a>
+      <a class="link" href="/videos"><span>Criação de Vídeos</span></a>
+    </div>
+    <div class="rodape__col">
+      <p class="etiqueta">Camer IA</p>
+      <a class="link" href="/sobre"><span>Sobre</span></a>
+      <a class="link" href="/sobre#contato"><span>Contato</span></a>
+    </div>
+    <div class="rodape__col">
+      <p class="etiqueta">Redes</p>
+      <a class="link" href="https://wa.me/5561991382566" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+      <a class="link" href="https://www.instagram.com/cameriaofc/" target="_blank" rel="noopener"><span>Instagram</span></a>
+    </div>
+    <div class="rodape__col">
+      <p class="etiqueta">Políticas</p>
+      <a class="link" href="/privacidade/"><span>Privacidade</span></a>
+      <a class="link" href="/termos/"><span>Termos de uso</span></a>
+      <a class="link" href="/cookies/"><span>Cookies</span></a>
+      <a class="link" href="/reembolso/"><span>Reembolso</span></a>
     </div>
   </div>
-  <p class="palavra rodape__palavra" aria-hidden="true" data-palavra>Camer IA</p>
+  <div class="rodape__base mono">
+    <p>© 2026 Camer IA · Pagamentos processados pela Kiwify</p>
+    <div class="rodape__base-links">
+      <button class="link" type="button" data-cookies-rever><span>Rever cookies</span></button>
+      <a class="link" href="#topo"><span>Voltar ao topo</span></a>
+    </div>
+  </div>
 </footer>
 
 <div class="cookie" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies para entender como o site é usado e melhorar sua visita. <a class="link" href="/cookies/">Política de cookies</a></p>
+  <p class="mono">Usamos cookies para entender como o site é usado e melhorar sua visita. <a href="/cookies/">Política de cookies</a></p>
   <div class="cookie__acoes">
-    <button class="cookie__botao" type="button" data-cookies="recusado">Recusar</button>
-    <button class="cookie__botao cookie__botao--claro" type="button" data-cookies="aceito">Aceitar</button>
+    <button class="cookie__botao caixa" type="button" data-cookies="recusado">Recusar</button>
+    <button class="cookie__botao caixa caixa--escura" type="button" data-cookies="aceito">Aceitar</button>
   </div>
 </div>
 
-
-  <div class="barra" aria-hidden="true"><span class="barra__polegar"></span></div>
-
-  <svg class="filtros" aria-hidden="true" width="0" height="0">
-    <filter id="borrao-x" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="0 0"/>
-    </filter>
-  </svg>
 
 </body>
 </html>

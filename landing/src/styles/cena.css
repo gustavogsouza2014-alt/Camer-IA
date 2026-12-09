@@ -1,0 +1,30 @@
+/* A névoa (fundo) e a cena das partículas: camadas fixas atrás do conteúdo. */
+.nevoa {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(70% 55% at 50% 42%, color-mix(in srgb, var(--branco) 46%, transparent) 0%, transparent 70%),
+    radial-gradient(140% 100% at 50% 30%, var(--fundo-claro) 0%, var(--fundo) 48%, var(--fundo-escuro) 100%);
+}
+/* um grão fino por cima da névoa, como lente de câmera */
+.nevoa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.cena {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s var(--curva);
+}
+.cena.is-pronto { opacity: 1; }
+main, .rodape { position: relative; z-index: 2; }

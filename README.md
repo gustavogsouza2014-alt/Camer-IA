@@ -2,7 +2,7 @@
 
 **Versão publicada:** a pasta `site/` (HTML, CSS e JS puros, sem build). O Cloudflare publica essa pasta (veja `wrangler.jsonc`).
 
-- `site/index.html`: início no estilo "horizonte" (buraco negro que cresce com a rolagem, cursos, garantia, preços, FAQ). Visual em `site/assets/css/horizonte.css` e animações em `site/assets/js/horizonte.js`.
+- `site/index.html`, `site/sobre.html` e `site/contato.html`: visual claro em preto e branco (fundo com linhas onduladas, objetos 3D, cartões com sombra suave). Visual em `site/assets/css/camer.css` e animações em `site/assets/js/camer.js`. Objetos 3D em preto e branco: `site/img/mono-*.webp`.
 - `site/imagens.html` e `site/videos.html`: página de cada curso, com o link da Kiwify.
 - `site/sobre.html`: sobre e contato (WhatsApp e Instagram).
 - `site/privacidade/`, `site/termos/`, `site/cookies/`, `site/reembolso/`: políticas.

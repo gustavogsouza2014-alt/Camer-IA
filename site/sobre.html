@@ -14,7 +14,7 @@
   <meta property="og:description" content="Conheça a Camer IA: cursos em texto de criação de imagens e vídeos com IA, para quem está começando. Fale pelo WhatsApp ou Instagram.">
   <meta property="og:image" content="https://camer-ia.cameriaofc.workers.dev/assets/video/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#110f0d">
+  <meta name="theme-color" content="#fafafa">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/logo-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,123 +29,126 @@ person_profiles: 'identified_only'
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;600&display=swap">
-  <link rel="stylesheet" href="/assets/css/horizonte.css?v=3">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/assets/css/camer.css?v=2">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-
   <header class="nav">
     <div class="nav__dentro">
       <a class="marca" href="/" aria-label="Camer IA, início"><svg class="logo" viewBox="80 56 500 472" aria-hidden="true"><g fill="currentColor" transform="translate(20 20) scale(.94)"><path d="M300 130H500Q590 130 590 220V272H500V250Q500 220 470 220H288Q258 220 258 250V420Q258 450 288 450H470Q500 450 500 420V390H590V445Q590 535 500 535H260Q170 535 170 445V215H240V160H300Z"/><path d="M342 268L452 338L342 406Z"/><rect x="68" y="82" width="40" height="40"/><rect x="162" y="44" width="40" height="40"/><rect x="116" y="130" width="60" height="60"/><rect x="204" y="92" width="62" height="62"/></g></svg><span>Camer IA</span></a>
       <nav class="nav__links" aria-label="Site">
+        <a href="/">Início</a>
         <a href="/sobre">Sobre</a>
         <a href="/#perguntas">Perguntas</a>
         <a href="/contato">Contato</a>
       </nav>
       <div class="nav__fim">
-        <a class="botao botao--claro" href="/#cursos">Ver cursos <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        <a class="botao botao--preto botao--p" href="/#cursos">Ver cursos</a>
         <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu"><span></span><span></span></button>
       </div>
     </div>
   </header>
-  
+  <div class="menu" id="menu" hidden>
+    <a href="/">Início</a>
+    <a href="/sobre">Sobre</a>
+    <a href="/#perguntas">Perguntas</a>
+    <a href="/contato">Contato</a>
+    <a href="/#cursos">Ver cursos</a>
+  </div>
+
   <main id="conteudo">
-    <section class="pagina-topo" aria-labelledby="t-topo">
-      <canvas id="buraco" aria-hidden="true"></canvas>
-      <div class="pagina-topo__texto">
-        <span class="rotulo mono">Sobre</span>
-        <h1 id="t-topo">A Camer IA ensina a criar.</h1>
-        <p>Cursos em texto para quem está começando a criar imagens e vídeos com inteligência artificial, e para quem quer ir mais fundo.</p>
+    <section class="topo-pagina" aria-labelledby="t-topo">
+      <div class="ondas" aria-hidden="true"></div>
+      <div class="caixa" style="position:relative">
+        <span class="selo selo--ponto revela"><i></i>Sobre</span>
+        <h1 id="t-topo" class="revela" style="--atraso:.08s"><span class="cinza">A Camer IA</span> ensina a criar.</h1>
+        <p class="revela" style="--atraso:.16s">Cursos em texto para quem está começando a criar imagens e vídeos com inteligência artificial, e para quem quer ir mais fundo.</p>
+        <img class="arte-lado" src="/img/mono-mao.webp" alt="" width="244" height="720">
       </div>
     </section>
 
-    <div class="moldura">
-      <section class="citacao" aria-labelledby="t-quem">
-        <div><span class="rotulo mono">Quem ensina</span><h2 id="t-quem" class="revela" style="font-size:clamp(30px,3vw,40px)">Uma pessoa, do outro lado da tela.</h2></div>
-        <figure class="revela" style="margin:0;--atraso:.1s">
-          <blockquote>Criador da Camer IA, ensino quem está começando a criar imagens e vídeos com IA.</blockquote>
-          <figcaption><span class="av"><svg class="logo" viewBox="80 56 500 472" aria-hidden="true"><g fill="currentColor" transform="translate(20 20) scale(.94)"><path d="M300 130H500Q590 130 590 220V272H500V250Q500 220 470 220H288Q258 220 258 250V420Q258 450 288 450H470Q500 450 500 420V390H590V445Q590 535 500 535H260Q170 535 170 445V215H240V160H300Z"/><path d="M342 268L452 338L342 406Z"/><rect x="68" y="82" width="40" height="40"/><rect x="162" y="44" width="40" height="40"/><rect x="116" y="130" width="60" height="60"/><rect x="204" y="92" width="62" height="62"/></g></svg></span><span><strong>Enzo Lima De Souza</strong><small>Criador da Camer IA</small></span></figcaption>
-        </figure>
-      </section>
-
-      <section aria-labelledby="t-slogan">
-        <div class="numeros__titulo">
-          <span class="selo-vivo"><span class="ponto"></span>CAMER IA</span>
-          <h2 id="t-slogan" data-palavras>Três palavras guiam cada aula.</h2>
-        </div>
-        <div class="tres">
-          <div class="revela"><span class="mono">01</span><h3>Aprender.</h3><p>Aulas em texto, passo a passo, para ler no celular ou no computador, no seu ritmo.</p></div>
-          <div class="revela" style="--atraso:.08s"><span class="mono">02</span><h3>Imaginar.</h3><p>Tirar a ideia da cabeça e transformar em imagens criadas com IA.</p></div>
-          <div class="revela" style="--atraso:.16s"><span class="mono">03</span><h3>Transformar.</h3><p>Dar movimento às suas criações com vídeos feitos com IA.</p></div>
-        </div>
-        <div class="numeros">
-          <div class="numero revela"><span class="mono">01</span><strong>2</strong><p>Cursos: imagens e vídeos com IA</p></div>
-          <div class="numero revela" style="--atraso:.08s"><span class="mono">02</span><strong>12</strong><p>Aulas em texto em cada curso</p></div>
-          <div class="numero revela" style="--atraso:.16s"><span class="mono">03</span><strong>R$&nbsp;29,90</strong><p>Por curso, em pagamento único</p></div>
-          <div class="numero revela" style="--atraso:.24s"><span class="mono">04</span><strong>7 dias</strong><p>De garantia para pedir reembolso</p></div>
-        </div>
-      </section>
-
-      <section class="precos" id="contato" aria-labelledby="t-contato">
-        <div class="precos__cab">
-          <h2 id="t-contato" data-palavras>Fale com a gente.</h2>
-          <p class="revela">Dúvida sobre os cursos, a compra ou a garantia? Chama em um destes canais.</p>
-        </div>
-          <div class="contatos">
-            <a class="contato-cartao revela" href="https://wa.me/5561991382566" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z"/></svg></span><small>WhatsApp</small><strong>(61) 99138-2566</strong><span class="link-seta"><span>Abrir conversa</span><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></i></span></a>
-            <a class="contato-cartao revela" style="--atraso:.1s" href="https://www.instagram.com/cameriaofc/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><small>Instagram</small><strong>@cameriaofc</strong><span class="link-seta"><span>Ver perfil</span><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></i></span></a>
+    <section class="secao" style="padding-top:20px" aria-labelledby="t-quem">
+      <div class="caixa">
+        <h2 id="t-quem" class="pular">Quem ensina</h2>
+        <figure class="citacao revela" style="margin:0">
+          <img src="/img/mono-claquete.webp" alt="" width="575" height="720" loading="lazy">
+          <div>
+            <span class="selo">Quem ensina</span>
+            <blockquote>“Criador da Camer IA, ensino quem está começando a criar imagens e vídeos com IA.”</blockquote>
+            <figcaption><strong>Enzo Lima De Souza</strong><small>Criador da Camer IA</small></figcaption>
           </div>
-      </section>
+        </figure>
+      </div>
+    </section>
 
-      <section class="final" aria-labelledby="t-final">
-        <canvas class="final__raios" aria-hidden="true"></canvas>
-        <h2 id="t-final">Atravesse o horizonte.</h2>
-        <p>Escolha um curso, pague uma vez e comece hoje a criar imagens e vídeos com IA.</p>
-        <div class="acoes"><a class="botao botao--claro" href="/#cursos">Ver cursos <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><a class="botao botao--escuro" href="/contato">Falar com a gente</a></div>
-      </section>
-    </div>
+    <section class="secao centro" style="padding-top:40px" aria-labelledby="t-tres">
+      <div class="caixa">
+        <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg>Camer IA</span>
+        <div class="cabeca"><h2 id="t-tres"><span class="cinza">Três palavras</span> guiam cada aula.</h2></div>
+        <div class="grade6" style="text-align:left;grid-template-columns:repeat(3,1fr)">
+          <div class="motivo revela"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c2.5-1 6-1 9 1 3-2 6.5-2 9-1v14c-2.5-1-6-1-9 1-3-2-6.5-2-9-1z"/><path d="M12 6v14"/></svg></i><h3>Aprender.</h3><p>Aulas em texto, passo a passo, para ler no celular ou no computador, no seu ritmo.</p></div>
+          <div class="motivo revela" style="--atraso:.08s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></i><h3>Imaginar.</h3><p>Tirar a ideia da cabeça e transformar em imagens criadas com IA.</p></div>
+          <div class="motivo revela" style="--atraso:.16s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="m16.5 10 5-3v10l-5-3"/></svg></i><h3>Transformar.</h3><p>Dar movimento às suas criações com vídeos feitos com IA.</p></div>
+        </div>
+        <div class="numeros" style="margin-top:18px;text-align:left">
+          <div class="numero revela"><strong><span data-conta="2">2</span></strong><p>Cursos: imagens e vídeos com IA</p></div>
+          <div class="numero revela"><strong><span data-conta="12">12</span></strong><p>Aulas em texto em cada curso</p></div>
+          <div class="numero revela"><strong><span data-conta="7">7</span><em> dias</em></strong><p>De garantia para pedir reembolso</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao centro" id="contato" aria-labelledby="t-contato">
+      <div class="caixa">
+        <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg>Contato</span>
+        <div class="cabeca" style="margin-bottom:48px"><h2 id="t-contato"><span class="cinza">Fale</span> com a gente</h2><p>Dúvida sobre os cursos, a compra ou a garantia? Chama em um destes canais.</p></div>
+        <div class="contatos">
+          <a class="contato revela" href="https://wa.me/5561991382566" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></i><small>WhatsApp</small><strong>(61) 99138-2566</strong><span class="mais">Abrir conversa <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+          <a class="contato revela" style="--atraso:.1s" href="https://www.instagram.com/cameriaofc/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></i><small>Instagram</small><strong>@cameriaofc</strong><span class="mais">Ver perfil <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" style="padding-top:40px;padding-bottom:40px" aria-labelledby="t-chamada">
+      <div class="caixa">
+        <div class="chamada revela">
+          <div>
+            <span class="selo selo--ponto"><i></i>Camer IA</span>
+            <h2 id="t-chamada">Comece a criar hoje</h2>
+            <p>Escolha um curso, pague uma vez e aprenda a criar imagens e vídeos com IA no seu ritmo.</p>
+          </div>
+          <a class="botao botao--preto" href="/#cursos">Ver cursos</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="moldura">
-    <div class="rodape__grade">
-      <div>
-        <a class="marca" href="/" aria-label="Camer IA, voltar ao topo"><svg class="logo" viewBox="80 56 500 472" aria-hidden="true"><g fill="currentColor" transform="translate(20 20) scale(.94)"><path d="M300 130H500Q590 130 590 220V272H500V250Q500 220 470 220H288Q258 220 258 250V420Q258 450 288 450H470Q500 450 500 420V390H590V445Q590 535 500 535H260Q170 535 170 445V215H240V160H300Z"/><path d="M342 268L452 338L342 406Z"/><rect x="68" y="82" width="40" height="40"/><rect x="162" y="44" width="40" height="40"/><rect x="116" y="130" width="60" height="60"/><rect x="204" y="92" width="62" height="62"/></g></svg><span>Camer IA</span></a>
-        <p>Cursos online de criação de imagens e vídeos com IA. Aprender. Imaginar. Transformar.</p>
+  <footer class="rodape">
+    <div class="ondas" aria-hidden="true"></div>
+    <div class="caixa">
+      <img class="rodape__arte" src="/img/mono-camera.webp" alt="" width="679" height="610" loading="lazy">
+      <div class="rodape__grade">
+        <div>
+          <a class="marca" href="/" aria-label="Camer IA, início"><svg class="logo" viewBox="80 56 500 472" aria-hidden="true"><g fill="currentColor" transform="translate(20 20) scale(.94)"><path d="M300 130H500Q590 130 590 220V272H500V250Q500 220 470 220H288Q258 220 258 250V420Q258 450 288 450H470Q500 450 500 420V390H590V445Q590 535 500 535H260Q170 535 170 445V215H240V160H300Z"/><path d="M342 268L452 338L342 406Z"/><rect x="68" y="82" width="40" height="40"/><rect x="162" y="44" width="40" height="40"/><rect x="116" y="130" width="60" height="60"/><rect x="204" y="92" width="62" height="62"/></g></svg><span>Camer IA</span></a>
+          <p>Aprender. Imaginar. Transformar.</p>
+        </div>
+        <div><h4>Links rápidos</h4><ul><li><a href="/#cursos">Cursos</a></li><li><a href="/sobre">Sobre</a></li><li><a href="/#perguntas">Perguntas</a></li><li><a href="/contato">Contato</a></li></ul></div>
+        <div><h4>Redes</h4><ul><li><a href="https://www.instagram.com/cameriaofc/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/5561991382566" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+        <div><h4>Políticas</h4><ul><li><a href="/privacidade/">Privacidade</a></li><li><a href="/termos/">Termos de uso</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/reembolso/">Reembolso</a></li></ul></div>
       </div>
-      <nav class="rodape__links" aria-label="Rodapé">
-        <a href="/imagens">Curso de Imagens</a>
-        <a href="/sobre">Sobre</a>
-        <a href="/privacidade/">Privacidade</a>
-        <a href="/videos">Curso de Vídeos</a>
-        <a href="/contato">Contato</a>
-        <a href="/termos/">Termos de uso</a>
-        <a href="https://www.instagram.com/cameriaofc/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://wa.me/5561991382566" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="/cookies/">Cookies</a>
-        <a href="/reembolso/">Reembolso</a>
-        <span></span>
-        <button type="button" data-cookies-rever>Rever cookies</button>
-      </nav>
-    </div>
-    <div class="rodape__base mono">
-      <span class="status"><span class="ponto"></span>Pagamentos pela Kiwify<em>7 DIAS DE GARANTIA</em></span>
-      <span>© 2026 Camer IA</span>
-    </div>
-    <div class="rodape__arte" aria-hidden="true">
-      <canvas id="buraco-pe"></canvas>
-      <div class="rodape__palavra">Camer IA</div>
+      <div class="rodape__base"><span>© 2026 Camer IA · Pagamentos processados pela Kiwify</span><button type="button" data-cookies-rever>Rever cookies</button></div>
     </div>
   </footer>
 
   <div class="cookie" role="region" aria-label="Aviso de cookies" hidden>
     <p>Usamos cookies para entender como o site é usado e melhorar sua visita. <a href="/cookies/">Política de cookies</a></p>
     <div class="cookie__acoes">
-      <button class="botao botao--escuro" type="button" data-cookies="recusado">Recusar</button>
-      <button class="botao botao--claro" type="button" data-cookies="aceito">Aceitar</button>
+      <button class="botao botao--branco botao--p" type="button" data-cookies="recusado">Recusar</button>
+      <button class="botao botao--preto botao--p" type="button" data-cookies="aceito">Aceitar</button>
     </div>
   </div>
 
-  <script src="/assets/js/horizonte.js?v=5" defer></script>
+  <script src="/assets/js/camer.js?v=1" defer></script>
 </body>
 </html>

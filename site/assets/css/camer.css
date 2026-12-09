@@ -68,7 +68,7 @@ p{margin:0}
 .menu a:hover{background:#f2f2f2}
 
 /* ondas */
-.ondas{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.ondas{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
 .ondas svg{position:absolute;left:-10%;top:0;width:120%;height:100%;max-width:none;animation:deriva 26s ease-in-out infinite alternate}
 .ondas path{fill:none;stroke:rgba(0,0,0,.075);stroke-width:1}
 @keyframes deriva{to{transform:translate3d(-6%,2%,0)}}
@@ -85,9 +85,9 @@ p{margin:0}
 .palco .p-mao{width:clamp(90px,11vw,150px);left:50%;bottom:-8%;margin-left:calc(clamp(90px,11vw,150px)/-2);animation:flutua 8s ease-in-out -2s infinite}
 .palco .p-claquete{width:clamp(150px,20vw,270px);right:5%;bottom:10%;animation:flutua 6.5s ease-in-out -4s infinite}
 @keyframes flutua{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -14px;rotate:1.5deg}}
-.maos{position:relative;margin-top:28px;animation:surge 1.4s cubic-bezier(.2,.7,.2,1) .3s both}
-.maos img{width:100%;max-width:1500px;margin:0 auto;mix-blend-mode:multiply}
-@keyframes surge{from{opacity:0;transform:scale(1.04);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.maos{position:relative;margin-top:28px;width:100%;height:clamp(240px,33.4vw,600px);overflow:hidden}
+.maos img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 52%;mix-blend-mode:multiply;animation:surge 1.4s cubic-bezier(.2,.7,.2,1) .3s both}
+@keyframes surge{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,transparent,var(--fundo));pointer-events:none}
 
 /* faixa */
@@ -263,8 +263,7 @@ p{margin:0}
   .secao{padding:72px 0}
   .hero{padding-top:118px}
   .hero p.sub{font-size:16px}
-  .maos{margin-top:18px;overflow:hidden}
-  .maos img{width:auto;height:200px;max-width:none;position:relative;left:50%;transform:translateX(-50%)}
+  .maos{margin-top:18px;height:200px}
   .palco{height:260px;margin-top:20px}
   .palco .p-camera{left:-4%;width:190px}
   .palco .p-claquete{right:-4%;width:150px}
